@@ -1,5 +1,5 @@
 const cachePrefix = 'domino-offline-';
-const cacheName = cachePrefix + '1.12.21';
+const cacheName = cachePrefix + '1.13.0';
 const scope = self.registration.scope;
 const assetNames = [
   "shared-theme-components.css",
@@ -14,7 +14,7 @@ const assetNames = [
   'app.js', 'apple-touch-icon.png', 'board-view.js', 'credits.html',
   'credits.js', 'engine.js', 'favicon.ico', 'favicon.svg',
   'undo.js', 'results.js', 'game.js', 'games-chest-menu.css', 'games-chest-menu.js', 'garden.webp',
-  'games-chest/games.json', 'games-chest/sudoku-logo.svg', 'games-chest/eightaces-icon.png',
+  'games-chest/games.json', 'games-chest/pan-icon.png', 'games-chest/sudoku-logo.svg', 'games-chest/eightaces-icon.png',
   'games-chest/garibaldka-icon.png', 'games-chest/gomoku-icon.png',
   'games-chest/kierki-icon.png',
   'help.js', 'history.js', 'i18n.js', 'icon-192.png',
