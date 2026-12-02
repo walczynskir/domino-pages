@@ -221,6 +221,26 @@ body.table-only.landscape-controls .game .play-dock { grid-area: 4 / 2 / 5 / -1;
 body.table-only.landscape-controls .game .pool-tray { grid-area: 4 / 3; }
 body.table-only.landscape-controls .game-column:has(.pool-above) .pool-tray { grid-row: 1; }
 
+/* Align the lower pool with the end-of-round action below the hand. */
+body.table-only.landscape-controls .game-column:has(.pool-tray:not(.pool-above)):has(#continue:not([hidden])) {
+  grid-template-rows: auto minmax(78px, 1fr) auto auto auto;
+}
+body.table-only.landscape-controls .game-column:has(.pool-tray:not(.pool-above)):has(#continue:not([hidden])) .play-dock {
+  grid-row-end: 6;
+  grid-template-rows: subgrid;
+}
+body.table-only.landscape-controls .game-column:has(.pool-tray:not(.pool-above)):has(#continue:not([hidden])) .pool-tray {
+  grid-row: 5;
+}
+body.table-only.landscape-controls .game-column:has(.pool-tray:not(.pool-above)):has(#continue:not([hidden])) .round-actions {
+  grid-row: 2;
+  align-self: center;
+}
+body.table-only.landscape-controls .play-dock #continue {
+  min-height: 44px;
+  margin: 0;
+}
+
 body .game-toolbar.toolbar-picker-icon #game-picker-button {
   width: 44px;
   height: 44px;
