@@ -221,20 +221,33 @@ body.table-only.landscape-controls .game .play-dock { grid-area: 4 / 2 / 5 / -1;
 body.table-only.landscape-controls .game .pool-tray { grid-area: 4 / 3; }
 body.table-only.landscape-controls .game-column:has(.pool-above) .pool-tray { grid-row: 1; }
 
-/* Align the lower pool with the end-of-round action below the hand. */
+/* Keep the end-of-round action above the lower pool, beside the hand. */
 body.table-only.landscape-controls .game-column:has(.pool-tray:not(.pool-above)):has(#continue:not([hidden])) {
   grid-template-rows: auto minmax(78px, 1fr) auto auto auto;
 }
 body.table-only.landscape-controls .game-column:has(.pool-tray:not(.pool-above)):has(#continue:not([hidden])) .play-dock {
-  grid-row-end: 6;
-  grid-template-rows: subgrid;
+  display: contents;
+}
+body.table-only.landscape-controls .game-column:has(.pool-tray:not(.pool-above)):has(#continue:not([hidden])) .player-area {
+  grid-area: 4 / 2 / 6 / 3;
+  min-width: 0;
+  align-content: center;
+  padding-inline: 6px;
+  background: var(--wash);
+  border-radius: 8px;
 }
 body.table-only.landscape-controls .game-column:has(.pool-tray:not(.pool-above)):has(#continue:not([hidden])) .pool-tray {
   grid-row: 5;
 }
 body.table-only.landscape-controls .game-column:has(.pool-tray:not(.pool-above)):has(#continue:not([hidden])) .round-actions {
-  grid-row: 2;
-  align-self: center;
+  grid-area: 4 / 3;
+  margin: 0;
+}
+body.table-only.landscape-controls .game-column:has(.pool-tray:not(.pool-above)) .round-actions #continue {
+  width: 100%;
+  padding-inline: 6px;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 body.table-only.landscape-controls .play-dock #continue {
   min-height: 44px;
