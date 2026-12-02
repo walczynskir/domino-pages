@@ -439,23 +439,31 @@
     balanceHand('hand');
     renderChoices();
     let message;
-    if (state.matchWinner !== null) {const points=E.matchPoints(state.scores[1-state.matchWinner]);message=prefs.language==='pl'?`${tr(state.matchWinner===0?'matchWon':'matchLost')} ${points} pkt za partię.`:`${tr(state.matchWinner===0?'matchWon':'matchLost')} ${tr('matchPoints')}: ${points}.`;}
+    if (state.matchWinner !== null) {
+      const points = E.matchPoints(state.scores[1 - state.matchWinner]);
+      message = `${tr(state.matchWinner === 0 ? 'matchWon' : 'matchLost')} · ${points} ${tr('score')}`;
+    }
     else if (state.roundResult) {
       const result = state.roundResult;
-      message = result.winner === null ? tr('tieResult') : `${tr(result.winner === 0 ? 'roundWon':'roundLost')} +${result.points} ${tr('remainder')}.`;
+      message = result.winner === null ? tr('tieResult') : `${tr(result.winner === 0 ? 'roundWon' : 'roundLost')} +${result.points} ${tr('score')}`;
     } else if (state.turn === 1) message = tr('thinking');
-    else if (!moves.length) message = prefs.language === 'pl' ? (state.pool.length <= 2 ? 'Nie masz pasującej kości. Brak dostępnych kości — pas.' : state.settings.mustDraw ? (state.drawnThisTurn === 1 ? 'Pierwsza dobrana kość nie pasuje. Dobierz drugą.' : 'Nie masz pasującej kości. Dobierz jedną kość.') : 'Nie masz pasującej kości. Możesz dobrać kości lub spasować.') : (state.pool.length <= 2 ? 'No matching tile. No available tiles — pass.' : state.settings.mustDraw ? (state.drawnThisTurn === 1 ? 'The first drawn tile does not fit. Draw a second tile.' : 'No matching tile. Draw one tile.') : 'No matching tile. Draw tiles or pass.');
-    else if (state.forced) message = tr('forced');
-    else message = tr(state.board ? 'select':'opening');
+    else if (!moves.length) {
+      if (state.pool.length <= 2) message = prefs.language === 'pl' ? 'Pas' : 'Pass.';
+      else if (!state.settings.mustDraw) message = prefs.language === 'pl' ? 'Dobierz lub spasuj' : 'Draw or pass';
+      else if (state.drawnThisTurn === 1) message = prefs.language === 'pl' ? 'Dobierz drugą kość' : 'Draw second tile';
+      else message = prefs.language === 'pl' ? 'Dobierz kość' : 'Draw tile';
+    } else if (state.settings.requireDeclaration) {
+      message = prefs.language === 'pl' ? 'Zagraj i zamelduj' : 'Declare and place';
+    } else message = prefs.language === 'pl' ? 'Dołóż kość' : 'Place a tile';
     const last = state.events.findLast(event => event.id);
     $('last-move').hidden = !last;
     if (last) {
       const player = tr(last.player === 0 ? 'you' : 'computer');
       const prefix = prefs.language === 'pl' ? 'Ostatnie dołożenie' : 'Last tile played';
       const scoreUnit = DominoI18n.text('pts', prefs.language);
-      const points = last.missedPoints ? (prefs.language === 'pl' ? `brak meldunku — utracone ${last.missedPoints} pkt` : `not declared — ${last.missedPoints} points lost`) : last.points ? `+${last.points} ${scoreUnit}` : (prefs.language === 'pl' ? 'bez punktów' : 'no points');
-      const punctuation = points.endsWith('.') ? '' : '.';
-      $('last-move').textContent = `${prefix}: ${player} · ${last.id.replace('-', '–')} · ${points}${punctuation}`;
+      const points = last.missedPoints ? `−${last.missedPoints}` : last.points ? `+${last.points}` : '0';
+      $('last-move').textContent = `${player} · ${last.id.replace('-', '–')} · ${points} ${scoreUnit}`;
+      $('last-move').title = `${prefix}: ${$('last-move').textContent}`;
     }
     const lastHumanMove = state.events.findLast(event => event.id && event.player === 0);
     $('declaration-feedback').hidden = !lastHumanMove?.missedPoints;
@@ -466,6 +474,7 @@
       $('declaration-feedback').textContent = prefs.language === 'pl' ? `Błędny meldunek — ten ruch nie daje punktów.${lastHumanMove.deducted ? ` Kara: −${lastHumanMove.deducted} pkt.` : ''}` : `False declaration — this move scores no points.${lastHumanMove.deducted ? ` Penalty: −${lastHumanMove.deducted} points.` : ''}`;
     }
     $('status').textContent = message;
+    $('status').title = message;
     $('draw').disabled = !active || moves.length > 0;
     $('draw').textContent = state.pool.length > 2 ? (prefs.language === 'pl' ? (state.drawnThisTurn === 1 ? 'Dobierz drugą kość' : 'Dobierz kość') : (state.drawnThisTurn === 1 ? 'Draw second tile' : 'Draw tile')) : (prefs.language === 'pl' ? 'Pas' : 'Pass');
     $('optional-pass').hidden = !active || moves.length > 0 || state.pool.length <= 2 || state.settings.mustDraw !== false;

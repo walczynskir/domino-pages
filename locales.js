@@ -25,6 +25,8 @@
     "zh-Hans": "简体中文"
   },
   "catalog": {
+    "Draw or pass": ["Dobierz lub spasuj", "Draw or pass", "Roba o pasa", "Ziehen oder passen", "摸牌或跳过", "गोटी लें या पास करें", "Piochez ou passez", "اسحب أو مرّر", "Pesca o passa", "Доберіть або пропустіть"],
+    "Place a tile": ["Dołóż kość", "Place a tile", "Coloca una ficha", "Lege einen Stein", "放置骨牌", "एक गोटी लगाएँ", "Posez un domino", "ضع قطعة", "Posa una tessera", "Докладіть кісточку"],
     "My progress": ["Moje postępy", "My progress", "Mi progreso", "Mein Fortschritt", "我的进度", "मेरी प्रगति", "Ma progression", "تقدّمي", "I miei progressi", "Мій прогрес"],
     "Next reward": ["Następna nagroda", "Next reward", "Próxima recompensa", "Nächste Belohnung", "下一项奖励", "अगला इनाम", "Prochaine récompense", "المكافأة التالية", "Prossima ricompensa", "Наступна нагорода"],
     "Completed games": ["Ukończone partie", "Completed games", "Partidas completadas", "Abgeschlossene Partien", "已完成的对局", "पूरे हुए खेल", "Parties terminées", "المباريات المكتملة", "Partite completate", "Завершені партії"],

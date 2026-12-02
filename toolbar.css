@@ -55,6 +55,7 @@ body .game-toolbar.toolbar-new-icon #new-game .toolbar-icon { display: inline; }
 body .game-toolbar #fullscreen-history::before { content: none; }
 body .game-toolbar #fullscreen-history[hidden] { display: none; }
 body:not(.table-only) .game-toolbar #fullscreen-history { display: none; }
+body.table-only > footer.game-footer { display: none; }
 body .game-toolbar.toolbar-overflow { overflow-x: auto; }
 body.table-only .game-column > .game-toolbar {
   display: flex;
@@ -143,7 +144,8 @@ body.table-only #fullscreen-history::before { content: none; }
 
 /* Review proposal: low landscape screens use the side area for controls. */
 body.table-only.landscape-controls .game-column {
-  grid-template-rows: auto minmax(78px, 1fr) auto auto;
+  grid-template-rows: auto auto auto auto;
+  align-content: start;
 }
 body.table-only.landscape-controls .game-column > .game-toolbar {
   grid-area: 1 / 1 / -1 / 2;
@@ -234,7 +236,41 @@ body.table-only.landscape-controls .status-bar .move-feedback .last-move {
   margin: 0;
   padding-block: 0;
   background: transparent;
-  overflow-wrap: anywhere;
+}
+/* Size the playing surface from the viewport, independently of the controls. */
+@media (orientation: landscape) and (max-height: 560px) {
+  body.table-only .game-column {
+    height: auto;
+    min-height: calc(100dvh - max(4px, env(safe-area-inset-top)) - max(4px, env(safe-area-inset-bottom)));
+  }
+  body.table-only .board-frame {
+    flex: none;
+  }
+  body.table-only .game #table {
+    flex: none;
+    block-size: max(76px, calc(100dvh - 156px - env(safe-area-inset-top) - env(safe-area-inset-bottom)));
+    min-height: 0;
+  }
+}
+@media (orientation: portrait) and (max-width: 640px) {
+  body.table-only .game-column {
+    height: auto;
+    min-height: calc(100dvh - max(4px, env(safe-area-inset-top)) - max(4px, env(safe-area-inset-bottom)));
+  }
+  body.table-only .board-frame {
+    flex: none;
+  }
+  body.table-only .game #table {
+    flex: none;
+    block-size: max(76px, calc(100dvh - 320px - env(safe-area-inset-top) - env(safe-area-inset-bottom)));
+    min-height: 0;
+  }
+}
+.game :is(#status, .last-move) {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 body.table-only.landscape-controls .game .play-dock { grid-area: 4 / 2 / 5 / -1; }
 body.table-only.landscape-controls .game .pool-tray { grid-area: 4 / 3; }
