@@ -9,7 +9,7 @@
     const double = tile.a === tile.b;
     return arm > 1 ? !double : double;
   }
-  function layout(board) {
+  function layout(board, horizontalLimit = 216, verticalLimit = 144) {
     const gap=4, length=72, thickness=38;
     const rootVertical=board.spinner;
     const rootWidth=rootVertical?thickness:length, rootHeight=rootVertical?length:thickness;
@@ -19,7 +19,7 @@
     board.arms.forEach((tiles,arm)=>{
       let direction=directions[arm],previous=placed[0],segment=0,leg=0;
       for(const tile of tiles) {
-        const threshold=direction[0]?216:144;
+        const threshold=direction[0]?horizontalLimit:verticalLimit;
         const turning=segment>=threshold;
         if(turning){leg++;direction=leg%2?bends[arm]:directions[arm];segment=0;}
         const [dx,dy]=direction, double=tile.a===tile.b;
@@ -46,7 +46,30 @@
   function fitScale(width,height,tableWidth,tableHeight) {
     return Math.min(tableWidth<=640?.8:1,Math.max(1,tableWidth-32)/Math.max(1,width),Math.max(1,tableHeight-32)/Math.max(1,height));
   }
-  const api = { armTiles, isVertical, layout, fitScale };
+  function layoutForTable(board, tableWidth, tableHeight) {
+    let best = layout(board, Infinity, Infinity);
+    const scale = view => fitScale(view.width, view.height, tableWidth, tableHeight);
+    let bestScale = scale(best);
+    const maxScale = fitScale(1, 1, tableWidth, tableHeight);
+    if (bestScale >= maxScale) return best;
+
+    for (const verticalLimit of [Infinity, 216, 144]) {
+      for (const horizontalLimit of [Infinity, 648, 432, 324, 216]) {
+        const view = layout(board, horizontalLimit, verticalLimit);
+        const candidateScale = scale(view);
+        if (candidateScale <= bestScale) continue;
+        const overlaps = view.tiles.some((a, index) => view.tiles.slice(index + 1).some(b =>
+          a.x < b.x + b.width && b.x < a.x + a.width &&
+          a.y < b.y + b.height && b.y < a.y + a.height));
+        if (overlaps) continue;
+        best = view;
+        bestScale = candidateScale;
+        if (bestScale >= maxScale) return best;
+      }
+    }
+    return best;
+  }
+  const api = { armTiles, isVertical, layout, layoutForTable, fitScale };
   if (typeof module !== 'undefined') module.exports = api;
   root.DominoBoardView = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

@@ -25,6 +25,7 @@
   let stats = { matches:0, wins:0, points:0, opponentPoints:0 }, state, selected = null, declaredMove = null, timer = null, storageProblem = false;
   let undoHistory = null;
   let boardZoom=1, pendingDrop=null;
+  let boardLayout = null, boardTableWidth = 0, boardTableHeight = 0;
   let viewZoom = null, drag = null, boardKey = null, draggedTile = null, tileDrag = null, suppressTileClickUntil = 0;
   const tr = name => dictionary[prefs.language][name];
   try {
@@ -161,8 +162,12 @@
   }
   function drawBoard() {
     const board = $('board'); board.replaceChildren();
+    const table = $('table');
+    boardTableWidth = table.clientWidth;
+    boardTableHeight = table.clientHeight;
+    boardLayout = null;
     if (!state.board) { board.style.width='250px';board.style.height='72px';const message = document.createElement('div'); message.className='empty-table'; message.textContent=state.turn === 0 ? tr('empty') : DominoI18n.text('Computer is starting the round…',prefs.language); board.append(message); return; }
-    const layout=DominoBoardView.layout(state.board);
+    const layout = boardLayout = DominoBoardView.layoutForTable(state.board, boardTableWidth, boardTableHeight);
     board.style.width=`${layout.width}px`;board.style.height=`${layout.height}px`;
     for(const item of layout.tiles){
       const node=tileNode(item.tile,false,item.vertical);
@@ -210,7 +215,7 @@
     const table=$('table'), bounds=table.getBoundingClientRect(), board=$('board');
     const boardBounds=board.getBoundingClientRect();
     const scale=boardBounds.width/Math.max(1,board.offsetWidth);
-    const layout=state.board?DominoBoardView.layout(state.board):null;
+    const layout = boardLayout;
     const roots=layout?layout.tiles.filter(item=>item.arm===null):[];
     const clickNodes=new Map();
     const markers = [];
@@ -282,6 +287,10 @@
   }
   function fitBoard() {
     const board = $('board'), table = $('table');
+    if (table.clientWidth !== boardTableWidth || table.clientHeight !== boardTableHeight) {
+      drawBoard();
+      bindBoardTiles();
+    }
     const baseScale=DominoBoardView.fitScale(board.offsetWidth,board.offsetHeight,table.clientWidth,table.clientHeight);
     if(boardZoom>1 && !viewZoom)viewZoom={scale:baseScale*boardZoom,x:0,y:0,persistent:true};
     if(viewZoom?.persistent)viewZoom.scale=baseScale*boardZoom;
@@ -310,13 +319,16 @@
     const last = state.events.findLast(event => event.id);
     const nextKey = `${state.round}:${last?.id || ''}`;
     if (nextKey !== boardKey) { viewZoom = null; drag = null; boardKey = nextKey; }
+    bindBoardTiles();
+    fitBoard();
+  }
+  function bindBoardTiles() {
     for (const node of $('board').querySelectorAll('.tile')) {
       node.tabIndex = -1; node.setAttribute('role', 'img');
       node.onkeydown = event => { if(event.key==='Enter'||event.key===' ')event.preventDefault(); };
       node.onkeyup = event => { if(node.dataset.placeArm!==undefined && (event.key==='Enter'||event.key===' ')){event.preventDefault();playSelected(Number(node.dataset.placeArm));} };
 
     }
-    fitBoard();
   }
   function renderHistory() {
     $('history-panel').hidden = prefs.history !== true;
@@ -343,7 +355,9 @@
     const hand=$(id), tiles=[...hand.querySelectorAll('.back,.tile')];
     if(!tiles.length){hand.replaceChildren();return;}
     const size=parseFloat(getComputedStyle(tiles[0]).width);
-    const capacity=Math.max(1,Math.floor((hand.clientWidth-4+6)/(size+6)));
+    const minCapacity = id === 'hand' && document.body.classList.contains('landscape-controls')
+      ? Math.ceil(tiles.length / 2) : 1;
+    const capacity=Math.max(minCapacity,Math.floor((hand.clientWidth-4+6)/(size+6)));
     const rows=Math.ceil(tiles.length/capacity), base=Math.floor(tiles.length/rows), extra=tiles.length%rows;
     const fragment=document.createDocumentFragment();let offset=0;
     for(let i=0;i<rows;i++){const row=document.createElement('div');row.className=id==='opponent-hand'?'opponent-row':'player-row';const count=base+(i<extra?1:0);row.append(...tiles.slice(offset,offset+count));offset+=count;fragment.append(row);}

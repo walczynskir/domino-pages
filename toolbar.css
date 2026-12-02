@@ -144,11 +144,14 @@ body.table-only #fullscreen-history::before { content: none; }
 
 /* Review proposal: low landscape screens use the side area for controls. */
 body.table-only.landscape-controls .game-column {
-  grid-template-rows: auto auto auto auto;
+  position: relative;
+  grid-template-rows: auto auto auto;
   align-content: start;
 }
 body.table-only.landscape-controls .game-column > .game-toolbar {
   grid-area: 1 / 1 / -1 / 2;
+  position: absolute;
+  inset: 0;
   display: flex;
   flex-direction: column;
   align-items: stretch;
@@ -157,7 +160,7 @@ body.table-only.landscape-controls .game-column > .game-toolbar {
   padding: 6px 8px;
   margin: 0;
   min-height: 0;
-  overflow: visible;
+  overflow: auto;
 }
 body.table-only.landscape-controls .game-toolbar .scoreboard {
   display: flex;
@@ -248,7 +251,8 @@ body.table-only.landscape-controls .status-bar .move-feedback .last-move {
   }
   body.table-only .game #table {
     flex: none;
-    block-size: max(76px, calc(100dvh - 156px - env(safe-area-inset-top) - env(safe-area-inset-bottom)));
+    --landscape-controls-space: clamp(164px, 224px - 8vw, 176px);
+    block-size: max(76px, calc(100dvh - var(--landscape-controls-space) - env(safe-area-inset-top) - env(safe-area-inset-bottom)));
     min-height: 0;
   }
 }
@@ -272,39 +276,46 @@ body.table-only.landscape-controls .status-bar .move-feedback .last-move {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-body.table-only.landscape-controls .game .play-dock { grid-area: 4 / 2 / 5 / -1; }
-body.table-only.landscape-controls .game .pool-tray { grid-area: 4 / 3; }
+body.table-only.landscape-controls .game .play-dock { grid-area: 3 / 2 / 4 / -1; }
+body.table-only.landscape-controls #hand {
+  min-width: 0;
+  overflow-x: auto;
+}
+body.table-only.landscape-controls #hand .player-row { justify-content: safe center; }
+body.table-only.landscape-controls .game .pool-tray { grid-area: 3 / 3; }
 body.table-only.landscape-controls .game-column:has(.pool-above) .pool-tray { grid-row: 1; }
 
-/* Keep the action above the lower pool. */
-body.table-only.landscape-controls .game-column:has(.pool-tray:not(.pool-above)):has(#continue:not([hidden])) {
-  row-gap: 3px;
+/* The next round or match replaces the draw pool. */
+body.table-only.landscape-controls .game:has(#continue:not([hidden])) .pool-tray {
+  display: none;
 }
-body.table-only.landscape-controls .game-column:has(.pool-tray:not(.pool-above)):has(#continue:not([hidden])) .play-dock {
+body.table-only.landscape-controls .game:has(#continue:not([hidden])) .opponent {
+  grid-column-end: -1;
+}
+body.table-only.landscape-controls .game:has(#continue:not([hidden])) .play-dock {
   display: contents;
 }
-body.table-only.landscape-controls .game-column:has(.pool-tray:not(.pool-above)):has(#continue:not([hidden])) .player-area {
-  grid-area: 4 / 2;
+body.table-only.landscape-controls .game:has(#continue:not([hidden])) .player-area {
+  grid-area: 3 / 2;
   min-width: 0;
   align-content: center;
   padding-inline: 6px;
   background: var(--wash);
   border-radius: 8px;
 }
-body.table-only.landscape-controls .game-column:has(.pool-tray:not(.pool-above)):has(#continue:not([hidden])) #hand {
+body.table-only.landscape-controls .game:has(#continue:not([hidden])) #hand {
   padding-block: 2px;
 }
-body.table-only.landscape-controls .game-column:has(.pool-tray:not(.pool-above)):has(#continue:not([hidden])) .round-actions {
+body.table-only.landscape-controls .game:has(#continue:not([hidden])) .round-actions {
   grid-area: 3 / 3;
+  align-self: center;
   margin: 0;
 }
-body.table-only.landscape-controls .game-column:has(.pool-tray:not(.pool-above)) .round-actions #continue {
+body.table-only.landscape-controls .round-actions #continue {
   width: 100%;
   padding-inline: 6px;
   white-space: normal;
   overflow-wrap: anywhere;
-}
-body.table-only.landscape-controls .play-dock #continue {
   min-height: 44px;
   margin: 0;
 }
