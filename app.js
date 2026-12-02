@@ -486,12 +486,16 @@
     }
     const lastHumanMove = state.events.findLast(event => event.id && event.player === 0);
     $('declaration-feedback').hidden = !lastHumanMove?.missedPoints;
-    $('declaration-feedback').textContent = lastHumanMove?.missedPoints ? (prefs.language === 'pl' ? `Zapomniałeś zameldować — tracisz ${lastHumanMove.missedPoints} pkt.` : `You forgot to declare — ${lastHumanMove.missedPoints} points lost.`) : '';
+    $('declaration-feedback').textContent = lastHumanMove?.missedPoints
+      ? `${DominoI18n.text('Missed declaration', prefs.language)} · −${lastHumanMove.missedPoints} ${DominoI18n.text('pts', prefs.language)}`
+      : '';
     if (state.matchEndReason === 'false-declarations') message += prefs.language === 'pl' ? ' Przegrana za trzy błędne meldunki.' : ' Forfeit after three false declarations.';
     if (lastHumanMove?.falseDeclaration) {
       $('declaration-feedback').hidden = false;
-      $('declaration-feedback').textContent = prefs.language === 'pl' ? `Błędny meldunek — ten ruch nie daje punktów.${lastHumanMove.deducted ? ` Kara: −${lastHumanMove.deducted} pkt.` : ''}` : `False declaration — this move scores no points.${lastHumanMove.deducted ? ` Penalty: −${lastHumanMove.deducted} points.` : ''}`;
+      const penalty = lastHumanMove.deducted ? ` −${lastHumanMove.deducted} ${DominoI18n.text('pts', prefs.language)}` : '';
+      $('declaration-feedback').textContent = `${DominoI18n.text('False declaration.', prefs.language)}${penalty}`;
     }
+    $('declaration-feedback').title = $('declaration-feedback').textContent;
     $('status').textContent = message;
     $('status').title = message;
     $('draw').disabled = !active || moves.length > 0;
