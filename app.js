@@ -620,14 +620,20 @@
     const tools = toolbar.querySelector('.game-tools');
     const history = $('fullscreen-history');
     const picker = $('game-picker-button');
+    const feedback = document.querySelector('.move-feedback');
     if (sidebar) {
       if ($('redo').nextElementSibling !== picker) $('redo').after(picker);
       if (scoreboard.parentElement !== toolbar) toolbar.prepend(scoreboard);
       if (history.parentElement !== tools) tools.append(history);
+      const statusBar = $('status').parentElement;
+      if (feedback.parentElement !== statusBar) statusBar.append(feedback);
     } else {
       if (tools.firstElementChild !== picker) tools.prepend(picker);
       if (scoreboard.parentElement === toolbar) document.querySelector('.game').prepend(scoreboard);
-      if (history.parentElement === tools) document.querySelector('.move-feedback').append(history);
+      if (history.parentElement === tools) feedback.append(history);
+      if (feedback.parentElement === $('status').parentElement) {
+        document.querySelector('.play-dock').before(feedback);
+      }
     }
     toolbar.classList.remove('toolbar-compact', 'toolbar-icons', 'toolbar-new-icon', 'toolbar-picker-icon', 'toolbar-overflow');
     if (sidebar) {
