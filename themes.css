@@ -255,9 +255,14 @@ html[dir="rtl"] .eyebrow{letter-spacing:normal}
 .game .pool-back.reserved{width:64px;height:34px;min-width:64px;flex:0 0 34px}
 .game .scoreboard{gap:8px;align-items:start}
 .game .scoreboard>div{min-width:0}
-.game #match-total{font-size:11px;line-height:1.3;margin:3px 0 0;color:var(--ink)}
-.game #declaration-errors{font:11px/1.2 system-ui,sans-serif;color:var(--muted);white-space:nowrap}
-.game #declaration-errors.penalty-warning{color:var(--ink);font-weight:700}
+.scoreboard.gc-theme-panel {
+  padding: 6px 12px;
+  border-radius: 8px;
+}
+.scoreboard.gc-theme-panel :is(span, small) { color: inherit; }
+.game #match-total{font-size:11px;line-height:1.3;margin:3px 0 0}
+.game #declaration-errors{font:11px/1.2 system-ui,sans-serif;white-space:nowrap}
+.scoreboard #declaration-errors.penalty-warning{font-weight:700}
 
 /* Phone: smaller hands and a complete, overlapping stock with no scrolling. */
 @media(max-width:640px){
@@ -1130,8 +1135,7 @@ html[dir="rtl"] .eyebrow{letter-spacing:normal}
 [data-theme="garden"] body {
   background: linear-gradient(#17251738, #17251738), url("garden.webp") center / cover no-repeat fixed;
 }
-[data-theme="garden"] body > :is(header, footer),
-[data-theme="garden"] .table-only .game-toolbar .scoreboard {
+[data-theme="garden"] body > :is(header, footer) {
   background-color: var(--paper);
   border-radius: var(--radius);
 }

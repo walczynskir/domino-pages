@@ -163,7 +163,7 @@ body.table-only.landscape-controls .game-toolbar .scoreboard {
   flex: none;
   flex-direction: column;
   gap: 2px;
-  padding: 0 0 5px;
+  padding: 4px 8px;
   margin: 0;
   border-bottom: 1px solid var(--line);
 }
@@ -172,6 +172,7 @@ body.table-only.landscape-controls .game-toolbar .scoreboard > div:not(.target) 
   grid-template-columns: minmax(0, 1fr) auto;
   text-align: start;
   align-items: baseline;
+  overflow-wrap: anywhere;
 }
 body.table-only.landscape-controls .game-toolbar .scoreboard strong { font-size: 19px; }
 body.table-only.landscape-controls .game-toolbar .scoreboard span { font-size: 10px; }
