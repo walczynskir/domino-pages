@@ -267,10 +267,85 @@ body.table-only.landscape-controls .status-bar .move-feedback .last-move {
   }
   body.table-only .game #table {
     flex: none;
-    block-size: max(76px, calc(100dvh - 320px - env(safe-area-inset-top) - env(safe-area-inset-bottom)));
+    block-size: max(76px, calc(100dvh - 460px - env(safe-area-inset-top) - env(safe-area-inset-bottom)));
     min-height: 0;
   }
 }
+body.table-only.portrait-controls .game .opponent {
+  display: grid;
+  grid-template-columns: fit-content(55%) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 2px 6px;
+}
+body.table-only.portrait-controls :is(#opponent-count, #computer-draw) {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+body.table-only.portrait-controls #computer-draw {
+  display: block;
+  grid-column: 2;
+  justify-self: start;
+  max-width: 100%;
+  margin: 0;
+  padding: 1px 5px;
+  font-size: 10px;
+}
+body.table-only.portrait-controls #opponent-hand {
+  grid-area: 2 / 1 / 3 / 3;
+  padding: 2px;
+}
+body.table-only.portrait-controls #opponent-hand :is(.tile, .back) {
+  width: 36px;
+  height: 20px;
+  flex-basis: 36px;
+}
+body.table-only.portrait-controls #opponent-hand .half {
+  width: 16px;
+  height: 16px;
+}
+body.table-only.portrait-controls .opponent #fullscreen-history {
+  grid-area: 1 / 3 / 3 / 4;
+  width: 44px;
+}
+body.table-only.portrait-controls .game .pool-tray {
+  margin-block: 4px;
+}
+body.table-only.portrait-controls .game #pool-tiles {
+  grid-template-columns: repeat(14, minmax(0, 20px)) 40px;
+  min-height: 44px;
+}
+body.table-only.portrait-controls .game .pool-back:not(.reserved) {
+  width: 20px;
+  min-width: 20px;
+  height: 40px;
+}
+body.table-only.portrait-controls .game .reserved-stack,
+body.table-only.portrait-controls .game .pool-back.reserved {
+  width: 40px;
+  min-width: 40px;
+}
+body.table-only.portrait-controls .game .pool-back.reserved {
+  height: 20px;
+  flex-basis: 20px;
+}
+body.table-only.portrait-controls .game:has(#continue:not([hidden])) :is(.pool-tray, .turn-actions),
+body.table-only.portrait-controls .play-dock:has(#choices:not(:empty)) .hand-title:has(#draw:disabled) {
+  display: none;
+}
+body.table-only.portrait-controls :is(#hand, #opponent-hand) {
+  min-width: 0;
+  overflow-x: auto;
+}
+body.table-only.portrait-controls :is(.player-row, .opponent-row) { justify-content: safe center; }
+body.table-only.portrait-controls .game #choices:not(:empty) {
+  flex-wrap: nowrap;
+  justify-content: safe center;
+  overflow-x: auto;
+}
+body.table-only.portrait-controls #choices > button { flex: none; }
+body.table-only.portrait-controls #continue { min-height: 44px; }
 .game :is(#status, .last-move) {
   min-width: 0;
   overflow: hidden;

@@ -355,8 +355,11 @@
     const hand=$(id), tiles=[...hand.querySelectorAll('.back,.tile')];
     if(!tiles.length){hand.replaceChildren();return;}
     const size=parseFloat(getComputedStyle(tiles[0]).width);
-    const minCapacity = id === 'hand' && document.body.classList.contains('landscape-controls')
-      ? Math.ceil(tiles.length / 2) : 1;
+    const portrait = document.body.classList.contains('portrait-controls');
+    let minCapacity = 1;
+    if (id === 'hand' && (portrait || document.body.classList.contains('landscape-controls'))) {
+      minCapacity = Math.ceil(tiles.length / 2);
+    } else if (id === 'opponent-hand' && portrait) minCapacity = tiles.length;
     const capacity=Math.max(minCapacity,Math.floor((hand.clientWidth-4+6)/(size+6)));
     const rows=Math.ceil(tiles.length/capacity), base=Math.floor(tiles.length/rows), extra=tiles.length%rows;
     const fragment=document.createDocumentFragment();let offset=0;
@@ -425,6 +428,8 @@
     $('opponent-hand').setAttribute('aria-hidden', String(!revealOpponentHand));
     $('opponent-hand').classList.toggle('revealed', revealOpponentHand);
     if (humanRemainder) $('opponent-count').textContent += prefs.language === 'pl' ? ' · reszta dla Ciebie' : ' · your remainder bonus';
+    $('opponent-count').title = $('opponent-count').textContent;
+    $('computer-draw').title = $('computer-draw').textContent;
     $('opponent-hand').replaceChildren(...state.hands[1].map((tile, index) => {
       if (revealOpponentHand) return tileNode(tile, false, false);
       const el = document.createElement('span'); el.className='back' + (index >= state.hands[1].length - highlightedDraws ? ' computer-drawn' : ''); return el;
@@ -638,7 +643,11 @@
     const toolbar = document.querySelector('.game-toolbar');
     const sidebar = document.body.classList.contains('table-only') &&
       matchMedia('(orientation: landscape) and (min-width: 600px) and (max-height: 560px)').matches;
+    const portrait = document.body.classList.contains('table-only') &&
+      matchMedia('(orientation: portrait) and (max-width: 640px)').matches;
+    const portraitChanged = document.body.classList.contains('portrait-controls') !== portrait;
     document.body.classList.toggle('landscape-controls', sidebar);
+    document.body.classList.toggle('portrait-controls', portrait);
     const scoreboard = document.querySelector('.scoreboard');
     const tools = toolbar.querySelector('.game-tools');
     const history = $('fullscreen-history');
@@ -653,10 +662,15 @@
     } else {
       if (tools.firstElementChild !== picker) tools.prepend(picker);
       if (scoreboard.parentElement === toolbar) document.querySelector('.game').prepend(scoreboard);
-      if (history.parentElement === tools) feedback.append(history);
+      const historyHost = portrait ? document.querySelector('.opponent') : feedback;
+      if (history.parentElement !== historyHost) historyHost.append(history);
       if (feedback.parentElement === $('status').parentElement) {
         document.querySelector('.play-dock').before(feedback);
       }
+    }
+    if (portraitChanged) {
+      balanceHand('opponent-hand');
+      balanceHand('hand');
     }
     toolbar.classList.remove('toolbar-compact', 'toolbar-icons', 'toolbar-new-icon', 'toolbar-picker-icon', 'toolbar-overflow');
     if (sidebar) {
