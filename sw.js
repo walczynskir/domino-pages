@@ -1,5 +1,5 @@
 const cachePrefix = 'domino-offline-';
-const cacheName = cachePrefix + '1.14.0';
+const cacheName = cachePrefix + '1.15.0';
 const scope = self.registration.scope;
 const assetNames = [
   "shared-theme-components.css",
