@@ -695,6 +695,8 @@
   document.querySelector('#game-picker-button').addEventListener('game-picker-label-change', fitToolbar);
   if (typeof ResizeObserver !== 'undefined') new ResizeObserver(fitToolbar).observe(document.querySelector('.game-column'));
 
+  document.addEventListener('gc-welcome-open', () => clearTimeout(timer));
+  document.addEventListener('gc-welcome-close', schedule);
   function schedule() {
     clearTimeout(timer);
     if ($('settings').open || $('confirm-backup').open || state.turn !== 1 || state.roundResult || state.matchWinner !== null) return;
