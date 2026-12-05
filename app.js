@@ -110,17 +110,11 @@
     $('credits-link').href = `credits.html?lang=${prefs.language}`;
     $('settings-button').setAttribute('aria-label',tr('settings'));
 
-    const options = themeOrder.map(value => ({
-      value, name: tr('themes')[themes.indexOf(value)], matches: 0
-    })).concat(rewardThemes);
-    $('theme').replaceChildren(...options.map(theme => {
-      const option = document.createElement('option');
-      option.value = theme.value;
-      option.disabled = !themeAvailable(theme.value);
-      option.textContent = DominoI18n.text(theme.name, prefs.language);
-      if (option.disabled) option.textContent += ` · ${stats.completedMatches}/${theme.matches}`;
-      return option;
-    }));
+    const selector = $('theme');
+    const active = prefs.theme === 'contrast' ? prefs.previousTheme : prefs.theme;
+    const featured = themeOrder.slice(0, 4);
+    selector.replaceChildren(...[...new Set([...featured, active])].map(id =>
+      new Option(themeName(id), id)), new Option(GamesChestThemeGallery.more, 'gallery'));
     $('theme').value = prefs.theme === 'contrast' ? prefs.previousTheme : prefs.theme;
     $('contrast').textContent = prefs.language === 'pl' ? '◐ Kontrast' : '◐ Contrast';
     $('contrast').setAttribute('aria-label',prefs.language === 'pl' ? 'Wysoki kontrast' : 'High contrast');
@@ -699,7 +693,7 @@
   document.addEventListener('gc-welcome-close', schedule);
   function schedule() {
     clearTimeout(timer);
-    if ($('settings').open || $('confirm-backup').open || state.turn !== 1 || state.roundResult || state.matchWinner !== null) return;
+    if ($('settings').open || $('confirm-backup').open || $('theme-gallery')?.open || state.turn !== 1 || state.roundResult || state.matchWinner !== null) return;
     timer = setTimeout(() => {
       const move = G.choose(state);
       if (move) G.play(state,move.id,move.arm,move.declared); else G.draw(state);
@@ -854,7 +848,36 @@
   });
   $('settings-button').onclick=()=>{clearTimeout(timer);$('settings').showModal();};
   $('language').onchange=e=>{prefs.language=e.target.value;render();};
-  $('theme').onchange=e=>{if(!themeAvailable(e.target.value))return;prefs.theme=e.target.value;prefs.previousTheme=prefs.theme;render();};
+  function themeName(id) {
+    return themes.includes(id) ? tr('themes')[themes.indexOf(id)] :
+      DominoI18n.text(rewardThemes.find(reward => reward.value === id)?.name ?? id, prefs.language);
+  }
+  function chooseTheme(id) {
+    if (!themeAvailable(id)) return;
+    prefs.theme = prefs.previousTheme = id;
+    render();
+  }
+  $('theme').onchange = event => {
+    const selector = event.target;
+    if (selector.value !== 'gallery') return chooseTheme(selector.value);
+    const current = prefs.theme === 'contrast' ? prefs.previousTheme : prefs.theme;
+    selector.value = current;
+    clearTimeout(timer);
+    GamesChestThemeGallery.open($('theme-gallery'), {
+      entries: [...themeOrder, ...rewardThemes.map(reward => reward.value)].map(id => {
+        const reward = rewardThemes.find(theme => theme.value === id);
+        return { id, label: themeName(id), available: themeAvailable(id), reward: reward && {
+          goal: reward.matches, count: stats.completedMatches ?? 0, description: GamesChestThemeGallery.completed
+        } };
+      }),
+      featured: themeOrder.slice(0, 4), current, trigger: selector, choose: chooseTheme, onClose: schedule,
+      preview: ({ id }) => GamesChestThemeGallery.scene({
+        palette: id === 'garden' ? 'sage' : id,
+        image: id === 'garden' ? 'garden.webp' : undefined,
+        layout: 'domino', items: [{ a: 2, b: 4 }, { a: 4, b: 6 }].map((tile, index) => tileNode({ ...tile, id: 'preview-' + index })), columns: 2
+      })
+    });
+  };
   $('contrast').onclick=()=>{if(prefs.theme==='contrast')prefs.theme=prefs.previousTheme;else{prefs.previousTheme=prefs.theme;prefs.theme='contrast';}render();};
   $('large').onchange=e=>{prefs.large=e.target.checked;render();};
   $('history-toggle').onchange=e=>{prefs.history=e.target.checked;render();};
