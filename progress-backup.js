@@ -4,7 +4,8 @@
  if(typeof module==='object'&&module.exports)module.exports=api;else root.DominoProgressBackup=api;
 })(globalThis,results=>{
  const counters=['matches','wins','points','opponentPoints','completedMatches'];
- const rewards=['copper','night-sky'], badges=['badgeFirst','badgeFive','badgeTen'];
+ const themeGoals=Object.freeze({garden:1,tropics:2,beach:3,'orange-grove':5,copper:3,'night-sky':10});
+ const rewards=Object.keys(themeGoals), badges=['badgeFirst','badgeFive','badgeTen'];
  const object=v=>v&&typeof v==='object'&&!Array.isArray(v);
  const exact=(v,keys)=>object(v)&&Object.keys(v).length===keys.length&&keys.every(k=>Object.hasOwn(v,k));
  const count=v=>Number.isSafeInteger(v)&&v>=0;
@@ -34,7 +35,7 @@
  function earned(p){
   const t=tally(p.results), totals=Object.fromEntries(counters.map(k=>[k,t[k]+p.legacy[k]]));
   return {...totals,results:structuredClone(p.results),
-   unlockedThemes:rewards.filter((id,i)=>p.unlockedThemes.includes(id)||totals.completedMatches>=(i?10:3)),
+   unlockedThemes:rewards.filter(id=>p.unlockedThemes.includes(id)||totals.completedMatches>=themeGoals[id]),
    achievements:badges.filter((id,i)=>p.achievements.includes(id)||(i===0?totals.wins>=1:i===1?totals.wins>=5:totals.completedMatches>=10))};
  }
  function read(stats){
@@ -99,5 +100,5 @@
   const next={...envelope,prefs:importPreferences(candidate.preferences),stats};
   storage.setItem(key,JSON.stringify(next));return next;
  }
- return {read,merge,tally,earned,validProgress,schema,exportPreferences,importPreferences,readLegacy,persist,counters};
+ return {themeGoals,read,merge,tally,earned,validProgress,schema,exportPreferences,importPreferences,readLegacy,persist,counters};
 });

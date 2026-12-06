@@ -11,13 +11,11 @@
   };
   for(const lang of DominoI18n.languages)if(!dictionary[lang])dictionary[lang]=dictionary.en;
   DominoI18n.addLanguages(document.getElementById('language'));
-  const themes = ['porcelain','ink','sage','studio','forma','energy','tangerine','ukraine','classic','garden','contrast'];
-  // Keep the shared menu order independent of translated labels.
-  const themeOrder = ['classic','garden','sage','ink','studio','forma','energy','tangerine','porcelain','ukraine'];
-  const rewardThemes = [
-    { value: 'copper', name: 'Copper', matches: 3 },
-    { value: 'night-sky', name: 'Night sky', matches: 10 }
-  ];
+  const catalogue = GamesChestThemeGallery.catalogue;
+  const themeOrder = catalogue.standardIds;
+  const themes = [...themeOrder, 'contrast'];
+  const rewardThemes = Object.entries(DominoProgressBackup.themeGoals).map(([value, matches]) => ({ value, matches }));
+  const scenicId = id => id === 'night-sky' ? 'starry-sky' : id;
   const themeAvailable = value => themes.includes(value) ||
     rewardThemes.some(reward => reward.value === value && (stats.completedMatches >= reward.matches || stats.unlockedThemes?.includes(value)));
   const key = 'domino-save-v1';
@@ -38,6 +36,9 @@
     }
   } catch { storageProblem = true; }
   stats.completedMatches ??= stats.matches;
+  if (prefs.theme === 'garden' || prefs.previousTheme === 'garden') {
+    stats.unlockedThemes = [...new Set([...(stats.unlockedThemes ?? []), 'garden'])];
+  }
   if (!dictionary[prefs.language]) prefs.language = 'pl';
   if (!themeAvailable(prefs.theme)) prefs.theme = 'classic';
   if (!themeAvailable(prefs.previousTheme) || prefs.previousTheme === 'contrast') prefs.previousTheme = 'classic';
@@ -92,7 +93,10 @@
   }
   function labels() {
     document.documentElement.lang = prefs.language;
-    document.documentElement.dataset.theme = prefs.theme;
+    const root = document.documentElement;
+    root.dataset.theme = prefs.theme === 'night-sky' ? 'night-sky' : prefs.theme === 'garden' ? 'garden' : catalogue.palette(prefs.theme);
+    if (Object.hasOwn(DominoProgressBackup.themeGoals, prefs.theme)) root.dataset.scenicReward = scenicId(prefs.theme);
+    else delete root.dataset.scenicReward;
     document.body.classList.toggle('large', prefs.large);
     const map = { 'language-label':'language','theme-label':'theme','new-game':'new','you-label':'you','computer-label':'computer',target:'target','hand-label':'hand',draw:'draw','wins-label':'wins','matches-label':'matches','match-points-label':'matchPoints','local-note':'local','settings-title':'settings','starter-label':'starter','alternate-option':'alternate','winner-option':'winner','tie-note':'tie','large-label':'large','progress-toggle-label':'progressToggle','setting-note':'settingNote','confirm-title':'confirm','confirm-text':'confirmText',cancel:'cancel','confirm-new':'new' };
     for (const [id, name] of Object.entries(map)) $(id).textContent = tr(name);
@@ -385,7 +389,7 @@
     const label = [text('My progress'), text('Games won') + ': ' + wins];
     if (reward) {
       const count = number.format(stats.completedMatches) + '/' + number.format(reward.matches);
-      const detail = text('Next reward') + ': ' + text(reward.name) + ' · ' + count + ' · ' + text('Completed games');
+      const detail = text('Next reward') + ': ' + themeName(reward.value) + ' · ' + count + ' · ' + text('Completed games');
       $('progress-next-count').textContent = count;
       $('progress-reward-detail').textContent = detail;
       label.push(detail);
@@ -545,12 +549,16 @@
     $('backup-status').textContent=backupMessage==='success'?copy[4]+(backupSkipped?' '+(preferencesTransferStrings[prefs.language]||preferencesTransferStrings.en)[backupSkipped==='locked'?6:7]:''):backupMessage?backupError(backupMessage):'';
   }
   function backupPlan(candidate) {
-    const merged=backupAdapter.merge(backupAdapter.read(stats),candidate);
+    const preservingGarden = candidate.preferences.theme === 'garden' && !candidate.progress.unlockedThemes.includes('garden');
+    const data = preservingGarden ? { ...candidate, progress: {
+      ...candidate.progress, unlockedThemes: [...candidate.progress.unlockedThemes, 'garden']
+    } } : candidate;
+    const merged=backupAdapter.merge(backupAdapter.read(stats),data);
     const imported=GamesChestPreferences.resolveTheme(candidate.preferences,
       prefs.theme==='contrast'?prefs.previousTheme:prefs.theme,
       id=>themes.includes(id)&&id!=='contrast'||rewardThemes.some(r=>r.value===id),
       id=>!rewardThemes.some(r=>r.value===id)||merged.unlockedThemes.includes(id));
-    return {merged,imported};
+    return {merged,imported,data};
   }
   $('export-backup').onclick=()=>{
     try {
@@ -599,7 +607,7 @@
     try {
       const plan=backupPlan(pendingBackup);
       const next=backupAdapter.persist(localStorage,key,{version:1,state,prefs,stats,undoHistory},
-        {...pendingBackup,preferences:plan.imported.preferences});
+        {...plan.data,preferences:plan.imported.preferences});
       stats=next.stats;prefs=next.prefs;storageProblem=false;backupMessage='success';backupSkipped=plan.imported.skipped||'';
       $('confirm-backup').close();render();
     }catch{ $('backup-error').textContent=backupError('write');$('backup-error').hidden=false; }
@@ -849,8 +857,7 @@
   $('settings-button').onclick=()=>{clearTimeout(timer);$('settings').showModal();};
   $('language').onchange=e=>{prefs.language=e.target.value;render();};
   function themeName(id) {
-    return themes.includes(id) ? tr('themes')[themes.indexOf(id)] :
-      DominoI18n.text(rewardThemes.find(reward => reward.value === id)?.name ?? id, prefs.language);
+    return catalogue.name(scenicId(id));
   }
   function chooseTheme(id) {
     if (!themeAvailable(id)) return;
@@ -872,8 +879,8 @@
       }),
       featured: themeOrder.slice(0, 4), current, trigger: selector, choose: chooseTheme, onClose: schedule,
       preview: ({ id }) => GamesChestThemeGallery.scene({
-        palette: id === 'garden' ? 'sage' : id,
-        image: id === 'garden' ? 'garden.webp' : undefined,
+        palette: catalogue.palette(scenicId(id)),
+        image: catalogue.pictures[scenicId(id)],
         layout: 'domino', items: [{ a: 2, b: 4 }, { a: 4, b: 6 }].map((tile, index) => tileNode({ ...tile, id: 'preview-' + index })), columns: 2
       })
     });

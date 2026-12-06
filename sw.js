@@ -1,7 +1,15 @@
 const cachePrefix = 'domino-offline-';
-const cacheName = cachePrefix + '1.17.1';
+const cacheName = cachePrefix + '1.18.0';
 const scope = self.registration.scope;
 const assetNames = [
+  'andromeda-portrait.webp',
+  'starry-sky.webp',
+  'copper-portrait.webp',
+  'copper-table.webp',
+  'orange-grove.webp',
+  'beach.webp',
+  'tropics.webp',
+
   "shared-theme-gallery.js", "shared-theme-gallery.css",
   "shared-welcome.js", "shared-welcome.css",
   "shared-theme-components.css",
