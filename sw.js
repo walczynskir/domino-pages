@@ -1,38 +1,41 @@
 const cachePrefix = 'domino-offline-';
-const cacheName = cachePrefix + '1.18.0';
+const cacheName = cachePrefix + '1.18.1';
 const scope = self.registration.scope;
 const assetNames = [
-  'andromeda-portrait.webp',
-  'starry-sky.webp',
-  'copper-portrait.webp',
-  'copper-table.webp',
-  'orange-grove.webp',
-  'beach.webp',
-  'tropics.webp',
-
-  "shared-theme-gallery.js", "shared-theme-gallery.css",
   "shared-welcome.js", "shared-welcome.css",
-  "shared-theme-components.css",
   "game-update.js",
   "game-install.js",
   "shared-footer.css",
   "shared-footer.js",
   "games-chest/domino-icon.png",
-
   "statistics-reset.js",
   'progress.css', 'shared-preferences.js', 'shared-progress-backup.js', 'progress-backup.js', 'preferences-strings.js',
   'app.js', 'apple-touch-icon.png', 'board-view.js', 'credits.html',
   'credits.js', 'engine.js', 'favicon.ico', 'favicon.svg',
-  'undo.js', 'results.js', 'game.js', 'games-chest-menu.css', 'games-chest-menu.js', 'garden.webp',
+  'undo.js', 'results.js', 'game.js', 'games-chest-menu.css', 'games-chest-menu.js',
   'games-chest/games.json', 'games-chest/pan-icon.png', 'games-chest/tysiac-icon.svg', 'games-chest/sudoku-logo.svg', 'games-chest/eightaces-icon.png',
   'games-chest/garibaldka-icon.png', 'games-chest/gomoku-icon.png',
   'games-chest/kierki-icon.png',
   'help.js', 'history.js', 'i18n.js', 'icon-192.png',
   'icon-512.png', 'icon-maskable.png', 'index.html', 'locales.js',
   'logo.png', 'favicon-16.png', 'favicon-32.png', 'logo.svg', 'manifest.webmanifest', 'settings-gear.svg', 'shared-game.css',
-  'shared-palettes.css',
   'shared-victory.css', 'shared-victory.js', 'style.css', 'themes.css',
   'shared-settings.css', 'settings.css', 'settings-strings.js', 'toolbar.css', 'version.json',
+  // Games Chest UI assets
+  "vendor/games-chest-ui/andromeda-portrait.webp",
+  "vendor/games-chest-ui/beach.webp",
+  "vendor/games-chest-ui/copper-portrait.webp",
+  "vendor/games-chest-ui/copper-table.webp",
+  "vendor/games-chest-ui/garden.webp",
+  "vendor/games-chest-ui/orange-grove.webp",
+  "vendor/games-chest-ui/shared-palettes.css",
+  "vendor/games-chest-ui/shared-theme-components.css",
+  "vendor/games-chest-ui/shared-theme-gallery.css",
+  "vendor/games-chest-ui/shared-theme-gallery.js",
+  "vendor/games-chest-ui/starry-sky.webp",
+  "vendor/games-chest-ui/tropics.webp",
+  "vendor/games-chest-ui/manifest.json",
+  // End Games Chest UI assets
 ];
 const assets = new Set(assetNames.map(name => new URL(name, scope).href));
 

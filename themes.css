@@ -1133,7 +1133,7 @@ html[dir="rtl"] .eyebrow{letter-spacing:normal}
   --table: #56704e;
 }
 [data-theme="garden"] body {
-  background: linear-gradient(#17251738, #17251738), url("garden.webp") center / cover no-repeat fixed;
+  background: linear-gradient(#17251738, #17251738), url("vendor/games-chest-ui/garden.webp") center / cover no-repeat fixed;
 }
 [data-theme="garden"] body > :is(header, footer) {
   background-color: var(--paper);
