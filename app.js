@@ -114,12 +114,8 @@
     $('credits-link').href = `credits.html?lang=${prefs.language}`;
     $('settings-button').setAttribute('aria-label',tr('settings'));
 
-    const selector = $('theme');
     const active = prefs.theme === 'contrast' ? prefs.previousTheme : prefs.theme;
-    const featured = themeOrder.slice(0, 4);
-    selector.replaceChildren(...[...new Set([...featured, active])].map(id =>
-      new Option(themeName(id), id)), new Option(GamesChestThemeGallery.more, 'gallery'));
-    $('theme').value = prefs.theme === 'contrast' ? prefs.previousTheme : prefs.theme;
+    updateThemeTrigger(themeName(active), DominoI18n.text('Appearance', prefs.language));
     $('contrast').textContent = prefs.language === 'pl' ? '◐ Kontrast' : '◐ Contrast';
     $('contrast').setAttribute('aria-label',prefs.language === 'pl' ? 'Wysoki kontrast' : 'High contrast');
     $('large-label').textContent = 'A+';
@@ -864,11 +860,9 @@
     prefs.theme = prefs.previousTheme = id;
     render();
   }
-  $('theme').onchange = event => {
-    const selector = event.target;
-    if (selector.value !== 'gallery') return chooseTheme(selector.value);
+  const updateThemeTrigger = GamesChestThemeGallery.mountTrigger($('theme'), { dialog: $('theme-gallery'), open: openGallery });
+  function openGallery() {
     const current = prefs.theme === 'contrast' ? prefs.previousTheme : prefs.theme;
-    selector.value = current;
     clearTimeout(timer);
     GamesChestThemeGallery.open($('theme-gallery'), {
       entries: [...themeOrder, ...rewardThemes.map(reward => reward.value)].map(id => {
@@ -877,14 +871,14 @@
           goal: reward.matches, count: stats.completedMatches ?? 0, description: GamesChestThemeGallery.completed
         } };
       }),
-      featured: themeOrder.slice(0, 4), current, trigger: selector, choose: chooseTheme, onClose: schedule,
+      featured: themeOrder.slice(0, 4), current, trigger: $('theme'), choose: chooseTheme, onClose: schedule,
       preview: ({ id }) => GamesChestThemeGallery.scene({
         palette: catalogue.palette(scenicId(id)),
         image: catalogue.pictures[scenicId(id)],
         layout: 'domino', items: [{ a: 2, b: 4 }, { a: 4, b: 6 }].map((tile, index) => tileNode({ ...tile, id: 'preview-' + index })), columns: 2
       })
     });
-  };
+  }
   $('contrast').onclick=()=>{if(prefs.theme==='contrast')prefs.theme=prefs.previousTheme;else{prefs.previousTheme=prefs.theme;prefs.theme='contrast';}render();};
   $('large').onchange=e=>{prefs.large=e.target.checked;render();};
   $('history-toggle').onchange=e=>{prefs.history=e.target.checked;render();};
