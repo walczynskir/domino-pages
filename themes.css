@@ -111,7 +111,7 @@ header{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;
 header .header-controls{display:contents}
 header .brand{grid-column:1;grid-row:1;align-self:center;font-size:26px;line-height:1.15}
 header .accessibility-controls,.large header .accessibility-controls{grid-column:2;grid-row:1;display:flex;flex-wrap:nowrap;align-items:center;gap:10px;justify-content:flex-end}
-header #contrast{width:auto;min-height:34px;padding:5px 11px;white-space:nowrap;background:var(--paper);color:var(--ink);border:1px solid var(--ink);font-size:12px;line-height:1.2;border-radius:999px}
+header #contrast{width:auto;min-height:34px;padding:5px 11px;white-space:nowrap;background:var(--paper);color:var(--ink);border:1px solid var(--ink);font-size:12px;line-height:1.2}
 header #contrast[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
 header .text-size-control,.large header .text-size-control{display:flex;align-items:center;gap:6px;min-width:0;white-space:nowrap;font-size:20px;font-weight:700;line-height:1}
 header .text-size-control input{width:18px;height:18px;margin:0}
