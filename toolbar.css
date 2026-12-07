@@ -26,6 +26,7 @@ body:is(.table-only, :not(.table-only)) .game-column > .game-toolbar button {
   min-width: 44px;
   min-height: 44px;
   padding: 8px 12px;
+  border-radius: var(--palette-toolbar-radius, var(--control-radius));
   font-size: inherit;
   white-space: nowrap;
 }
