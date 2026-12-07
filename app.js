@@ -715,6 +715,7 @@
   $('declaration-penalty').onchange=e=>{prefs.declarationPenalty=e.target.value;state.settings.declarationPenalty=prefs.declarationPenalty;render();};
   $('must-draw').onchange=e=>{prefs.mustDraw=e.target.checked;state.settings.mustDraw=prefs.mustDraw;render();};
   $('continue').onclick=()=>{clearTimeout(timer);if(state.matchWinner!==null){state=G.nextMatch(state);undoHistory=DominoUndo.create(state);state.settings.roundStarter=prefs.starter;state.settings.aiDifficulty=prefs.aiDifficulty;state.settings.declarationPenalty=prefs.declarationPenalty;state.settings.mustDraw=prefs.mustDraw;state.settings.requireDeclaration=prefs.requireDeclaration;state.settings.openingDoublesOnly=prefs.openingDoublesOnly;}else G.nextRound(state);selected=null;declaredMove=null;render();schedule();};
+  const showNewGameDialog = GamesChestNewGameDialog.mount($('confirm'));
   function replaceMatch() {
     clearTimeout(timer);
     try {
@@ -728,7 +729,7 @@
     } catch {
       storageProblem = true;
       $('confirm-text').textContent = tr('storage');
-      if (!$('confirm').open) $('confirm').showModal();
+      showNewGameDialog({ opener: $('new-game') });
     }
   }
   $('new-game').onclick = () => {
@@ -736,13 +737,9 @@
     if (!DominoResults.unfinished(state)) { replaceMatch(); return; }
     $('confirm-text').textContent = DominoI18n.text('Starting a new game counts the current game as a loss.', prefs.language);
     $('confirm-text').textContent += ' ' + DominoI18n.text('The computer receives {points} game points.', prefs.language).replace('{points}', E.matchPoints(state.scores[0]));
-    $('confirm').showModal();
+    showNewGameDialog({ opener: $('new-game') });
   };
-  $('cancel').onclick = () => $('confirm').close();
-  $('confirm').addEventListener('close', () => {
-    $('new-game').focus({ preventScroll: true });
-    schedule();
-  });
+  $('confirm').addEventListener('close', schedule);
   $('confirm-new').onclick = () => { if ($('confirm').open) replaceMatch(); };
   $('help-button').onclick=()=>{clearTimeout(timer);DominoHelp.open(prefs.language,schedule);};
   const settings = $('settings');
