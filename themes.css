@@ -54,9 +54,8 @@ button:not(.tile),select{border-radius:var(--control-radius)}
 }
 @media(max-width:420px){
  .header-controls{width:100%;justify-items:stretch}
- .accessibility-controls,.preferences{justify-content:flex-end}
+ .accessibility-controls{justify-content:flex-end}
  .large .accessibility-controls{flex-wrap:wrap;justify-content:flex-start}
- .large .preferences{flex-wrap:wrap}
 }
 .turn-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 /* A long arm scrolls inside the table, never widens the page. */
@@ -115,18 +114,12 @@ header #contrast{width:auto;min-height:34px;padding:5px 11px;white-space:nowrap;
 header #contrast[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
 header .text-size-control,.large header .text-size-control{display:flex;align-items:center;gap:6px;min-width:0;white-space:nowrap;font-size:20px;font-weight:700;line-height:1}
 header .text-size-control input{width:18px;height:18px;margin:0}
-header .preferences,.large header .preferences{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:center}
-header .preferences label{min-width:0}
-header .preferences label>span{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-header .preferences :is(select,.gc-theme-trigger){width:100%;max-width:none;min-width:0;min-height:44px;padding:9px 12px;font-size:14px}
+header .gc-preference-fields{grid-column:1/-1;grid-row:2}
 .intro-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
 @media(max-width:640px){
  header{gap:12px;padding:12px 14px}
  header .brand{font-size:23px;letter-spacing:-.6px}
  header .accessibility-controls,.large header .accessibility-controls{gap:9px}
- header .preferences,.large header .preferences{gap:10px}
- header .preferences :is(select,.gc-theme-trigger){min-height:44px;font-size:13px}
- .large header .preferences :is(select,.gc-theme-trigger){font-size:16px}
  .intro-actions{gap:5px;flex-wrap:wrap;justify-content:flex-end;max-width:125px}
  .intro-actions #new-game{font-size:12px;padding:8px 12px}
 }
