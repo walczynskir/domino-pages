@@ -95,6 +95,7 @@
     document.documentElement.lang = prefs.language;
     const root = document.documentElement;
     root.dataset.theme = prefs.theme === 'night-sky' ? 'night-sky' : prefs.theme === 'garden' ? 'garden' : catalogue.palette(prefs.theme);
+    root.dataset.gcPalette = scenicId(prefs.theme);
     if (Object.hasOwn(DominoProgressBackup.themeGoals, prefs.theme)) root.dataset.scenicReward = scenicId(prefs.theme);
     else delete root.dataset.scenicReward;
     document.body.classList.toggle('large', prefs.large);
@@ -873,7 +874,7 @@
       }),
       featured: themeOrder.slice(0, 4), current, trigger: $('theme'), choose: chooseTheme, onClose: schedule,
       preview: ({ id }) => GamesChestThemeGallery.scene({
-        palette: catalogue.palette(scenicId(id)),
+        theme: scenicId(id),
         image: catalogue.pictures[scenicId(id)],
         layout: 'domino', items: [{ a: 2, b: 4 }, { a: 4, b: 6 }].map((tile, index) => tileNode({ ...tile, id: 'preview-' + index })), columns: 2
       })
