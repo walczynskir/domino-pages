@@ -1,5 +1,5 @@
 const cachePrefix = 'domino-offline-';
-const cacheName = cachePrefix + '1.20.2';
+const cacheName = cachePrefix + '1.20.3';
 const scope = self.registration.scope;
 const assetNames = [
   "shared-welcome.js", "shared-welcome.css",
@@ -42,6 +42,7 @@ const assetNames = [
   "vendor/games-chest-ui/contrast-control.css",
   "vendor/games-chest-ui/new-game-dialog.css",
   "vendor/games-chest-ui/new-game-dialog.js",
+  "vendor/games-chest-ui/dialog-buttons.css",
   "vendor/games-chest-ui/manifest.json",
   // End Games Chest UI assets
 ];
