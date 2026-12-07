@@ -485,7 +485,6 @@ html[dir="rtl"] .eyebrow{letter-spacing:normal}
 }
 
 @media (orientation: landscape) and (max-height: 560px) {
-  .table-only .game-toolbar button:not(.shared-settings-button),
   .table-only .turn-actions button,
   .table-only .choices button,
   .table-only .round-actions button {
@@ -630,18 +629,10 @@ html[dir="rtl"] .eyebrow{letter-spacing:normal}
     grid-column: 1 / -1;
     grid-row: 1;
   }
-  .table-only .game-toolbar #new-game {
-    justify-self: start;
-    max-inline-size: 100%;
-    padding-inline: 8px;
-    white-space: normal;
-  }
   .table-only .game-toolbar .game-tools {
     flex-wrap: nowrap;
     gap: 4px;
   }
-  .table-only #fullscreen .fullscreen-label { display: none; }
-  .table-only #fullscreen .fullscreen-icon { display: inline; }
   .table-only #fullscreen-history {
     min-inline-size: 44px;
     min-block-size: 44px;
@@ -651,13 +642,6 @@ html[dir="rtl"] .eyebrow{letter-spacing:normal}
   .table-only #fullscreen-history::before {
     content: "☰" / "";
     font-size: 16px;
-  }
-}
-@media (max-width: 400px) {
-  .table-only .game-toolbar #help-button {
-    max-inline-size: 80px;
-    white-space: normal;
-    padding-inline: 5px;
   }
 }
 #history-drawer {
@@ -768,7 +752,6 @@ html[dir="rtl"] .eyebrow{letter-spacing:normal}
   }
   .table-only .game-toolbar .scoreboard { flex-basis: 138px; }
   .table-only .game-toolbar .game-tools { gap: 4px; }
-  .table-only .game-toolbar button:not(.shared-settings-button) { padding-inline: 7px; }
   .table-only .move-feedback {
     display: flex;
     gap: 6px;
@@ -826,7 +809,7 @@ html[dir="rtl"] .eyebrow{letter-spacing:normal}
     flex-wrap: nowrap;
     margin-inline-start: 0;
   }
-  .table-only .game-toolbar :is(.fullscreen-label, #target) {
+  .table-only .game-toolbar #target {
     display: none;
   }
   .table-only .game-toolbar .scoreboard {
@@ -977,19 +960,6 @@ html[dir="rtl"] .eyebrow{letter-spacing:normal}
   }
   .table-only #fullscreen-history { font-size: 12px; }
   .table-only #fullscreen-history::before { content: none; }
-  .table-only .game-toolbar button:not(.shared-settings-button) {
-    width: 100%;
-    min-width: 0;
-    min-height: clamp(28px, 8dvh, 40px);
-    font-size: 12px;
-    padding: 3px 4px;
-    white-space: normal;
-  }
-  .table-only .game-toolbar button.shared-settings-button { inline-size: 100%; }
-  .table-only .game-toolbar #fullscreen .fullscreen-icon {
-    display: inline;
-    font-size: 19px;
-  }
   .table-only .game .opponent {
     background: var(--wash);
     border-radius: 8px;

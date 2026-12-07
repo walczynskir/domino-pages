@@ -99,7 +99,7 @@
     if (Object.hasOwn(DominoProgressBackup.themeGoals, prefs.theme)) root.dataset.scenicReward = scenicId(prefs.theme);
     else delete root.dataset.scenicReward;
     document.body.classList.toggle('large', prefs.large);
-    const map = { 'language-label':'language','theme-label':'theme','new-game':'new','you-label':'you','computer-label':'computer',target:'target','hand-label':'hand',draw:'draw','wins-label':'wins','matches-label':'matches','match-points-label':'matchPoints','local-note':'local','settings-title':'settings','starter-label':'starter','alternate-option':'alternate','winner-option':'winner','tie-note':'tie','large-label':'large','progress-toggle-label':'progressToggle','setting-note':'settingNote','confirm-title':'confirm','confirm-text':'confirmText',cancel:'cancel','confirm-new':'new' };
+    const map = { 'language-label':'language','theme-label':'theme','you-label':'you','computer-label':'computer',target:'target','hand-label':'hand',draw:'draw','wins-label':'wins','matches-label':'matches','match-points-label':'matchPoints','local-note':'local','settings-title':'settings','starter-label':'starter','alternate-option':'alternate','winner-option':'winner','tie-note':'tie','large-label':'large','progress-toggle-label':'progressToggle','setting-note':'settingNote','confirm-title':'confirm','confirm-text':'confirmText',cancel:'cancel','confirm-new':'new' };
     for (const [id, name] of Object.entries(map)) $(id).textContent = tr(name);
     document.querySelector('.board-zoom-controls').setAttribute('aria-label',prefs.language==='pl'?'Powiększenie planszy':'Board zoom');
     $('table').setAttribute('aria-label',prefs.language==='pl'?'Plansza domino':'Domino board');
@@ -110,7 +110,6 @@
     $('drop-plain').textContent=prefs.language==='pl'?'Dołóż bez meldunku':'Place without declaring';
     $('drop-declare').textContent=prefs.language==='pl'?'Melduję i dokładam':'Declare and place';
     $('drop-cancel').textContent=tr('cancel');
-    $('help-button').textContent = prefs.language === 'pl' ? 'Jak grać?' : DominoI18n.text('How to play',prefs.language);
     $('credits-link').textContent = prefs.language === 'pl' ? 'Autorzy i licencje' : 'Credits and licenses';
     $('credits-link').href = `credits.html?lang=${prefs.language}`;
     $('settings-button').setAttribute('aria-label',tr('settings'));
@@ -609,41 +608,36 @@
       $('confirm-backup').close();render();
     }catch{ $('backup-error').textContent=backupError('write');$('backup-error').hidden=false; }
   };
-  function toolbarButton(id, icon, label) {
+  const toolbar = document.querySelector('.game-toolbar');
+  const updateNewGame = GamesChestNewGame.mount($('new-game-controls'), {
+    startId: 'new-game', dialog: $('confirm')
+  });
+  const refreshToolbar = GamesChestToolbar.mount(toolbar);
+  function setToolbarLabel(id, label) {
     const button = $(id);
+    button.querySelector('[data-gc-toolbar-label]').textContent = label;
     button.setAttribute('aria-label', label);
     button.title = label;
-    const symbol = document.createElement('span');
-    symbol.className = 'toolbar-icon' + (id === 'fullscreen' ? ' fullscreen-icon' : '');
-    symbol.setAttribute('aria-hidden', 'true');
-    symbol.setAttribute('translate', 'no');
-    symbol.textContent = icon;
-    const text = document.createElement('span');
-    text.className = 'toolbar-label' + (id === 'fullscreen' ? ' fullscreen-label' : '');
-    text.textContent = label;
-    button.replaceChildren(symbol, text);
   }
   function renderToolbar() {
-    for (const [id, source, icon, entries] of [
-      ['undo', 'Undo', '↶', undoHistory.past],
-      ['redo', 'Redo', '↷', undoHistory.future]
+    for (const [id, source, entries] of [
+      ['undo', 'Undo', undoHistory.past],
+      ['redo', 'Redo', undoHistory.future]
     ]) {
-      toolbarButton(id, icon, DominoI18n.text(source, prefs.language));
+      setToolbarLabel(id, DominoI18n.text(source, prefs.language));
       $(id).hidden = !prefs.undoEnabled;
       $(id).disabled = !entries.length;
     }
     $('undo-enabled').checked = !!prefs.undoEnabled;
-    toolbarButton('new-game', '+', DominoI18n.text('New game', prefs.language));
-    toolbarButton('help-button', '?', $('help-button').textContent);
-    $('fullscreen-history').textContent = '☰';
-    $('fullscreen-history').setAttribute('aria-label', DominoI18n.text('Game history', prefs.language));
-    $('fullscreen-history').title = DominoI18n.text('Game history', prefs.language);
+    updateNewGame({ label: tr('new'), confirmStart: DominoResults.unfinished(state) });
+    setToolbarLabel('help-button', prefs.language === 'pl' ? 'Jak grać?' : DominoI18n.text('How to play', prefs.language));
+    setToolbarLabel('settings-button', tr('settings'));
+    setToolbarLabel('fullscreen-history', DominoI18n.text('Game history', prefs.language));
     const full = document.body.classList.contains('table-only');
-    toolbarButton('fullscreen', '⛶', DominoI18n.text(full ? 'Exit full screen' : 'Full screen', prefs.language));
+    setToolbarLabel('fullscreen', DominoI18n.text(full ? 'Exit full screen' : 'Full screen', prefs.language));
     fitToolbar();
   }
   function fitToolbar() {
-    const toolbar = document.querySelector('.game-toolbar');
     const sidebar = document.body.classList.contains('table-only') &&
       matchMedia('(orientation: landscape) and (min-width: 600px) and (max-height: 560px)').matches;
     const portrait = document.body.classList.contains('table-only') &&
@@ -675,24 +669,9 @@
       balanceHand('opponent-hand');
       balanceHand('hand');
     }
-    toolbar.classList.remove('toolbar-compact', 'toolbar-icons', 'toolbar-new-icon', 'toolbar-picker-icon', 'toolbar-overflow');
-    if (sidebar) {
-      toolbar.classList.add('toolbar-compact', 'toolbar-icons', 'toolbar-picker-icon');
-      return;
-    }
-    const style = getComputedStyle(toolbar);
-    const available = toolbar.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
-    const required = () => $('new-game').getBoundingClientRect().width +
-      toolbar.querySelector('.game-tools').getBoundingClientRect().width + 8;
-    if (required() > available) toolbar.classList.add('toolbar-compact');
-    if (required() > available) toolbar.classList.add('toolbar-icons');
-    if (required() > available) toolbar.classList.add('toolbar-new-icon');
-    if (required() > available) toolbar.classList.add('toolbar-picker-icon');
-    if (required() > available) toolbar.classList.add('toolbar-overflow');
+    refreshToolbar();
   }
   window.addEventListener('resize', fitToolbar);
-  document.querySelector('#game-picker-button').addEventListener('game-picker-label-change', fitToolbar);
-  if (typeof ResizeObserver !== 'undefined') new ResizeObserver(fitToolbar).observe(document.querySelector('.game-column'));
 
   document.addEventListener('gc-welcome-open', () => clearTimeout(timer));
   document.addEventListener('gc-welcome-close', schedule);
@@ -760,7 +739,10 @@
     $('confirm').showModal();
   };
   $('cancel').onclick = () => $('confirm').close();
-  $('confirm').addEventListener('close', schedule);
+  $('confirm').addEventListener('close', () => {
+    $('new-game').focus({ preventScroll: true });
+    schedule();
+  });
   $('confirm-new').onclick = () => { if ($('confirm').open) replaceMatch(); };
   $('help-button').onclick=()=>{clearTimeout(timer);DominoHelp.open(prefs.language,schedule);};
   const settings = $('settings');
@@ -793,7 +775,7 @@
   }
   $('settings-dismiss').onclick = () => settings.close();
   settings.addEventListener('close', () => {
-    if (!settings.open) { backupRead++; $('settings-button').focus({preventScroll:true}); schedule(); }
+    if (!settings.open) { backupRead++; GamesChestToolbar.focus($('settings-button')); schedule(); }
   });
   $('settings-save-retry').onclick = save;
   document.querySelector('.move-feedback').append($('fullscreen-history'));
@@ -820,7 +802,7 @@
     const label = open ? 'Exit full screen' : 'Full screen';
     fullscreenButton.setAttribute('aria-label', label);
     fullscreenButton.title = label;
-    fullscreenButton.querySelector('.fullscreen-label').textContent = label;
+    $('fullscreen-label').textContent = label;
     DominoI18n.apply(fullscreenButton, prefs.language);
     balanceHand("opponent-hand");
     balanceHand("hand");
@@ -849,8 +831,9 @@
         !document.body.classList.contains('table-only') || document.querySelector('dialog[open]')) return;
     event.preventDefault();
     exitTableOnly();
-    fullscreenButton.focus();
+    GamesChestToolbar.focus(fullscreenButton);
   });
+  $('game-picker').addEventListener('close', () => GamesChestToolbar.focus($('game-picker-button')));
   $('settings-button').onclick=()=>{clearTimeout(timer);$('settings').showModal();};
   $('language').onchange=e=>{prefs.language=e.target.value;render();};
   function themeName(id) {
@@ -1006,7 +989,22 @@
   }
   if (typeof ResizeObserver !== 'undefined') new ResizeObserver(fitBoard).observe($('table'));
   if(typeof ResizeObserver!=='undefined'){
-    const widths=new Map(),observer=new ResizeObserver(entries=>{for(const entry of entries){const id=entry.target.id,width=entry.contentRect.width;if(widths.get(id)!==width){widths.set(id,width);balanceHand(id);}}});
+    const widths = new Map();
+    const handsToBalance = new Set();
+    let balanceFrame;
+    const observer = new ResizeObserver(entries => {
+      for (const { target, contentRect } of entries) {
+        if (widths.get(target.id) === contentRect.width) continue;
+        widths.set(target.id, contentRect.width);
+        handsToBalance.add(target.id);
+      }
+      if (!handsToBalance.size || balanceFrame) return;
+      balanceFrame = requestAnimationFrame(() => {
+        balanceFrame = undefined;
+        for (const id of handsToBalance) balanceHand(id);
+        handsToBalance.clear();
+      });
+    });
     observer.observe($('opponent-hand'));observer.observe($('hand'));
   }
   render(); schedule();
