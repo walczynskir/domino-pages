@@ -116,7 +116,7 @@
 
     const active = prefs.theme === 'contrast' ? prefs.previousTheme : prefs.theme;
     updateThemeTrigger(themeName(active), DominoI18n.text('Appearance', prefs.language));
-    $('contrast').textContent = prefs.language === 'pl' ? '◐ Kontrast' : '◐ Contrast';
+    $('contrast').textContent = prefs.language === 'pl' ? 'Kontrast' : 'Contrast';
     $('contrast').setAttribute('aria-label',prefs.language === 'pl' ? 'Wysoki kontrast' : 'High contrast');
     $('large-label').textContent = 'A+';
     $('large').setAttribute('aria-label',tr('large'));
