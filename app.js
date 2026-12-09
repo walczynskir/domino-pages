@@ -13,7 +13,7 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
   for(const lang of DominoI18n.languages)if(!dictionary[lang])dictionary[lang]=dictionary.en;
   DominoI18n.addLanguages(document.getElementById('language'));
   const catalogue = GamesChestThemeGallery.catalogue;
-  const themeOrder = catalogue.standardIds;
+  const themeOrder = catalogue.selectableIds ?? catalogue.standardIds;
   const themes = [...themeOrder, 'contrast'];
   const rewardThemes = Object.entries(DominoProgressBackup.themeGoals).map(([value, matches]) => ({ value, matches }));
   const scenicId = id => id === 'night-sky' ? 'starry-sky' : id;
