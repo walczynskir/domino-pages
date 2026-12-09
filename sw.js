@@ -1,5 +1,5 @@
 const cachePrefix = 'domino-offline-';
-const cacheName = cachePrefix + '1.20.18';
+const cacheName = cachePrefix + '1.20.19';
 const scope = self.registration.scope;
 const assetNames = [
   "shared-footer.css",
@@ -17,7 +17,7 @@ const assetNames = [
   'icon-512.png', 'icon-maskable.png', 'index.html', 'locales.js',
   'logo.png', 'favicon-16.png', 'favicon-32.png', 'logo.svg', 'manifest.webmanifest', 'settings-gear.svg', 'shared-game.css',
   'shared-victory.css', 'shared-victory.js', 'style.css', 'themes.css',
-  'shared-settings.css', 'settings.css', 'settings-strings.js', 'toolbar.css', 'version.json',
+  'settings.css', 'settings-strings.js', 'toolbar.css', 'version.json',
   // Games Chest UI assets
   "vendor/games-chest-ui/andromeda-portrait.webp",
   "vendor/games-chest-ui/beach.webp",
@@ -35,6 +35,7 @@ const assetNames = [
   "vendor/games-chest-ui/game-header.js",
   "vendor/games-chest-ui/language-menu.js",
   "vendor/games-chest-ui/language-flags.png",
+  "vendor/games-chest-ui/shared-settings.css",
   "vendor/games-chest-ui/shared-theme-components.css",
   "vendor/games-chest-ui/shared-theme-gallery.css",
   "vendor/games-chest-ui/shared-theme-gallery.js",
