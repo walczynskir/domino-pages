@@ -1,3 +1,4 @@
+import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js';
 (() => {
   'use strict';
   const G = DominoGame, E = DominoEngine, $ = id => document.getElementById(id);
@@ -509,6 +510,7 @@
     renderSettings();
   }
   function renderSettings() {
+    gameSettings.render(prefs.language);
     renderBackup();
     const copy = settingsDialogStrings[prefs.language] || settingsDialogStrings.en;
     $('settings-autosave').textContent = copy.autosave;
@@ -743,6 +745,12 @@
   $('confirm-new').onclick = () => { if ($('confirm').open) replaceMatch(); };
   $('help-button').onclick=()=>{clearTimeout(timer);DominoHelp.open(prefs.language,schedule);};
   const settings = $('settings');
+  const gameSettings = mountSettingsDialog($('settings'), {
+    opener: $('settings-button'),
+    restoreFocus: () => GamesChestToolbar.focus($('settings-button')),
+    onOpen: () => clearTimeout(timer),
+    bindInfo: false,
+  });
   for (const button of settings.querySelectorAll('.setting-info')) {
     const description = $(button.getAttribute('aria-controls'));
     let pinned = false;
@@ -770,9 +778,8 @@
       expand(false);
     });
   }
-  $('settings-dismiss').onclick = () => settings.close();
   settings.addEventListener('close', () => {
-    if (!settings.open) { backupRead++; GamesChestToolbar.focus($('settings-button')); schedule(); }
+    if (!settings.open) { backupRead++; schedule(); }
   });
   $('settings-save-retry').onclick = save;
   document.querySelector('.move-feedback').append($('fullscreen-history'));
@@ -831,7 +838,6 @@
     GamesChestToolbar.focus(fullscreenButton);
   });
   $('game-picker').addEventListener('close', () => GamesChestToolbar.focus($('game-picker-button')));
-  $('settings-button').onclick=()=>{clearTimeout(timer);$('settings').showModal();};
   $('language').onchange=e=>{prefs.language=e.target.value;render();};
   function themeName(id) {
     return catalogue.name(scenicId(id));

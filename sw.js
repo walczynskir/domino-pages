@@ -1,5 +1,5 @@
 const cachePrefix = 'domino-offline-';
-const cacheName = cachePrefix + '1.20.21';
+const cacheName = cachePrefix + '1.20.22';
 const scope = self.registration.scope;
 const assetNames = [
   "shared-footer.css",
@@ -36,6 +36,7 @@ const assetNames = [
   "vendor/games-chest-ui/language-menu.js",
   "vendor/games-chest-ui/language-flags.png",
   "vendor/games-chest-ui/shared-settings.css",
+  "vendor/games-chest-ui/shared-settings.js",
   "vendor/games-chest-ui/shared-theme-components.css",
   "vendor/games-chest-ui/shared-theme-gallery.css",
   "vendor/games-chest-ui/shared-theme-gallery.js",
