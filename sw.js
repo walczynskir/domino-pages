@@ -1,5 +1,5 @@
 const cachePrefix = 'domino-offline-';
-const cacheName = cachePrefix + '1.20.19';
+const cacheName = cachePrefix + '1.20.20';
 const scope = self.registration.scope;
 const assetNames = [
   "shared-footer.css",
