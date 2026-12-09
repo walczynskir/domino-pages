@@ -67,8 +67,9 @@ dialog.shared-settings[open] { display: flex; }
   font-family: inherit;
   font-size: inherit;
 }
+.shared-settings .setting-select { position: relative; }
+.shared-settings .setting-row > .setting-select { flex: 0 0 var(--gc-settings-select-width); }
 .shared-settings .setting-item > .setting-select {
-  position: relative;
   margin-block-end: 12px;
 }
 .shared-settings .setting-select > select {
