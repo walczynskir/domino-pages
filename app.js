@@ -732,6 +732,7 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
       $('confirm').close(); render(); schedule();
     } catch {
       storageProblem = true;
+      $('confirm-text').removeAttribute('data-gc-dialog-warning');
       $('confirm-text').textContent = tr('storage');
       showNewGameDialog({ opener: $('new-game') });
     }
@@ -739,6 +740,7 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
   $('new-game').onclick = () => {
     clearTimeout(timer);
     if (!DominoResults.unfinished(state)) { replaceMatch(); return; }
+    $('confirm-text').setAttribute('data-gc-dialog-warning', '');
     $('confirm-text').textContent = DominoI18n.text('Starting a new game counts the current game as a loss.', prefs.language);
     $('confirm-text').textContent += ' ' + DominoI18n.text('The computer receives {points} game points.', prefs.language).replace('{points}', E.matchPoints(state.scores[0]));
     showNewGameDialog({ opener: $('new-game') });
