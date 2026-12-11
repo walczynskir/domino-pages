@@ -393,9 +393,6 @@ html[dir="rtl"] .eyebrow{letter-spacing:normal}
 }
 
 @media (min-width: 1200px) {
-  main {
-    max-width: 1480px;
-  }
   .game .table {
     height: clamp(220px, calc(100svh - 575px), 360px);
   }
@@ -418,14 +415,8 @@ html[dir="rtl"] .eyebrow{letter-spacing:normal}
   border-color: var(--accent);
   background: var(--wash);
 }
-.table-only > :is(header, footer),
 .table-only .layout > aside {
   display: none;
-}
-.table-only main {
-  max-width: none;
-  padding: max(4px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right))
-    max(4px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
 }
 .table-only .layout {
   display: block;
@@ -847,11 +838,7 @@ html[dir="rtl"] .eyebrow{letter-spacing:normal}
 }
 
 @media (orientation: landscape) and (min-width: 600px) and (max-height: 560px) {
-  .table-only main { padding-left: env(safe-area-inset-left); }
   .table-only .game-column {
-    display: grid;
-
-    grid-template-columns: 120px minmax(0, 1fr) 132px;
     direction: ltr;
     grid-template-rows: auto minmax(78px, 1fr) auto auto;
     gap: 4px 8px;

@@ -631,7 +631,7 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
       $(id).disabled = !entries.length;
     }
     $('undo-enabled').checked = !!prefs.undoEnabled;
-    updateNewGame({ label: tr('new'), confirmStart: DominoResults.unfinished(state) });
+    updateNewGame({ label: DominoI18n.text(tr('new'), prefs.language), confirmStart: DominoResults.unfinished(state) });
     setToolbarLabel('help-button', prefs.language === 'pl' ? 'Jak grać?' : DominoI18n.text('How to play', prefs.language));
     setToolbarLabel('settings-button', tr('settings'));
     setToolbarLabel('fullscreen-history', DominoI18n.text('Game history', prefs.language));
@@ -646,6 +646,8 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
       matchMedia('(orientation: portrait) and (max-width: 640px)').matches;
     const portraitChanged = document.body.classList.contains('portrait-controls') !== portrait;
     document.body.classList.toggle('landscape-controls', sidebar);
+    if (sidebar) document.body.dataset.gcPageToolbar = 'rail';
+    else delete document.body.dataset.gcPageToolbar;
     document.body.classList.toggle('portrait-controls', portrait);
     const scoreboard = document.querySelector('.scoreboard');
     const tools = toolbar.querySelector('.game-tools');
@@ -801,6 +803,7 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
     if (document.body.classList.contains('table-only') === open) return;
     if (open) gameScrollY = window.scrollY;
     document.body.classList.toggle('table-only', open);
+    document.body.toggleAttribute('data-gc-page-fullscreen', open);
     if (!open && historyDrawer.open) historyDrawer.close();
     fullscreenButton.setAttribute('aria-pressed', String(open));
     const label = open ? 'Exit full screen' : 'Full screen';

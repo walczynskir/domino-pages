@@ -1,5 +1,5 @@
 const cachePrefix = 'domino-offline-';
-const cacheName = cachePrefix + '1.21.2';
+const cacheName = cachePrefix + '1.21.3';
 const scope = self.registration.scope;
 const assetNames = [
   "games-chest/domino-icon.png",
@@ -43,6 +43,7 @@ const assetNames = [
   "vendor/games-chest-ui/shared-welcome.css",
   "vendor/games-chest-ui/shared-welcome.js",
   "vendor/games-chest-ui/starry-sky.webp",
+  "vendor/games-chest-ui/statistics-reset.js",
   "vendor/games-chest-ui/tropics.webp",
   "vendor/games-chest-ui/new-game-button.css",
   "vendor/games-chest-ui/new-game-button.js",
@@ -52,6 +53,8 @@ const assetNames = [
   "vendor/games-chest-ui/new-game-dialog.css",
   "vendor/games-chest-ui/new-game-dialog.js",
   "vendor/games-chest-ui/dialog-buttons.css",
+  "vendor/games-chest-ui/game-page.js",
+  "vendor/games-chest-ui/game-page.css",
   "vendor/games-chest-ui/manifest.json",
   // End Games Chest UI assets
 ];
