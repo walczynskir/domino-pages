@@ -1,10 +1,11 @@
 const cachePrefix = 'domino-offline-';
-const cacheName = cachePrefix + '1.21.10';
+const cacheName = cachePrefix + '1.21.11';
 const scope = self.registration.scope;
 const assetNames = [
   "games-chest/domino-icon.png",
   "statistics-reset.js",
   'progress.css', 'progress-backup.js', 'preferences-strings.js',
+  'welcome-content.js',
   'app.js', 'apple-touch-icon.png', 'board-view.js', 'credits.html',
   'credits.js', 'engine.js', 'favicon.ico', 'favicon.svg',
   'undo.js', 'results.js', 'game.js', 'games-chest-menu.css', 'games-chest-menu.js',
