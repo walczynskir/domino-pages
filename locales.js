@@ -2148,53 +2148,29 @@
       "Sviluppato con l’aiuto di OpenAI Codex.",
       "Розроблено за допомогою OpenAI Codex."
     ],
-    "Third-party libraries": [
-      "Biblioteki zewnętrzne",
-      "Third-party libraries",
-      "Bibliotecas externas",
-      "Externe Bibliotheken",
-      "第三方库",
-      "बाहरी लाइब्रेरी",
-      "Bibliothèques tierces",
-      "مكتبات خارجية",
-      "Librerie esterne",
-      "Сторонні бібліотеки"
+    "The game uses system fonts and bundles no font files.": [
+      "Gra używa fontów systemowych i nie dołącza plików fontów.",
+      "The game uses system fonts and bundles no font files.",
+      "El juego utiliza fuentes del sistema y no incluye archivos de fuentes.",
+      "Das Spiel verwendet Systemschriften und enthält keine Schriftdateien.",
+      "游戏使用系统字体，不附带字体文件。",
+      "गेम सिस्टम फ़ॉन्ट का उपयोग करता है और फ़ॉन्ट फ़ाइलें शामिल नहीं करता।",
+      "Le jeu utilise les polices système et ne fournit aucun fichier de police.",
+      "تستخدم اللعبة خطوط النظام ولا تتضمن ملفات خطوط.",
+      "Il gioco usa font di sistema e non include file di font.",
+      "Гра використовує системні шрифти й не містить файлів шрифтів."
     ],
-    "None — the app does not use additional libraries.": [
-      "Brak — aplikacja nie korzysta z dodatkowych bibliotek.",
-      "None — the app does not use additional libraries.",
-      "Ninguna: la aplicación no usa bibliotecas adicionales.",
-      "Keine — die App verwendet keine zusätzlichen Bibliotheken.",
-      "无，本应用不使用额外库。",
-      "कोई नहीं — ऐप अतिरिक्त लाइब्रेरी का उपयोग नहीं करता।",
-      "Aucune : l’application n’utilise pas de bibliothèque supplémentaire.",
-      "لا توجد — التطبيق لا يستخدم مكتبات إضافية.",
-      "Nessuna: l’app non usa librerie aggiuntive.",
-      "Немає — застосунок не використовує додаткових бібліотек."
-    ],
-    "The domino engine, computer opponent and interface are original parts of this project. The app uses system fonts; no third-party libraries or font files are bundled.": [
-      "Silnik domino, przeciwnik komputerowy i interfejs są własną częścią projektu. Aplikacja używa fontów systemowych; nie dołącza zewnętrznych bibliotek ani plików fontów.",
-      "The domino engine, computer opponent and interface are original parts of this project. The app uses system fonts; no third-party libraries or font files are bundled.",
-      "El motor de dominó, el rival y la interfaz son partes propias del proyecto. Se usan fuentes del sistema, sin bibliotecas ni archivos de fuentes externos.",
-      "Domino-Engine, Computergegner und Oberfläche sind eigene Bestandteile dieses Projekts. Die App nutzt Systemschriften; externe Bibliotheken oder Schriftdateien werden nicht mitgeliefert.",
-      "多米诺引擎、电脑对手及界面均为本项目原创部分。应用使用系统字体，不包含第三方库或字体文件。",
-      "डोमिनो इंजन, कंप्यूटर प्रतिद्वंद्वी और इंटरफ़ेस इस परियोजना के अपने हिस्से हैं। ऐप सिस्टम फ़ॉन्ट उपयोग करता है; बाहरी लाइब्रेरी या फ़ॉन्ट फ़ाइलें शामिल नहीं हैं।",
-      "Le moteur de domino, l’adversaire et l’interface sont propres au projet. L’application utilise les polices système, sans bibliothèque ni fichier de police tiers.",
-      "محرك الدومينو والخصم والواجهة أجزاء أصلية من المشروع. يستخدم التطبيق خطوط النظام دون تضمين مكتبات أو ملفات خطوط خارجية.",
-      "Il motore del domino, l’avversario e l’interfaccia sono parti originali del progetto. L’app usa font di sistema, senza librerie o file di font esterni.",
-      "Рушій доміно, комп’ютерний суперник та інтерфейс — власні частини проєкту. Використовуються системні шрифти, без сторонніх бібліотек чи файлів шрифтів."
-    ],
-    "Application license": [
-      "Licencja aplikacji",
-      "Application license",
-      "Licencia de la aplicación",
-      "Anwendungslizenz",
-      "应用许可",
-      "ऐप का लाइसेंस",
-      "Licence de l’application",
-      "ترخيص التطبيق",
-      "Licenza dell’applicazione",
-      "Ліцензія застосунку"
+    "The domino engine and computer opponent are original parts of this project.": [
+      "Silnik domina i przeciwnik komputerowy są autorskimi częściami projektu.",
+      "The domino engine and computer opponent are original parts of this project.",
+      "El motor de dominó y el rival informático son partes originales del proyecto.",
+      "Die Domino-Engine und der Computergegner wurden für dieses Projekt entwickelt.",
+      "骨牌引擎和电脑对手均为本项目原创。",
+      "डोमिनो इंजन और कंप्यूटर प्रतिद्वंद्वी इस परियोजना के मूल हिस्से हैं।",
+      "Le moteur de domino et l’adversaire informatique ont été développés pour ce projet.",
+      "محرك الدومينو والخصم الحاسوبي جزءان أصليان من المشروع.",
+      "Il motore del domino e l’avversario informatico sono parti originali del progetto.",
+      "Рушій доміно й комп’ютерний суперник розроблені для цього проєкту."
     ],
     "No license has been selected for the original application code yet. Public access to the game does not grant a license to the code.": [
       "Dla własnego kodu aplikacji nie wybrano jeszcze licencji. Publiczny dostęp do gry nie oznacza udzielenia licencji na kod.",
