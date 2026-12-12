@@ -1,10 +1,10 @@
 const cachePrefix = 'domino-offline-';
-const cacheName = cachePrefix + '1.21.8';
+const cacheName = cachePrefix + '1.21.9';
 const scope = self.registration.scope;
 const assetNames = [
   "games-chest/domino-icon.png",
   "statistics-reset.js",
-  'progress.css', 'shared-preferences.js', 'shared-progress-backup.js', 'progress-backup.js', 'preferences-strings.js',
+  'progress.css', 'progress-backup.js', 'preferences-strings.js',
   'app.js', 'apple-touch-icon.png', 'board-view.js', 'credits.html',
   'credits.js', 'engine.js', 'favicon.ico', 'favicon.svg',
   'undo.js', 'results.js', 'game.js', 'games-chest-menu.css', 'games-chest-menu.js',
@@ -35,6 +35,8 @@ const assetNames = [
   "vendor/games-chest-ui/game-header.js",
   "vendor/games-chest-ui/language-menu.js",
   "vendor/games-chest-ui/language-flags.png",
+  "vendor/games-chest-ui/shared-preferences.js",
+  "vendor/games-chest-ui/shared-progress-backup.js",
   "vendor/games-chest-ui/shared-settings.css",
   "vendor/games-chest-ui/shared-settings.js",
   "vendor/games-chest-ui/shared-theme-components.css",
