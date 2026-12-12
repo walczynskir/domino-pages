@@ -1,5 +1,5 @@
 const cachePrefix = 'domino-offline-';
-const cacheName = cachePrefix + '1.21.7';
+const cacheName = cachePrefix + '1.21.8';
 const scope = self.registration.scope;
 const assetNames = [
   "games-chest/domino-icon.png",
@@ -14,7 +14,7 @@ const assetNames = [
   'help.js', 'history.js', 'i18n.js', 'icon-192.png',
   'icon-512.png', 'icon-maskable.png', 'index.html', 'locales.js',
   'logo.png', 'favicon-16.png', 'favicon-32.png', 'logo.svg', 'manifest.webmanifest', 'settings-gear.svg', 'shared-game.css',
-  'shared-victory.css', 'shared-victory.js', 'style.css', 'themes.css',
+  'style.css', 'themes.css',
   'settings.css', 'settings-strings.js', 'toolbar.css', 'version.json',
   // Games Chest UI assets
   "vendor/games-chest-ui/andromeda-portrait.webp",
@@ -40,6 +40,8 @@ const assetNames = [
   "vendor/games-chest-ui/shared-theme-components.css",
   "vendor/games-chest-ui/shared-theme-gallery.css",
   "vendor/games-chest-ui/shared-theme-gallery.js",
+  "vendor/games-chest-ui/shared-victory.css",
+  "vendor/games-chest-ui/shared-victory.js",
   "vendor/games-chest-ui/shared-welcome.css",
   "vendor/games-chest-ui/shared-welcome.js",
   "vendor/games-chest-ui/starry-sky.webp",
