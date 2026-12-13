@@ -18,7 +18,10 @@
   const originalText=new WeakMap(),originalAttributes=new WeakMap();
   function apply(scope,language){
     if(typeof document==='undefined'||!languages.includes(language))return;
-    document.documentElement.lang=language;document.documentElement.dir=language==='ar'?'rtl':'ltr';
+    const root = document.documentElement;
+    const direction = language === 'ar' ? 'rtl' : 'ltr';
+    if (root.lang !== language) root.lang = language;
+    if (root.dir !== direction) root.dir = direction;
     const skip=el=>el?.closest('script,style,textarea,#language,#credits-language,[translate="no"]');
     const walker=document.createTreeWalker(scope,NodeFilter.SHOW_TEXT);let node;
     while(node=walker.nextNode()){

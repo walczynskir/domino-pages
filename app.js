@@ -95,8 +95,8 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
     return node;
   }
   function labels() {
-    document.documentElement.lang = prefs.language;
     const root = document.documentElement;
+    if (root.lang !== prefs.language) root.lang = prefs.language;
     root.dataset.theme = prefs.theme === 'night-sky' ? 'night-sky' : prefs.theme === 'garden' ? 'garden' : catalogue.palette(prefs.theme);
     root.dataset.gcPalette = scenicId(prefs.theme);
     if (Object.hasOwn(DominoProgressBackup.themeGoals, prefs.theme)) root.dataset.scenicReward = scenicId(prefs.theme);
@@ -163,7 +163,15 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
     boardTableWidth = table.clientWidth;
     boardTableHeight = table.clientHeight;
     boardLayout = null;
-    if (!state.board) { board.style.width='250px';board.style.height='72px';const message = document.createElement('div'); message.className='empty-table'; message.textContent=state.turn === 0 ? tr('empty') : DominoI18n.text('Computer is starting the round…',prefs.language); board.append(message); return; }
+    if (!state.board) {
+      board.style.width = '250px';
+      board.style.height = '72px';
+      const message = document.createElement('div');
+      message.className = 'empty-table';
+      message.textContent = DominoI18n.text(state.turn === 0 ? tr('empty') : 'Computer is starting the round…', prefs.language);
+      board.append(message);
+      return;
+    }
     const layout = boardLayout = DominoBoardView.layoutForTable(state.board, boardTableWidth, boardTableHeight);
     board.style.width=`${layout.width}px`;board.style.height=`${layout.height}px`;
     for(const item of layout.tiles){
@@ -214,6 +222,8 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
     const scale=boardBounds.width/Math.max(1,board.offsetWidth);
     const layout = boardLayout;
     const roots=layout?layout.tiles.filter(item=>item.arm===null):[];
+    const place = DominoI18n.text(tr('place'), prefs.language);
+    const armLabel = arm => DominoI18n.text(tr('arms')[arm], prefs.language);
     const clickNodes=new Map();
     const markers = [];
     for(const move of moves) {
@@ -234,7 +244,7 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
       }
       const target=document.createElement('button');target.className='placement-target';target.dataset.placeArm=move.arm;
       target.textContent=screenDirection?(screenDirection[0]<0?'←':screenDirection[0]>0?'→':screenDirection[1]<0?'↑':'↓'):'+';
-      target.setAttribute('aria-label',state.board?`${tr('place')}: ${tr('arms')[move.arm]}`:tr('place'));
+      target.setAttribute('aria-label', state.board ? `${place}: ${armLabel(move.arm)}` : place);
       target.title=target.getAttribute('aria-label');
       const px=Math.min(table.clientWidth-22,Math.max(22,x));
       const py=Math.min(table.clientHeight-22,Math.max(22,y));
@@ -261,7 +271,7 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
         button.textContent = 'M';
         button.setAttribute('translate', 'no');
         const action = DominoI18n.text(prefs.language === 'pl' ? 'Melduję i dokładam' : 'Declare and place', prefs.language);
-        const label = state.board ? `${action} · ${DominoI18n.text(tr('arms')[arm], prefs.language)}` : action;
+        const label = state.board ? `${action} · ${armLabel(arm)}` : action;
         button.setAttribute('aria-label', label);
         button.title = label;
         button.style.left = `${point.x}px`;
@@ -275,7 +285,7 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
       node.classList.add('legal-end');
       if(arms.length===1) {
         node.tabIndex=0;node.setAttribute('role','button');node.dataset.placeArm=arms[0];node.onclick=()=>playSelected(arms[0]);
-        node.setAttribute('aria-label',`${node.title} · ${tr('place')}: ${tr('arms')[arms[0]]}`);
+        node.setAttribute('aria-label', `${node.title} · ${place}: ${armLabel(arms[0])}`);
       }
     }
   }
@@ -305,7 +315,6 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
       board.style.transform = `translate(-50%, -50%) scale(${scale})`;
     }
     renderTargets();
-    DominoI18n.apply($('table'),prefs.language);
   }
   function releaseBoardPan() {
     const pointerId=drag?.id;
@@ -1042,22 +1051,32 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
   };
   const gamePanel = document.querySelector('.game');
   const gameToolbar = document.querySelector('.game-toolbar');
+  const table = $('table');
+  const desktopTable = matchMedia('(min-width: 851px) and (hover: hover) and (pointer: fine)');
   function fitDesktopTableHeight() {
-    if (document.body.classList.contains('table-only')) return;
+    if (!desktopTable.matches || document.body.classList.contains('table-only')) return;
     // Budget from the toolbar so scrolling the page does not resize the board.
-    const panelHeight = Math.round(gamePanel.getBoundingClientRect().bottom - gameToolbar.getBoundingClientRect().top);
-    const controlsHeight = panelHeight - $('table').offsetHeight;
-    const available = Math.max(140, document.documentElement.clientHeight - controlsHeight - 24);
-    gamePanel.style.setProperty('--desktop-table-height', `${available}px`);
+    const panelHeight = gamePanel.getBoundingClientRect().bottom - gameToolbar.getBoundingClientRect().top;
+    const controlsHeight = panelHeight - table.getBoundingClientRect().height;
+    const available = `${Math.max(140, Math.floor(document.documentElement.clientHeight - controlsHeight - 24))}px`;
+    if (gamePanel.style.getPropertyValue('--desktop-table-height') !== available) {
+      gamePanel.style.setProperty('--desktop-table-height', available);
+    }
   }
-  window.addEventListener('resize', fitDesktopTableHeight);
+  let tableFitFrame = null;
+  function scheduleTableFit() {
+    if (tableFitFrame !== null) return;
+    // Desktop sizing can resize the observed panel and table. Apply it after delivery.
+    tableFitFrame = requestAnimationFrame(() => {
+      tableFitFrame = null;
+      fitDesktopTableHeight();
+      if (table.clientWidth !== boardTableWidth || table.clientHeight !== boardTableHeight) fitBoard();
+    });
+  }
+  window.addEventListener('resize', scheduleTableFit);
   if (typeof ResizeObserver !== 'undefined') {
-    const heightObserver = new ResizeObserver(fitDesktopTableHeight);
-    heightObserver.observe(gamePanel);
-    heightObserver.observe(gameToolbar);
-  }
-  if (typeof ResizeObserver !== 'undefined') new ResizeObserver(fitBoard).observe($('table'));
-  if(typeof ResizeObserver!=='undefined'){
+    const tableObserver = new ResizeObserver(scheduleTableFit);
+    for (const element of [gamePanel, gameToolbar, table]) tableObserver.observe(element);
     const widths = new Map();
     const handsToBalance = new Set();
     let balanceFrame;
@@ -1076,5 +1095,6 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
     });
     observer.observe($('opponent-hand'));observer.observe($('hand'));
   }
+  scheduleTableFit();
   render(); schedule();
 })();
