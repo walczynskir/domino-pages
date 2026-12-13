@@ -369,35 +369,37 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
     $('match-total-compact').textContent = `${gamesLabel} ${matchPoints}:${opponentPoints}`;
   }
 
-  const statisticsReset = createStatisticsReset('domino-statistics-baseline-v1', '#progress-dialog',
+  const paintProgressOverview = GamesChestProgressOverview.mount({
+    trigger: $('my-progress'), dialog: $('progress-dialog'),
+  });
+  const statisticsReset = createStatisticsReset('domino-statistics-baseline-v1', '#progress-dialog .gc-progress-overview__body',
     () => ({ wins: stats.wins, matches: stats.matches, points: stats.points, opponentPoints: stats.opponentPoints }), () => { renderMatchTotals(); renderProgress(); });
 
   function renderProgress() {
     const text = value => DominoI18n.text(value, prefs.language);
     const number = new Intl.NumberFormat(prefs.language);
     const wins = number.format(statisticsReset.count('wins', stats.wins));
-    $('progress-name').textContent = text('My progress');
-    $('progress-wins').textContent = $('wins').textContent = wins;
+    $('wins').textContent = wins;
     $('matches').textContent = number.format(statisticsReset.count('matches', stats.matches));
     $('match-points').textContent = number.format(statisticsReset.count('points', stats.points));
 
     const reward = rewardThemes.find(theme => !themeAvailable(theme.value));
-    $('progress-next').hidden = $('progress-reward-detail').hidden = !reward;
-    const label = [text('My progress'), text('Games won') + ': ' + wins];
-    if (reward) {
-      const count = number.format(stats.completedMatches) + '/' + number.format(reward.matches);
-      const detail = text('Next reward') + ': ' + themeName(reward.value) + ' · ' + count + ' · ' + text('Completed games');
-      $('progress-next-count').textContent = count;
-      $('progress-reward-detail').textContent = detail;
-      label.push(detail);
-    }
-    $('my-progress').setAttribute('aria-label', label.join(' · '));
+    paintProgressOverview({
+      language: prefs.language,
+      primary: { kind: 'wins', count: statisticsReset.count('wins', stats.wins) },
+      rewards: {
+        unlocked: rewardThemes.filter(theme => themeAvailable(theme.value)).length,
+        total: rewardThemes.length,
+        next: reward && {
+          name: themeName(reward.value), count: stats.completedMatches,
+          goal: reward.matches, detail: text('Completed games')
+        }
+      }
+    });
     $('badges').replaceChildren(...[[stats.wins>=1||stats.achievements?.includes('badgeFirst'),'badgeFirst'],[stats.wins>=5||stats.achievements?.includes('badgeFive'),'badgeFive'],[stats.completedMatches>=10||stats.achievements?.includes('badgeTen'),'badgeTen']].filter(([ok])=>ok).map(([,label])=>{const badge=document.createElement('span');badge.className='badge';badge.textContent=tr(label);return badge;}));
     $('progress-badges').hidden = !$('badges').childElementCount;
   }
 
-  $('my-progress').onclick = () => $('progress-dialog').showModal();
-  $('progress-dialog').addEventListener('close', () => $('my-progress').focus());
 
   function render() {
     const poolTray = document.querySelector('.pool-tray');
