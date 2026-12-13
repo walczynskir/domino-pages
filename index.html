@@ -3,11 +3,11 @@
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#365b80"><title>Domino</title><link rel="stylesheet" href="style.css?v=1.21.3"><link rel="stylesheet" href="vendor/games-chest-ui/shared-palettes.css?v=0.25.1"><link rel="stylesheet" href="themes.css?v=1.21.3"><link rel="icon" type="image/svg+xml" href="favicon.svg?v=1.10.1"><link rel="icon" sizes="any" href="favicon.ico?v=1.10.1"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=1.10.1"><link rel="stylesheet" href="shared-game.css?v=1.6.1"><link rel="stylesheet" href="vendor/games-chest-ui/shared-victory.css">
 <link rel="stylesheet" href="games-chest-menu.css?v=1.20.3"><script defer src="games-chest-menu.js?v=1.15.1" data-game="domino"></script><script defer src="https://cloud.umami.is/script.js" data-website-id="a4d24ffd-fa55-44e7-8c3b-dc5a5e42a2f2" data-domains="domino.games-chest.com" data-tag="domino"></script>
 <link rel="manifest" href="manifest.webmanifest?v=1.10.1">
-<link rel="stylesheet" href="toolbar.css?v=1.21.3">
+<link rel="stylesheet" href="toolbar.css?v=1.24.0">
 <link rel="stylesheet" href="vendor/games-chest-ui/new-game-dialog.css?v=0.40.0">
 <link rel="stylesheet" href="vendor/games-chest-ui/new-game-button.css?v=0.26.1">
 <link rel="stylesheet" href="vendor/games-chest-ui/game-toolbar.css?v=0.25.1">
-<link rel="stylesheet" href="vendor/games-chest-ui/shared-settings.css?v=1.21.2"><link rel="stylesheet" href="settings.css?v=1.23.0">
+<link rel="stylesheet" href="vendor/games-chest-ui/shared-settings.css?v=1.21.2"><link rel="stylesheet" href="settings.css?v=1.24.0">
 <link rel="stylesheet" href="progress.css?v=1.22.0">
 <link rel="stylesheet" href="vendor/games-chest-ui/shared-footer.css?v=0.56.1">
 <script defer src="vendor/games-chest-ui/shared-footer.js?v=0.38.1"></script>
@@ -60,7 +60,7 @@
   </section>
   <div class="footer-details">
     <a id="credits-link" href="credits.html" data-footer-copy="credits" translate="no">Autorzy i licencje</a>
-    <span id="footer-version" translate="no">v1.23.1</span>
+    <span id="footer-version" translate="no">v1.24.0</span>
     <span id="save-note" role="status" translate="no"></span>
   </div>
 </footer>
@@ -93,13 +93,11 @@
         <label class="gc-new-game-dialog__option" for="new-game-single">Single game</label>
         <input type="radio" name="game-mode" id="new-game-series">
         <label class="gc-new-game-dialog__option" for="new-game-series">Series of games</label>
-        <label id="new-game-series-length" for="new-game-series-target" hidden>
-          <span>Wins needed</span>
-          <select id="new-game-series-target" disabled>
-            <option>2</option><option selected>3</option><option>4</option><option>5</option>
-            <option>6</option><option>7</option><option>8</option><option>9</option>
-          </select>
-        </label>
+        <div id="new-game-series-length" hidden>
+          <label for="new-game-series-target">Wins needed</label>
+          <output id="new-game-series-value" for="new-game-series-target" aria-hidden="true">3</output>
+          <input id="new-game-series-target" type="range" min="2" max="9" step="1" value="3" disabled>
+        </div>
       </fieldset>
       <p id="new-game-error" role="alert" hidden></p>
     </div>
@@ -107,11 +105,11 @@
   </div>
 </dialog>
 <dialog id="theme-gallery"></dialog>
-<script src="locales.js?v=1.23.0"></script><script src="i18n.js?v=1.23.1"></script><script src="engine.js?v=1.3.20"></script><script src="undo.js?v=1.8.0"></script><script src="results.js?v=1.23.0"></script><script src="game.js?v=1.8.0"></script><script src="board-view.js?v=1.13.7"></script><script src="history.js?v=1.3.20"></script><script src="help.js?v=1.20.3"></script><script src="vendor/games-chest-ui/shared-victory.js"></script>
+<script src="locales.js?v=1.24.0"></script><script src="i18n.js?v=1.23.1"></script><script src="engine.js?v=1.3.20"></script><script src="undo.js?v=1.8.0"></script><script src="results.js?v=1.23.0"></script><script src="game.js?v=1.8.0"></script><script src="board-view.js?v=1.13.7"></script><script src="history.js?v=1.3.20"></script><script src="help.js?v=1.20.3"></script><script src="vendor/games-chest-ui/shared-victory.js"></script>
 <script src="settings-strings.js?v=1.9.0"></script><script src="vendor/games-chest-ui/shared-preferences.js"></script><script src="vendor/games-chest-ui/shared-progress-backup.js"></script><script src="progress-backup.js?v=1.18.0"></script><script src="preferences-strings.js?v=1.10.0"></script><script src="statistics-reset.js?v=1.12.4"></script><script src="vendor/games-chest-ui/new-game-button.js?v=0.11.0"></script>
 <script src="vendor/games-chest-ui/game-toolbar.js?v=0.12.1"></script>
 <script src="vendor/games-chest-ui/new-game-dialog.js?v=0.40.0"></script>
-<script type="module" src="app.js?v=1.23.1"></script>
+<script type="module" src="app.js?v=1.24.0"></script>
 <script>
   if (window === window.top && "serviceWorker" in navigator) {
     navigator.serviceWorker.register("./sw.js").catch(error => console.warn("Offline setup failed", error));

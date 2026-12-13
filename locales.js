@@ -25,6 +25,7 @@
     "zh-Hans": "简体中文"
   },
   "catalog": {
+    "New game options": ["Opcje nowej gry", "New game options", "Opciones de nueva partida", "Optionen für ein neues Spiel", "新游戏选项", "नए खेल के विकल्प", "Options de nouvelle partie", "خيارات مباراة جديدة", "Opzioni nuova partita", "Параметри нової гри"],
     "Game mode": ["Tryb gry", "Game mode", "Modo de juego", "Spielmodus", "游戏模式", "खेल का प्रकार", "Mode de jeu", "نمط اللعب", "Modalità di gioco", "Режим гри"],
     "Single game": ["Pojedyncza partia", "Single game", "Partida individual", "Einzelpartie", "单局", "एकल खेल", "Partie unique", "مباراة واحدة", "Partita singola", "Одна партія"],
     "Series of games": ["Seria partii", "Series of games", "Serie de partidas", "Partienserie", "系列赛", "खेलों की शृंखला", "Série de parties", "سلسلة مباريات", "Serie di partite", "Серія партій"],

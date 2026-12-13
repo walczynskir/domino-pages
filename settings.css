@@ -23,10 +23,20 @@
   cursor: pointer;
 }
 #new-game-series-length {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  justify-content: space-between;
-  gap: 8px;
+  gap: 0 8px;
 }
-#new-game-series-target { min-block-size: 44px; }
+#new-game-series-target {
+  grid-column: 1 / -1;
+  inline-size: 100%;
+  min-block-size: 44px;
+  margin: 0;
+  accent-color: var(--palette-primary-bg, var(--accent));
+}
+#new-game-series-target:focus-visible {
+  outline: 2px solid var(--palette-ink, var(--ink));
+  outline-offset: -2px;
+}
 #backup-close { flex-shrink:0; width:44px; height:44px; padding:0; }

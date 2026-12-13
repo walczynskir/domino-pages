@@ -1,5 +1,5 @@
 const cachePrefix = 'domino-offline-';
-const cacheName = cachePrefix + '1.23.1';
+const cacheName = cachePrefix + '1.24.0';
 const scope = self.registration.scope;
 const assetNames = [
   "games-chest/domino-icon.png",

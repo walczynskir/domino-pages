@@ -632,7 +632,8 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
   };
   const toolbar = document.querySelector('.game-toolbar');
   const updateNewGame = GamesChestNewGame.mount($('new-game-controls'), {
-    startId: 'new-game', dialog: $('confirm')
+    startId: 'new-game', dialog: $('confirm'), onStart: startLastGame,
+    optionsId: 'new-game-options', onOptions: opener => openNewGame(opener, true)
   });
   const refreshToolbar = GamesChestToolbar.mount(toolbar);
   function setToolbarLabel(id, label) {
@@ -651,7 +652,11 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
       $(id).disabled = !entries.length;
     }
     $('undo-enabled').checked = !!prefs.undoEnabled;
-    updateNewGame({ label: DominoI18n.text(tr('new'), prefs.language), confirmStart: true });
+    updateNewGame({
+      label: DominoI18n.text(tr('new'), prefs.language),
+      optionsLabel: DominoI18n.text('New game options', prefs.language),
+      confirmStart: DominoResults.unfinished(state)
+    });
     setToolbarLabel('help-button', prefs.language === 'pl' ? 'Jak grać?' : DominoI18n.text('How to play', prefs.language));
     setToolbarLabel('settings-button', tr('settings'));
     setToolbarLabel('fullscreen-history', DominoI18n.text('Game history', prefs.language));
@@ -761,38 +766,58 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
   const showNewGameDialog = GamesChestNewGameDialog.mount($('confirm'), { sharedWindow: true });
   function replaceMatch(target) {
     const nextSeries = DominoResults.startSeries(target, series.preferredTarget);
+    let replacement;
     try {
-      const replacement = DominoResults.replace(state, stats,
+      replacement = DominoResults.replace(state, stats,
         starter => G.create(Math.random, starter, matchSettings()),
         (nextState, nextStats) => localStorage.setItem(key, JSON.stringify({
           version: 1, state: nextState, prefs, stats: nextStats,
           undoHistory: DominoUndo.create(nextState), series: nextSeries
         })));
-      state = replacement.state; stats = replacement.stats; series = nextSeries;
-      undoHistory = DominoUndo.create(state);
-      selected = null; declaredMove = null;
-      $('confirm').close(); render(); schedule();
     } catch {
       storageProblem = true;
-      $('new-game-error').textContent = tr('storage');
-      $('new-game-error').hidden = false;
+      return false;
+    }
+    state = replacement.state; stats = replacement.stats; series = nextSeries;
+    undoHistory = DominoUndo.create(state);
+    selected = null; declaredMove = null;
+    $('confirm').close(); render(); schedule();
+    return true;
+  }
+  function showNewGameError() {
+    $('new-game-error').textContent = tr('storage');
+    $('new-game-error').hidden = false;
+  }
+  function startLastGame(opener) {
+    if (DominoResults.unfinished(state)) {
+      openNewGame(opener, false);
+    } else if (!replaceMatch(series.target)) {
+      openNewGame(opener, false);
+      showNewGameError();
     }
   }
   const gameModes = $('new-game-modes');
   const seriesTarget = $('new-game-series-target');
+  const seriesTargetValue = $('new-game-series-value');
+  function showSeriesTarget() {
+    seriesTargetValue.value = new Intl.NumberFormat(prefs.language).format(Number(seriesTarget.value));
+  }
   function updateNewGameOptions() {
-    const enabled = $('new-game-series').checked;
-    $('new-game-series-length').hidden = !enabled;
-    seriesTarget.disabled = !enabled;
-    $('confirm-new').textContent = DominoI18n.text(enabled ? 'New series' : tr('new'), prefs.language);
+    const seriesSelected = $('new-game-series').checked;
+    $('new-game-series-length').hidden = !seriesSelected;
+    seriesTarget.disabled = !seriesSelected || gameModes.hidden;
+    $('confirm-new').textContent = DominoI18n.text(seriesSelected ? 'New series' : tr('new'), prefs.language);
   }
   gameModes.addEventListener('change', updateNewGameOptions);
-  $('new-game').onclick = () => {
+  seriesTarget.addEventListener('input', showSeriesTarget);
+  function openNewGame(opener, chooseMode) {
     clearTimeout(timer);
     $('new-game-error').hidden = true;
+    gameModes.hidden = !chooseMode;
     $('new-game-series').checked = Boolean(series.target);
     $('new-game-single').checked = !series.target;
     seriesTarget.value = String(series.preferredTarget);
+    showSeriesTarget();
     updateNewGameOptions();
 
     const text = source => DominoI18n.text(source, prefs.language);
@@ -808,11 +833,13 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
     $('confirm-text').textContent = warning.join(' ');
     $('confirm-text').hidden = !warning.length;
     DominoI18n.apply(gameModes, prefs.language);
-    showNewGameDialog({ opener: $('new-game'), initialFocus: gameModes.querySelector(':checked') });
-  };
+    showNewGameDialog({ opener, initialFocus: chooseMode ? gameModes.querySelector('input[type="radio"]:checked') : $('cancel') });
+  }
   $('confirm').addEventListener('close', schedule);
   $('confirm-new').onclick = () => {
-    if ($('confirm').open) replaceMatch($('new-game-series').checked ? Number(seriesTarget.value) : 0);
+    if (!$('confirm').open) return;
+    const target = gameModes.hidden ? series.target : $('new-game-series').checked ? Number(seriesTarget.value) : 0;
+    if (!replaceMatch(target)) showNewGameError();
   };
   DominoHelp.mount({
     opener: $('help-button'), getLanguage: () => prefs.language,

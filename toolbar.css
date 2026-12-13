@@ -124,7 +124,7 @@ body.table-only.landscape-controls .game-toolbar .gc-new-game__label {
 }
 body.table-only.landscape-controls .game-toolbar .gc-new-game__plus { display: none; }
 body.table-only.landscape-controls .game-toolbar #new-game {
-  width: 100%;
+  flex: 1;
   min-height: 44px;
   padding: 4px;
   white-space: normal;
