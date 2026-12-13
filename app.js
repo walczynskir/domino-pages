@@ -839,11 +839,11 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
     $('confirm-new').textContent = text(chooseMode ? 'Start game' : series.target ? 'New series' : tr('new'));
     const warning = [];
     if (DominoResults.unfinished(state)) {
-      warning.push(text('Starting a new game counts the current game as a loss.'));
+      warning.push(text('You will lose this game.'));
       warning.push(text('The computer receives {points} game points.').replace('{points}', E.matchPoints(state.scores[0])));
     }
     if (series.target && DominoResults.seriesWinner(series) === -1) {
-      warning.push(text('Starting a new game ends the current series.'));
+      warning.push(text('The current series will end.'));
     }
     $('confirm-text').textContent = warning.join(' ');
     $('confirm-text').hidden = !warning.length;
