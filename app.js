@@ -749,7 +749,10 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
   };
   $('confirm').addEventListener('close', schedule);
   $('confirm-new').onclick = () => { if ($('confirm').open) replaceMatch(); };
-  $('help-button').onclick=()=>{clearTimeout(timer);DominoHelp.open(prefs.language,schedule);};
+  DominoHelp.mount({
+    opener: $('help-button'), getLanguage: () => prefs.language,
+    onOpen: () => clearTimeout(timer), onClose: schedule,
+  });
   const settings = $('settings');
   const gameSettings = mountSettingsDialog($('settings'), {
     opener: $('settings-button'),
