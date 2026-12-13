@@ -25,6 +25,15 @@
     "zh-Hans": "简体中文"
   },
   "catalog": {
+    "Game mode": ["Tryb gry", "Game mode", "Modo de juego", "Spielmodus", "游戏模式", "खेल का प्रकार", "Mode de jeu", "نمط اللعب", "Modalità di gioco", "Режим гри"],
+    "Single game": ["Pojedyncza partia", "Single game", "Partida individual", "Einzelpartie", "单局", "एकल खेल", "Partie unique", "مباراة واحدة", "Partita singola", "Одна партія"],
+    "Series of games": ["Seria partii", "Series of games", "Serie de partidas", "Partienserie", "系列赛", "खेलों की शृंखला", "Série de parties", "سلسلة مباريات", "Serie di partite", "Серія партій"],
+    "Wins needed": ["Liczba zwycięstw", "Wins needed", "Victorias necesarias", "Benötigte Siege", "所需胜场", "ज़रूरी जीतें", "Victoires requises", "عدد الانتصارات المطلوبة", "Vittorie necessarie", "Потрібно перемог"],
+    "First to {wins}": ["Seria do {wins}", "First to {wins}", "Serie a {wins}", "Serie bis {wins}", "先赢 {wins} 局", "पहले {wins} जीतें", "Série à {wins}", "سلسلة إلى {wins}", "Serie a {wins}", "Серія до {wins}"],
+    "New series": ["Nowa seria", "New series", "Nueva serie", "Neue Serie", "新系列赛", "नई शृंखला", "Nouvelle série", "سلسلة جديدة", "Nuova serie", "Нова серія"],
+    "You win the series!": ["Wygrywasz serię!", "You win the series!", "¡Ganas la serie!", "Du gewinnst die Serie!", "你赢得了系列赛！", "आपने शृंखला जीत ली!", "Vous gagnez la série !", "فزت بالسلسلة!", "Hai vinto la serie!", "Ви виграли серію!"],
+    "The computer wins the series.": ["Komputer wygrywa serię.", "The computer wins the series.", "El ordenador gana la serie.", "Der Computer gewinnt die Serie.", "电脑赢得了系列赛。", "कंप्यूटर ने शृंखला जीत ली।", "L’ordinateur gagne la série.", "فاز الكمبيوتر بالسلسلة.", "Il computer vince la serie.", "Комп’ютер виграв серію."],
+    "Starting a new game ends the current series.": ["Rozpoczęcie nowej gry kończy bieżącą serię.", "Starting a new game ends the current series.", "Empezar una nueva partida termina la serie actual.", "Ein neues Spiel beendet die laufende Serie.", "开始新游戏将结束当前系列赛。", "नया खेल शुरू करने से मौजूदा शृंखला समाप्त हो जाएगी।", "Commencer une nouvelle partie met fin à la série en cours.", "بدء مباراة جديدة ينهي السلسلة الحالية.", "Iniziare una nuova partita termina la serie in corso.", "Початок нової гри завершить поточну серію."],
     "Missed declaration": ["Brak meldunku", "Missed declaration", "Sin anuncio", "Ansage fehlt", "未报分", "घोषणा छूटी", "Annonce oubliée", "إعلان فائت", "Dichiarazione omessa", "Пропущене оголошення"],
     "Draw or pass": ["Dobierz lub spasuj", "Draw or pass", "Roba o pasa", "Ziehen oder passen", "摸牌或跳过", "गोटी लें या पास करें", "Piochez ou passez", "اسحب أو مرّر", "Pesca o passa", "Доберіть або пропустіть"],
     "Place a tile": ["Dołóż kość", "Place a tile", "Coloca una ficha", "Lege einen Stein", "放置骨牌", "एक गोटी लगाएँ", "Posez un domino", "ضع قطعة", "Posa una tessera", "Докладіть кісточку"],

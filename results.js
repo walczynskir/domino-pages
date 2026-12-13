@@ -43,7 +43,36 @@
     persist(nextState, nextStats);
     return { state: nextState, stats: nextStats };
   }
-  const api = { prepare, unfinished, record, replace };
+  const validTarget = target => Number.isInteger(target) && target >= 2 && target <= 9;
+  function startSeries(target, preferredTarget = 3) {
+    const activeTarget = validTarget(target) ? target : 0;
+    return {
+      target: activeTarget, wins: [0, 0], lastMatchId: null,
+      preferredTarget: activeTarget || (validTarget(preferredTarget) ? preferredTarget : 3)
+    };
+  }
+  function loadSeries(saved) {
+    const series = startSeries(saved?.target, saved?.preferredTarget);
+    if (series.target && Array.isArray(saved.wins) && saved.wins.length === 2 &&
+        saved.wins.every(wins => Number.isInteger(wins) && wins >= 0 && wins <= series.target) &&
+        typeof saved.lastMatchId === 'string') {
+      series.wins = saved.wins.slice();
+      series.lastMatchId = saved.lastMatchId;
+    }
+    return series;
+  }
+  function seriesWinner(series) {
+    return series.target ? series.wins.indexOf(series.target) : -1;
+  }
+  function recordSeries(series, state, stats) {
+    if (!series.target || seriesWinner(series) !== -1 || state.matchWinner === null ||
+        series.lastMatchId === state.matchId) return;
+    const result = stats.results?.[state.matchId];
+    if (result?.reason !== 'natural') return;
+    series.wins[result.winner]++;
+    series.lastMatchId = state.matchId;
+  }
+  const api = { prepare, unfinished, record, replace, startSeries, loadSeries, seriesWinner, recordSeries };
   root.DominoResults = api;
   if (typeof module !== 'undefined') module.exports = api;
 })(globalThis);

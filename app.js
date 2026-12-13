@@ -23,6 +23,7 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
   let prefs = { language:'pl', theme:'classic', large:false, progress:true, starter:'alternate', previousTheme:'classic', mustDraw:true, requireDeclaration:true, history:false, openingDoublesOnly:true, declarationPenalty:'three', aiDifficulty:'medium', undoEnabled:false };
   let stats = { matches:0, wins:0, points:0, opponentPoints:0 }, state, selected = null, declaredMove = null, timer = null, storageProblem = false;
   let undoHistory = null;
+  let series = DominoResults.startSeries(0);
   let boardZoom=1, pendingDrop=null;
   let boardLayout = null, boardTableWidth = 0, boardTableHeight = 0;
   let viewZoom = null, drag = null, boardKey = null, draggedTile = null, tileDrag = null, suppressTileClickUntil = 0;
@@ -34,6 +35,7 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
       if (saved.version !== 1 || !saved.state || saved.state.version !== 1) throw new Error('Version');
       if (!Array.isArray(saved.state.hands) || saved.state.hands.length !== 2 || !Array.isArray(saved.state.pool) || !Array.isArray(saved.state.scores)) throw new Error('State');
       state = saved.state; undoHistory = saved.undoHistory; prefs = { ...prefs, ...saved.prefs }; stats = { ...stats, ...saved.stats };
+      series = DominoResults.loadSeries(saved.series);
     }
   } catch { storageProblem = true; }
   stats.completedMatches ??= stats.matches;
@@ -68,7 +70,7 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
   };
   let backupMessage = '', backupSkipped = '', pendingBackup = null, backupRead = 0;
   function save() {
-    try { localStorage.setItem(key, JSON.stringify({ version:1, state, prefs, stats, undoHistory })); storageProblem = false; }
+    try { localStorage.setItem(key, JSON.stringify({ version:1, state, prefs, stats, undoHistory, series })); storageProblem = false; }
     catch { storageProblem = true; }
     renderSettings();
   }
@@ -100,7 +102,7 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
     if (Object.hasOwn(DominoProgressBackup.themeGoals, prefs.theme)) root.dataset.scenicReward = scenicId(prefs.theme);
     else delete root.dataset.scenicReward;
     document.body.classList.toggle('large', prefs.large);
-    const map = { 'language-label':'language','theme-label':'theme','you-label':'you','computer-label':'computer',target:'target','hand-label':'hand',draw:'draw','wins-label':'wins','matches-label':'matches','match-points-label':'matchPoints','local-note':'local','settings-title':'settings','starter-label':'starter','alternate-option':'alternate','winner-option':'winner','tie-note':'tie','large-label':'large','progress-toggle-label':'progressToggle','setting-note':'settingNote','confirm-title':'confirm','confirm-text':'confirmText',cancel:'cancel','confirm-new':'new' };
+    const map = { 'language-label':'language','theme-label':'theme','you-label':'you','computer-label':'computer',target:'target','hand-label':'hand',draw:'draw','wins-label':'wins','matches-label':'matches','match-points-label':'matchPoints','local-note':'local','settings-title':'settings','starter-label':'starter','alternate-option':'alternate','winner-option':'winner','tie-note':'tie','large-label':'large','progress-toggle-label':'progressToggle','setting-note':'settingNote','confirm-title':'new',cancel:'cancel','confirm-new':'new' };
     for (const [id, name] of Object.entries(map)) $(id).textContent = tr(name);
     document.querySelector('.board-zoom-controls').setAttribute('aria-label',prefs.language==='pl'?'Powiększenie planszy':'Board zoom');
     $('table').setAttribute('aria-label',prefs.language==='pl'?'Plansza domino':'Domino board');
@@ -279,6 +281,7 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
   }
   function recordResult() {
     DominoResults.record(state, stats);
+    DominoResults.recordSeries(series, state, stats);
   }
   function fitBoard() {
     const board = $('board'), table = $('table');
@@ -362,18 +365,18 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
     hand.replaceChildren(fragment);
   }
   function renderMatchTotals() {
-    const matchPoints = statisticsReset.count('points', stats.points);
-    const opponentPoints = statisticsReset.count('opponentPoints', stats.opponentPoints);
-    $('match-total').textContent = prefs.language === 'pl' ? `Partie · Ty ${matchPoints} : ${opponentPoints} Komputer` : `Games · You ${matchPoints} : ${opponentPoints} Computer`;
-    const gamesLabel = prefs.language === 'pl' ? 'Partie' : 'Games';
-    $('match-total-compact').textContent = `${gamesLabel} ${matchPoints}:${opponentPoints}`;
+    const label = DominoI18n.text('First to {wins}', prefs.language).replace('{wins}', series.target);
+    const [you, computer] = series.wins;
+    $('match-total').hidden = $('match-total-compact').hidden = !series.target;
+    $('match-total').textContent = series.target ? `${label} · ${tr('you')} ${you} : ${computer} ${tr('computer')}` : '';
+    $('match-total-compact').textContent = series.target ? `${label} · ${you}:${computer}` : '';
   }
 
   const paintProgressOverview = GamesChestProgressOverview.mount({
     trigger: $('my-progress'), dialog: $('progress-dialog'),
   });
   const statisticsReset = createStatisticsReset('domino-statistics-baseline-v1', '#progress-dialog .gc-progress-overview__body',
-    () => ({ wins: stats.wins, matches: stats.matches, points: stats.points, opponentPoints: stats.opponentPoints }), () => { renderMatchTotals(); renderProgress(); });
+    () => ({ wins: stats.wins, matches: stats.matches, points: stats.points, opponentPoints: stats.opponentPoints }), renderProgress);
 
   function renderProgress() {
     const text = value => DominoI18n.text(value, prefs.language);
@@ -381,7 +384,9 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
     const wins = number.format(statisticsReset.count('wins', stats.wins));
     $('wins').textContent = wins;
     $('matches').textContent = number.format(statisticsReset.count('matches', stats.matches));
-    $('match-points').textContent = number.format(statisticsReset.count('points', stats.points));
+    const points = number.format(statisticsReset.count('points', stats.points));
+    const opponentPoints = number.format(statisticsReset.count('opponentPoints', stats.opponentPoints));
+    $('match-points').textContent = `${text(tr('you'))} ${points} · ${text(tr('computer'))} ${opponentPoints}`;
 
     const reward = rewardThemes.find(theme => !themeAvailable(theme.value));
     paintProgressOverview({
@@ -457,7 +462,10 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
     let message;
     if (state.matchWinner !== null) {
       const points = E.matchPoints(state.scores[1 - state.matchWinner]);
-      message = `${tr(state.matchWinner === 0 ? 'matchWon' : 'matchLost')} · ${points} ${tr('score')}`;
+      const winner = DominoResults.seriesWinner(series);
+      message = winner === -1
+        ? `${tr(state.matchWinner === 0 ? 'matchWon' : 'matchLost')} · ${points} ${tr('score')}`
+        : DominoI18n.text(winner === 0 ? 'You win the series!' : 'The computer wins the series.', prefs.language);
     }
     else if (state.roundResult) {
       const result = state.roundResult;
@@ -501,7 +509,8 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
     $('optional-pass').textContent = prefs.language === 'pl' ? 'Pas bez dobierania' : 'Pass without drawing';
 
     $('continue').hidden = !state.roundResult && state.matchWinner === null;
-    $('continue').textContent = tr(state.matchWinner !== null ? 'nextMatch':'continue');
+    $('continue').textContent = state.matchWinner === null ? tr('continue')
+      : DominoResults.seriesWinner(series) === -1 ? tr('nextMatch') : DominoI18n.text('New series', prefs.language);
     renderMatchTotals();
     renderProgress();
 
@@ -606,7 +615,7 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
     if(!pendingBackup)return;
     try {
       const plan=backupPlan(pendingBackup);
-      const next=backupAdapter.persist(localStorage,key,{version:1,state,prefs,stats,undoHistory},
+      const next=backupAdapter.persist(localStorage,key,{version:1,state,prefs,stats,undoHistory,series},
         {...plan.data,preferences:plan.imported.preferences});
       stats=next.stats;prefs=next.prefs;storageProblem=false;backupMessage='success';backupSkipped=plan.imported.skipped||'';
       $('confirm-backup').close();render();
@@ -633,7 +642,7 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
       $(id).disabled = !entries.length;
     }
     $('undo-enabled').checked = !!prefs.undoEnabled;
-    updateNewGame({ label: DominoI18n.text(tr('new'), prefs.language), confirmStart: DominoResults.unfinished(state) });
+    updateNewGame({ label: DominoI18n.text(tr('new'), prefs.language), confirmStart: true });
     setToolbarLabel('help-button', prefs.language === 'pl' ? 'Jak grać?' : DominoI18n.text('How to play', prefs.language));
     setToolbarLabel('settings-button', tr('settings'));
     setToolbarLabel('fullscreen-history', DominoI18n.text('Game history', prefs.language));
@@ -683,7 +692,7 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
   document.addEventListener('gc-welcome-close', schedule);
   function schedule() {
     clearTimeout(timer);
-    if ($('settings').open || $('confirm-backup').open || $('theme-gallery')?.open || state.turn !== 1 || state.roundResult || state.matchWinner !== null) return;
+    if ($('settings').open || $('confirm').open || $('confirm-backup').open || $('theme-gallery')?.open || state.turn !== 1 || state.roundResult || state.matchWinner !== null) return;
     timer = setTimeout(() => {
       const move = G.choose(state);
       if (move) G.play(state,move.id,move.arm,move.declared); else G.draw(state);
@@ -720,35 +729,82 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
   $('require-declaration').onchange=e=>{prefs.requireDeclaration=!e.target.checked;state.settings.requireDeclaration=prefs.requireDeclaration;declaredMove=null;render();};
   $('declaration-penalty').onchange=e=>{prefs.declarationPenalty=e.target.value;state.settings.declarationPenalty=prefs.declarationPenalty;render();};
   $('must-draw').onchange=e=>{prefs.mustDraw=e.target.checked;state.settings.mustDraw=prefs.mustDraw;render();};
-  $('continue').onclick=()=>{clearTimeout(timer);if(state.matchWinner!==null){state=G.nextMatch(state);undoHistory=DominoUndo.create(state);state.settings.roundStarter=prefs.starter;state.settings.aiDifficulty=prefs.aiDifficulty;state.settings.declarationPenalty=prefs.declarationPenalty;state.settings.mustDraw=prefs.mustDraw;state.settings.requireDeclaration=prefs.requireDeclaration;state.settings.openingDoublesOnly=prefs.openingDoublesOnly;}else G.nextRound(state);selected=null;declaredMove=null;render();schedule();};
-  const showNewGameDialog = GamesChestNewGameDialog.mount($('confirm'));
-  function replaceMatch() {
+  function matchSettings() {
+    return {
+      roundStarter: prefs.starter, mustDraw: prefs.mustDraw,
+      requireDeclaration: prefs.requireDeclaration, aiDifficulty: prefs.aiDifficulty,
+      declarationPenalty: prefs.declarationPenalty, openingDoublesOnly: prefs.openingDoublesOnly
+    };
+  }
+  $('continue').onclick = () => {
     clearTimeout(timer);
+    if (state.matchWinner === null) G.nextRound(state);
+    else {
+      if (DominoResults.seriesWinner(series) !== -1) {
+        series = DominoResults.startSeries(series.target, series.preferredTarget);
+      }
+      state = G.nextMatch(state);
+      Object.assign(state.settings, matchSettings());
+      undoHistory = DominoUndo.create(state);
+    }
+    selected = null; declaredMove = null; render(); schedule();
+  };
+  const showNewGameDialog = GamesChestNewGameDialog.mount($('confirm'), { sharedWindow: true });
+  function replaceMatch(target) {
+    const nextSeries = DominoResults.startSeries(target, series.preferredTarget);
     try {
-      const replacement = DominoResults.replace(state, stats, starter =>
-        G.create(Math.random, starter, {roundStarter:prefs.starter,mustDraw:prefs.mustDraw,requireDeclaration:prefs.requireDeclaration,aiDifficulty:prefs.aiDifficulty,declarationPenalty:prefs.declarationPenalty,openingDoublesOnly:prefs.openingDoublesOnly}),
-        (nextState, nextStats) => localStorage.setItem(key, JSON.stringify({version:1,state:nextState,prefs,stats:nextStats,undoHistory:DominoUndo.create(nextState)})));
-      state = replacement.state; stats = replacement.stats;
+      const replacement = DominoResults.replace(state, stats,
+        starter => G.create(Math.random, starter, matchSettings()),
+        (nextState, nextStats) => localStorage.setItem(key, JSON.stringify({
+          version: 1, state: nextState, prefs, stats: nextStats,
+          undoHistory: DominoUndo.create(nextState), series: nextSeries
+        })));
+      state = replacement.state; stats = replacement.stats; series = nextSeries;
       undoHistory = DominoUndo.create(state);
       selected = null; declaredMove = null;
       $('confirm').close(); render(); schedule();
     } catch {
       storageProblem = true;
-      $('confirm-text').removeAttribute('data-gc-dialog-warning');
-      $('confirm-text').textContent = tr('storage');
-      showNewGameDialog({ opener: $('new-game') });
+      $('new-game-error').textContent = tr('storage');
+      $('new-game-error').hidden = false;
     }
   }
+  const gameModes = $('new-game-modes');
+  const seriesTarget = $('new-game-series-target');
+  function updateNewGameOptions() {
+    const enabled = $('new-game-series').checked;
+    $('new-game-series-length').hidden = !enabled;
+    seriesTarget.disabled = !enabled;
+    $('confirm-new').textContent = DominoI18n.text(enabled ? 'New series' : tr('new'), prefs.language);
+  }
+  gameModes.addEventListener('change', updateNewGameOptions);
   $('new-game').onclick = () => {
     clearTimeout(timer);
-    if (!DominoResults.unfinished(state)) { replaceMatch(); return; }
-    $('confirm-text').setAttribute('data-gc-dialog-warning', '');
-    $('confirm-text').textContent = DominoI18n.text('Starting a new game counts the current game as a loss.', prefs.language);
-    $('confirm-text').textContent += ' ' + DominoI18n.text('The computer receives {points} game points.', prefs.language).replace('{points}', E.matchPoints(state.scores[0]));
-    showNewGameDialog({ opener: $('new-game') });
+    $('new-game-error').hidden = true;
+    $('new-game-series').checked = Boolean(series.target);
+    $('new-game-single').checked = !series.target;
+    seriesTarget.value = String(series.preferredTarget);
+    updateNewGameOptions();
+
+    const text = source => DominoI18n.text(source, prefs.language);
+    $('confirm-title').textContent = prefs.language === 'pl' ? 'Nowa gra' : text('New game');
+    const warning = [];
+    if (DominoResults.unfinished(state)) {
+      warning.push(text('Starting a new game counts the current game as a loss.'));
+      warning.push(text('The computer receives {points} game points.').replace('{points}', E.matchPoints(state.scores[0])));
+    }
+    if (series.target && DominoResults.seriesWinner(series) === -1) {
+      warning.push(text('Starting a new game ends the current series.'));
+    }
+    $('confirm-text').textContent = warning.join(' ');
+    $('confirm-text').hidden = !warning.length;
+    DominoI18n.apply(gameModes, prefs.language);
+    showNewGameDialog({ opener: $('new-game'), initialFocus: gameModes.querySelector(':checked') });
   };
   $('confirm').addEventListener('close', schedule);
-  $('confirm-new').onclick = () => { if ($('confirm').open) replaceMatch(); };
+  $('confirm-new').onclick = () => {
+    if ($('confirm').open) replaceMatch($('new-game-series').checked ? Number(seriesTarget.value) : 0);
+  };
   DominoHelp.mount({
     opener: $('help-button'), getLanguage: () => prefs.language,
     onOpen: () => clearTimeout(timer), onClose: schedule,

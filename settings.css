@@ -6,4 +6,27 @@
 .backup-actions { display:flex; flex-wrap:wrap; gap:8px; margin-block:12px; }
 .backup-actions button { min-height:44px; min-width:44px; white-space:normal; overflow-wrap:anywhere; }
 #confirm-backup p { overflow-wrap:anywhere; }
+#new-game-modes {
+  display: grid;
+  min-inline-size: 0;
+  gap: 8px;
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+#new-game-modes legend { margin-block-end: 8px; }
+#new-game-modes .gc-new-game-dialog__option {
+  display: grid;
+  align-content: center;
+  min-block-size: 44px;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+#new-game-series-length {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+#new-game-series-target { min-block-size: 44px; }
 #backup-close { flex-shrink:0; width:44px; height:44px; padding:0; }
