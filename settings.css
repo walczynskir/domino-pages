@@ -7,6 +7,10 @@
 .backup-actions button { min-height:44px; min-width:44px; white-space:normal; overflow-wrap:anywhere; }
 #confirm-backup p { overflow-wrap:anywhere; }
 #confirm { --gc-new-dialog-height: 23rem; }
+#confirm[data-gc-dialog-fixed-height]:has(#new-game-series-panel:not([hidden])) .gc-new-game-dialog__body {
+  padding-block-end: calc(var(--gc-new-dialog-pad) + 4px);
+  scroll-padding-block-end: 16px;
+}
 #new-game-tabs {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
