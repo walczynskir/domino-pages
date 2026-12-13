@@ -25,6 +25,8 @@
     "zh-Hans": "简体中文"
   },
   "catalog": {
+    "Start game": ["Rozpocznij", "Start game", "Empezar", "Spiel starten", "开始游戏", "खेल शुरू करें", "Démarrer", "ابدأ اللعب", "Inizia", "Почати гру"],
+    "One game to 150 points.": ["Jedna partia do 150 punktów.", "One game to 150 points.", "Una partida a 150 puntos.", "Eine Partie bis 150 Punkte.", "单局，先到 150 分获胜。", "150 अंकों तक एक खेल।", "Une partie à 150 points.", "مباراة واحدة إلى 150 نقطة.", "Una partita a 150 punti.", "Одна партія до 150 очок."],
     "New game options": ["Opcje nowej gry", "New game options", "Opciones de nueva partida", "Optionen für ein neues Spiel", "新游戏选项", "नए खेल के विकल्प", "Options de nouvelle partie", "خيارات مباراة جديدة", "Opzioni nuova partita", "Параметри нової гри"],
     "Game mode": ["Tryb gry", "Game mode", "Modo de juego", "Spielmodus", "游戏模式", "खेल का प्रकार", "Mode de jeu", "نمط اللعب", "Modalità di gioco", "Режим гри"],
     "Single game": ["Pojedyncza partia", "Single game", "Partida individual", "Einzelpartie", "单局", "एकल खेल", "Partie unique", "مباراة واحدة", "Partita singola", "Одна партія"],

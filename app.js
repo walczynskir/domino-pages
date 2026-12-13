@@ -797,31 +797,46 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
     }
   }
   const gameModes = $('new-game-modes');
+  const gameTabs = [$('new-game-single'), $('new-game-series')];
+  const seriesPanel = $('new-game-series-panel');
   const seriesTarget = $('new-game-series-target');
   const seriesTargetValue = $('new-game-series-value');
   function showSeriesTarget() {
     seriesTargetValue.value = new Intl.NumberFormat(prefs.language).format(Number(seriesTarget.value));
   }
-  function updateNewGameOptions() {
-    const seriesSelected = $('new-game-series').checked;
-    $('new-game-series-length').hidden = !seriesSelected;
+  function showGameMode(seriesSelected) {
+    $('new-game-single-panel').hidden = seriesSelected;
+    seriesPanel.hidden = !seriesSelected;
     seriesTarget.disabled = !seriesSelected || gameModes.hidden;
-    $('confirm-new').textContent = DominoI18n.text(seriesSelected ? 'New series' : tr('new'), prefs.language);
+    for (const [index, tab] of gameTabs.entries()) {
+      const selected = Boolean(index) === seriesSelected;
+      tab.setAttribute('aria-selected', String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+    }
   }
-  gameModes.addEventListener('change', updateNewGameOptions);
+  for (const [index, tab] of gameTabs.entries()) {
+    tab.onclick = () => showGameMode(Boolean(index));
+    tab.onkeydown = event => {
+      const destination = { ArrowLeft: 1 - index, ArrowRight: 1 - index, Home: 0, End: 1 }[event.key];
+      if (destination === undefined) return;
+      event.preventDefault();
+      showGameMode(Boolean(destination));
+      gameTabs[destination].focus();
+    };
+  }
   seriesTarget.addEventListener('input', showSeriesTarget);
   function openNewGame(opener, chooseMode) {
     clearTimeout(timer);
     $('new-game-error').hidden = true;
     gameModes.hidden = !chooseMode;
-    $('new-game-series').checked = Boolean(series.target);
-    $('new-game-single').checked = !series.target;
+    $('confirm').toggleAttribute('data-gc-dialog-fixed-height', chooseMode);
     seriesTarget.value = String(series.preferredTarget);
     showSeriesTarget();
-    updateNewGameOptions();
+    showGameMode(Boolean(series.target));
 
     const text = source => DominoI18n.text(source, prefs.language);
     $('confirm-title').textContent = prefs.language === 'pl' ? 'Nowa gra' : text('New game');
+    $('confirm-new').textContent = text(chooseMode ? 'Start game' : series.target ? 'New series' : tr('new'));
     const warning = [];
     if (DominoResults.unfinished(state)) {
       warning.push(text('Starting a new game counts the current game as a loss.'));
@@ -833,12 +848,12 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
     $('confirm-text').textContent = warning.join(' ');
     $('confirm-text').hidden = !warning.length;
     DominoI18n.apply(gameModes, prefs.language);
-    showNewGameDialog({ opener, initialFocus: chooseMode ? gameModes.querySelector('input[type="radio"]:checked') : $('cancel') });
+    showNewGameDialog({ opener, initialFocus: chooseMode ? gameTabs[Number(Boolean(series.target))] : $('cancel') });
   }
   $('confirm').addEventListener('close', schedule);
   $('confirm-new').onclick = () => {
     if (!$('confirm').open) return;
-    const target = gameModes.hidden ? series.target : $('new-game-series').checked ? Number(seriesTarget.value) : 0;
+    const target = gameModes.hidden ? series.target : seriesPanel.hidden ? 0 : Number(seriesTarget.value);
     if (!replaceMatch(target)) showNewGameError();
   };
   DominoHelp.mount({
