@@ -1,4 +1,4 @@
-import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?v=0.58.1';
+import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?v=0.58.2';
 (() => {
   'use strict';
   const G = DominoGame, E = DominoEngine, $ = id => document.getElementById(id);
