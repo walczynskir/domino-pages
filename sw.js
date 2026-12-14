@@ -1,17 +1,13 @@
 const cachePrefix = 'domino-offline-';
-const cacheName = cachePrefix + '1.24.9';
+const cacheName = cachePrefix + '1.24.10';
 const scope = self.registration.scope;
 const assetNames = [
-  "games-chest/domino-icon.png",
   "statistics-reset.js",
   'progress.css', 'progress-backup.js', 'preferences-strings.js',
   'welcome-content.js',
   'app.js', 'apple-touch-icon.png', 'board-view.js', 'credits.html',
   'credits.js', 'engine.js', 'favicon.ico', 'favicon.svg',
-  'undo.js', 'results.js', 'game.js', 'games-chest-menu.css', 'games-chest-menu.js',
-  'games-chest/games.json', 'games-chest/pan-icon.png', 'games-chest/tysiac-icon.svg', 'games-chest/sudoku-logo.svg', 'games-chest/eightaces-icon.png',
-  'games-chest/garibaldka-icon.png', 'games-chest/gomoku-icon.png',
-  'games-chest/kierki-icon.png',
+  'undo.js', 'results.js', 'game.js',
   'help.js', 'history.js', 'i18n.js', 'icon-192.png',
   'icon-512.png', 'icon-maskable.png', 'index.html', 'locales.js',
   'logo.png', 'favicon-16.png', 'favicon-32.png', 'logo.svg', 'manifest.webmanifest', 'settings-gear.svg', 'shared-game.css',
@@ -25,6 +21,17 @@ const assetNames = [
   "vendor/games-chest-ui/game-install.js",
   "vendor/games-chest-ui/game-update.js",
   "vendor/games-chest-ui/game-update.css",
+  "vendor/games-chest-ui/games-chest-menu.css",
+  "vendor/games-chest-ui/games-chest-menu.js",
+  "vendor/games-chest-ui/games-chest/domino-icon.png",
+  "vendor/games-chest-ui/games-chest/eightaces-icon.png",
+  "vendor/games-chest-ui/games-chest/games.json",
+  "vendor/games-chest-ui/games-chest/garibaldka-icon.png",
+  "vendor/games-chest-ui/games-chest/gomoku-icon.png",
+  "vendor/games-chest-ui/games-chest/kierki-icon.png",
+  "vendor/games-chest-ui/games-chest/pan-icon.png",
+  "vendor/games-chest-ui/games-chest/sudoku-logo.svg",
+  "vendor/games-chest-ui/games-chest/tysiac-icon.svg",
   "vendor/games-chest-ui/garden.webp",
   "vendor/games-chest-ui/orange-grove.webp",
   "vendor/games-chest-ui/dialog-window.css",

@@ -953,7 +953,6 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
     exitTableOnly();
     GamesChestToolbar.focus(fullscreenButton);
   });
-  $('game-picker').addEventListener('close', () => GamesChestToolbar.focus($('game-picker-button')));
   $('language').onchange=e=>{prefs.language=e.target.value;render();};
   function themeName(id) {
     return catalogue.name(scenicId(id));
