@@ -1,4 +1,4 @@
-import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?v=0.31.1';
+import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?v=0.58.1';
 (() => {
   'use strict';
   const G = DominoGame, E = DominoEngine, $ = id => document.getElementById(id);
@@ -538,8 +538,6 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
     $('settings-group-1').textContent = copy.rules;
     $('settings-group-2').textContent = copy.display;
     const close = DominoI18n.text('Close', prefs.language);
-    $('settings-dismiss').setAttribute('aria-label', close);
-    $('settings-dismiss').title = close;
     const error = $('settings-save-error');
     if (storageProblem && error.hidden) $('settings').querySelector('.settings-body').scrollTop = 0;
     error.hidden = !storageProblem;
@@ -862,6 +860,7 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
   });
   const settings = $('settings');
   const gameSettings = mountSettingsDialog($('settings'), {
+    sharedWindow: true,
     opener: $('settings-button'),
     restoreFocus: () => GamesChestToolbar.focus($('settings-button')),
     onOpen: () => clearTimeout(timer),
