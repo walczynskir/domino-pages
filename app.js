@@ -585,6 +585,10 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
     } catch {backupMessage='export';}renderBackup();
   };
   $('import-backup').onclick=()=>{$('backup-file').value='';$('backup-file').click();};
+  const backupDialog = $('confirm-backup');
+  const openBackupConfirmation = GamesChestDialogWindow.mountConfirmation(backupDialog, {
+    beforeConfirm: restoreBackup,
+  });
   $('backup-file').onchange=async()=>{
     const file=$('backup-file').files[0], read=++backupRead;if(!file)return;
     backupMessage='';renderBackup();
@@ -595,7 +599,7 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
       if(read!==backupRead||!$('settings').open)return;
       const candidate=GamesChestBackup.parse(text,backupSchema),plan=backupPlan(candidate),copy=backupCopy();
       pendingBackup=candidate;
-      $('backup-title').textContent=copy[5];$('backup-description').textContent=copy[6];
+      $('backup-description').textContent=copy[6];
       const before=stats,after=plan.merged;
       $('backup-totals').textContent=copy[12]+': '+[
         DominoI18n.text(tr('matches'),prefs.language)+' '+before.matches+' / '+after.matches,copy[9]+' '+before.wins+' / '+after.wins,
@@ -606,28 +610,30 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
         dominoBackupExtra[prefs.language][1]+' '+backupAdapter.read(stats).achievements.length+' / '+after.achievements.length].join(' · ');
       $('backup-note').textContent=[candidate.legacy?copy[13]:'',dominoBackupExtra[prefs.language][2],plan.imported.skipped?(preferencesTransferStrings[prefs.language]||preferencesTransferStrings.en)[plan.imported.skipped==='locked'?6:7]:''].filter(Boolean).join(' ');
       $('backup-cancel').textContent=copy[7];$('backup-restore').textContent=copy[8];
-      $('backup-close').setAttribute('aria-label',DominoI18n.text('Close',prefs.language));
-      $('backup-error').hidden=true;$('confirm-backup').showModal();
+      $('backup-error').hidden = true;
+      openBackupConfirmation({ opener: $('import-backup'), heading: copy[5], closeLabel: DominoI18n.text('Close', prefs.language) });
     }catch(e){backupMessage=e.code||'invalid';renderBackup();}
   };
-  $('backup-cancel').onclick=$('backup-close').onclick=()=>$('confirm-backup').close();
-  // Handle the nested confirmation explicitly so one Escape never closes both dialogs.
-  document.addEventListener('keydown',event=>{
-    if(event.key==='Escape'&&$('confirm-backup').open){event.preventDefault();event.stopImmediatePropagation();$('confirm-backup').close();}
-  },true);
-  $('confirm-backup').addEventListener('cancel',event=>{event.preventDefault();event.stopPropagation();$('confirm-backup').close();});
-
-  $('confirm-backup').addEventListener('close',()=>{pendingBackup=null;$('import-backup').focus({preventScroll:true});});
-  $('backup-restore').onclick=()=>{
-    if(!pendingBackup)return;
+  backupDialog.addEventListener('close', () => {
+    pendingBackup = null;
+    if (backupDialog.returnValue === 'confirm') render();
+  });
+  function restoreBackup() {
+    if (!pendingBackup) return false;
     try {
       const plan=backupPlan(pendingBackup);
       const next=backupAdapter.persist(localStorage,key,{version:1,state,prefs,stats,undoHistory,series},
         {...plan.data,preferences:plan.imported.preferences});
       stats=next.stats;prefs=next.prefs;storageProblem=false;backupMessage='success';backupSkipped=plan.imported.skipped||'';
-      $('confirm-backup').close();render();
-    }catch{ $('backup-error').textContent=backupError('write');$('backup-error').hidden=false; }
-  };
+      return true;
+    } catch {
+      const error = $('backup-error');
+      error.textContent = backupError('write');
+      error.hidden = false;
+      error.scrollIntoView({ block: 'nearest' });
+      return false;
+    }
+  }
   const toolbar = document.querySelector('.game-toolbar');
   const updateNewGame = GamesChestNewGame.mount($('new-game-controls'), {
     startId: 'new-game', dialog: $('confirm'), onStart: startLastGame,

@@ -5,7 +5,6 @@
 
 .backup-actions { display:flex; flex-wrap:wrap; gap:8px; margin-block:12px; }
 .backup-actions button { min-height:44px; min-width:44px; white-space:normal; overflow-wrap:anywhere; }
-#confirm-backup p { overflow-wrap:anywhere; }
 #confirm { --gc-new-dialog-height: 23rem; }
 #confirm:has(#confirm-text:not([hidden])) { --gc-new-dialog-height: 27rem; }
 #confirm[data-gc-dialog-fixed-height]:has(#new-game-series-panel:not([hidden])) .gc-new-game-dialog__body {
@@ -54,4 +53,3 @@
   outline: 2px solid var(--palette-ink, var(--ink));
   outline-offset: -2px;
 }
-#backup-close { flex-shrink:0; width:44px; height:44px; padding:0; }
