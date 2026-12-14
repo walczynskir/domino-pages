@@ -1,5 +1,5 @@
 const cachePrefix = 'domino-offline-';
-const cacheName = cachePrefix + '1.24.10';
+const cacheName = cachePrefix + '1.24.11';
 const scope = self.registration.scope;
 const assetNames = [
   "statistics-reset.js",
