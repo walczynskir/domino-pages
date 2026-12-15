@@ -113,7 +113,6 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
     $('table').setAttribute('aria-label',prefs.language==='pl'?'Plansza domino':'Domino board');
     $('zoom-out').setAttribute('aria-label',prefs.language==='pl'?'Pomniejsz planszę o 10%':'Zoom out by 10%');
     $('zoom-in').setAttribute('aria-label',prefs.language==='pl'?'Powiększ planszę o 10%':'Zoom in by 10%');
-    $('drop-title').textContent=prefs.language==='pl'?'Jak dołożyć kość?':'How do you want to place the tile?';
     $('drop-note').textContent=prefs.language==='pl'?'Wybierz meldunek przed zatwierdzeniem ruchu. To jeszcze nie jest dołożenie.':'Choose your declaration before confirming the move. The tile has not been placed yet.';
     $('drop-plain').textContent=prefs.language==='pl'?'Dołóż bez meldunku':'Place without declaring';
     $('drop-declare').textContent=prefs.language==='pl'?'Melduję i dokładam':'Declare and place';
@@ -1021,22 +1020,43 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
   }
   $('zoom-in').onclick=()=>changeBoardZoom(boardZoom+.1);
   $('zoom-out').onclick=()=>changeBoardZoom(boardZoom-.1);
+  const dropDialog = $('drop-confirm');
+  const dropWindow = GamesChestDialogWindow.mount(dropDialog, {
+    accentHeader: true,
+    headingId: 'drop-title',
+    restoreFocus() {
+      const tile = pendingDrop && $('hand').querySelector(`[data-hand-tile="${pendingDrop.id}"]:not(:disabled)`);
+      (tile || $('table')).focus({ preventScroll: true });
+      pendingDrop = null;
+    },
+  });
+  dropWindow.close.autofocus = false;
   function confirmDroppedTile(arm) {
-    if(!state.settings.requireDeclaration || declaredMove===selected){playSelected(arm);return;}
-    pendingDrop={id:selected,arm};
-    $('drop-tile').textContent=`${selected.replace('-', '–')} · ${state.board?tr('arms')[arm]:tr('opening')}`;
-    DominoI18n.apply($('drop-confirm'),prefs.language);
-    $('drop-confirm').showModal();
+    if (!state.settings.requireDeclaration || declaredMove === selected) {
+      playSelected(arm);
+      return;
+    }
+    pendingDrop = { id: selected, arm };
+    $('drop-tile').textContent = `${selected.replace('-', '–')} · ${state.board ? tr('arms')[arm] : tr('opening')}`;
+    const heading = prefs.language === 'pl' ? 'Jak dołożyć kość?' : 'How do you want to place the tile?';
+    dropWindow.render({
+      heading: DominoI18n.text(heading, prefs.language),
+      closeLabel: DominoI18n.text('Close', prefs.language),
+    });
+    DominoI18n.apply(dropDialog, prefs.language);
+    dropWindow.open();
   }
   function finishDroppedTile(declare) {
-    const move=pendingDrop;pendingDrop=null;$('drop-confirm').close();
-    if(!move || !G.legal(state).some(m=>m.id===move.id&&m.arm===move.arm))return;
-    selected=move.id;declaredMove=declare?selected:null;playSelected(move.arm);
+    const move = pendingDrop;
+    dropDialog.close();
+    if (!move || !G.legal(state).some(m => m.id === move.id && m.arm === move.arm)) return;
+    selected = move.id;
+    declaredMove = declare ? selected : null;
+    playSelected(move.arm);
   }
-  $('drop-plain').onclick=()=>finishDroppedTile(false);
-  $('drop-declare').onclick=()=>finishDroppedTile(true);
-  $('drop-cancel').onclick=()=>$('drop-confirm').close();
-  $('drop-confirm').onclose=()=>{pendingDrop=null;};
+  $('drop-plain').onclick = () => finishDroppedTile(false);
+  $('drop-declare').onclick = () => finishDroppedTile(true);
+  $('drop-cancel').onclick = () => dropDialog.close();
   function cancelTileDrag() {
     if(!tileDrag)return;
     const current=tileDrag;tileDrag=null;draggedTile=null;
@@ -1082,7 +1102,9 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
     if(active){event.preventDefault();suppressTileClickUntil=performance.now()+350;if(arm!==null)confirmDroppedTile(arm);}
   };
   $('hand').onpointercancel=cancelTileDrag;
-  $('hand').onlostpointercapture=()=>{if(tileDrag)cancelTileDrag();};
+  $('hand').onlostpointercapture=event=>{
+    if(event.target===$('hand') && tileDrag?.pointerId===event.pointerId)cancelTileDrag();
+  };
   window.addEventListener('blur',cancelTileDrag);
   document.addEventListener('keydown',event=>{if(event.key!=='Escape')return;if(tileDrag){event.preventDefault();cancelTileDrag();}else if(selected&&!document.querySelector('dialog[open]')){event.preventDefault();const id=selected;selected=null;declaredMove=null;render();document.querySelector(`[data-hand-tile="${id}"]`)?.focus();}});
   $('table').onpointerdown = event => {
