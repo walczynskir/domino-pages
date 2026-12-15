@@ -663,6 +663,50 @@ html[dir="rtl"] .eyebrow{letter-spacing:normal}
     overscroll-behavior-y: contain;
   }
 }
+
+@media (orientation: landscape) and (max-width: 1099px) {
+  .table-only .layout > aside:has(#history-panel:not([hidden])) {
+    position: fixed;
+    display: block;
+    z-index: 20;
+    inset-block: max(4px, env(safe-area-inset-top)) max(4px, env(safe-area-inset-bottom));
+    left: max(4px, env(safe-area-inset-left));
+    width: min(300px, 52vw);
+    margin: 0;
+    visibility: hidden;
+    transform: translateX(calc(-100% - max(4px, env(safe-area-inset-left))));
+    transition: transform 160ms ease-out, visibility 0s linear 160ms;
+  }
+  .table-only .layout > aside:has(#history-panel[open]:not([hidden])) {
+    visibility: visible;
+    transform: none;
+    transition-delay: 0s;
+  }
+  .table-only #history-panel {
+    height: 100%;
+    padding: 0 12px 12px;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    background: var(--paper);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    box-shadow: 0 4px 16px #0005;
+  }
+  .table-only #history-title {
+    position: sticky;
+    inset-block-start: 0;
+    background: var(--paper);
+  }
+  .table-only #history-rounds {
+    max-height: none;
+    overflow: visible;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .table-only .layout > aside:has(#history-panel:not([hidden])) { transition: none; }
+}
+
 @media (min-width: 851px) {
   .table-only .game .hand-title,
   .table-only .game .last-move {

@@ -931,6 +931,7 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
   const historySidebar = historyPanel.parentElement;
   const historyTitle = $('history-title');
   const historyOpener = $('fullscreen-history');
+  const historyDrawerLayout = matchMedia('(orientation: landscape) and (max-width: 1099px)');
   let returnToGame = false;
   historyPanel.addEventListener('toggle', () => {
     historyOpener.setAttribute('aria-expanded', String(historyPanel.open));
@@ -941,7 +942,7 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
     if (historyPanel.open || !returnToGame) return;
     returnToGame = false;
     if (!historyOpener.getClientRects().length) return;
-    window.scrollTo(0, 0);
+    if (!historyDrawerLayout.matches) window.scrollTo(0, 0);
     historyOpener.focus({ preventScroll: true });
   });
   historyOpener.onclick = () => {
@@ -952,7 +953,7 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
     returnToGame = true;
     historyPanel.open = true;
     historyTitle.focus({ preventScroll: true });
-    historyTitle.scrollIntoView({ block: 'start' });
+    if (!historyDrawerLayout.matches) historyTitle.scrollIntoView({ block: 'start' });
   };
   historyPanel.addEventListener('keydown', event => {
     if (event.key !== 'Escape' || !historyPanel.open) return;
