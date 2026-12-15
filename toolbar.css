@@ -241,7 +241,7 @@ body.table-only.portrait-controls #fullscreen-history:not([hidden]) {
   display: none;
 }
 body.table-only.portrait-controls #history-panel {
-  margin-block-end: 2px;
+  margin-block-start: 2px;
   padding: 0 8px;
   border-radius: var(--palette-control-radius, 0px);
 }

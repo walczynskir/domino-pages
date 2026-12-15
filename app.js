@@ -717,8 +717,7 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
     const historyParent = portrait ? scoreboard.parentElement : historySidebar;
     if (historyPanel.parentElement !== historyParent) {
       const focused = historyPanel.contains(document.activeElement) ? document.activeElement : null;
-      if (portrait) scoreboard.after(historyPanel);
-      else historySidebar.append(historyPanel);
+      historyParent.append(historyPanel);
       focused?.focus({ preventScroll: true });
     }
     if (portraitChanged) {
@@ -935,6 +934,10 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
   let returnToGame = false;
   historyPanel.addEventListener('toggle', () => {
     historyOpener.setAttribute('aria-expanded', String(historyPanel.open));
+    if (document.body.classList.contains('portrait-controls') && !historyPanel.hidden) {
+      if (historyPanel.open) historyPanel.scrollIntoView({ block: 'nearest' });
+      else if (document.activeElement === historyTitle) window.scrollTo(0, 0);
+    }
     if (historyPanel.open || !returnToGame) return;
     returnToGame = false;
     if (!historyOpener.getClientRects().length) return;
