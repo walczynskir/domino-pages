@@ -202,6 +202,16 @@ body.table-only.landscape-controls .status-bar .move-feedback .last-move {
   body.table-only.history-enabled .game #table {
     --portrait-history-space: 48px;
   }
+  #history-panel {
+    padding: 0 8px;
+    border-radius: var(--palette-control-radius, 0px);
+  }
+  #history-content {
+    padding-block-end: 8px;
+  }
+  #history-rounds {
+    --history-rounds-limit: 48dvh;
+  }
 }
 body.table-only.portrait-controls .game .opponent {
   display: grid;
@@ -242,11 +252,6 @@ body.table-only.portrait-controls #fullscreen-history:not([hidden]) {
 }
 body.table-only.portrait-controls #history-panel {
   margin-block-start: 2px;
-  padding: 0 8px;
-  border-radius: var(--palette-control-radius, 0px);
-}
-body.table-only.portrait-controls #history-content {
-  padding-block-end: 8px;
 }
 body.table-only.portrait-controls .game .pool-tray {
   margin-block: 4px;
