@@ -912,11 +912,24 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
   const historyPanel = $('history-panel');
   const historySidebar = historyPanel.parentElement;
   const wideFullscreen = matchMedia('(min-width: 1100px)');
-  $('fullscreen-history').onclick = () => {
-    historyDrawer.append(historyPanel);
-    historyDrawer.showModal();
+  const historyOpener = $('fullscreen-history');
+  const historyWindow = GamesChestDialogWindow.mount(historyDrawer, {
+    accentHeader: true,
+    restoreFocus() {
+      historySidebar.prepend(historyPanel);
+      $('history-title').hidden = false;
+      if (historyOpener.getClientRects().length) historyOpener.focus({ preventScroll: true });
+      else GamesChestToolbar.focus(fullscreenButton);
+    },
+  });
+  historyOpener.onclick = () => {
+    if (historyDrawer.open) return;
+    const heading = DominoI18n.text($('history-title').textContent, prefs.language);
+    historyWindow.render({ heading, closeLabel: DominoI18n.text('Close', prefs.language) });
+    $('history-title').hidden = true;
+    historyWindow.body.append(historyPanel);
+    historyWindow.open();
   };
-  historyDrawer.addEventListener('close', () => historySidebar.prepend(historyPanel));
   wideFullscreen.addEventListener('change', event => {
     if (event.matches && historyDrawer.open) historyDrawer.close();
   });
