@@ -1,8 +1,8 @@
 {
   "format": 1,
   "package": "@games-chest/ui",
-  "version": "0.69.2",
-  "revision": "df7f1cef59dd0baf6620a52be33c0a0d3512b839",
+  "version": "0.69.3",
+  "revision": "c65c22b50878e51e9f852fb60da93ac0591515b0",
   "game": "domino",
   "modules": [
     "backup",
@@ -70,8 +70,8 @@
     "shared-settings.css": "de5c3ac46a5ee3f3d6a8cd03ab1b32da865f089f6785eb1a64755d073ac94d29",
     "shared-settings.js": "e5907a492a2f3724da1d13d315ba6a0bf25a0a19a4f4bb9a04ab1cc6b96558dc",
     "shared-theme-components.css": "4760f5af1f56c4e7b519a94e1af3c040084505bdbb4a32074f9eb661199e0dd9",
-    "shared-theme-gallery.css": "10da620a20f23b63ecade51173f4f81b9b24d68023cffd5ee53a3a169311fde6",
-    "shared-theme-gallery.js": "1cbe070bc8e7df4213668585ffc2899e90bc501065e047c63c1f069014399748",
+    "shared-theme-gallery.css": "2b68d15e69099ba5e43d99364aa5c19ed8f37dfca0ed2b9d955337db7a9a8e72",
+    "shared-theme-gallery.js": "8673eb6b64408fa7c9aba179599cc5dfc57e5bf4971dcf15ac499908276f0364",
     "shared-victory.css": "374f79ff3eaac0af819afe540939c22560d75a5553671aaca34e3f03952c4934",
     "shared-victory.js": "866fcc01a2966688ef3386585411b42203af4f202f5d76f1e3f3fdc9431ffba4",
     "shared-welcome.css": "71f1022b61d38025e87dceed2397279bf197b774915590c36362e9456c835c2e",
