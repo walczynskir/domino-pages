@@ -155,9 +155,8 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
     $('opening-doubles-only').checked = prefs.openingDoublesOnly;
     $('opening-rule-label').textContent = prefs.language === 'pl' ? 'Otwarcie punktuje tylko dubletem (5–5)' : 'Opening scores only with a double (5–5)';
     $('history-toggle').checked = prefs.history === true;
-    $('history-toggle-label').textContent = prefs.language === 'pl' ? 'Historia rozgrywki' : 'Game history';
-    $('history-title').textContent = prefs.language === 'pl' ? 'Historia rozgrywki' : 'Game history';
-    $('history-note').textContent = prefs.language === 'pl' ? 'Jawne ruchy i liczba dobranych kości. Najnowsze zdarzenia na górze.' : 'Public moves and draw counts. Latest events first.';
+    $('history-toggle-label').textContent = $('history-title').textContent = DominoI18n.text('Game history', prefs.language);
+    $('history-note').textContent = prefs.language === 'pl' ? 'Jawne ruchy i liczba dobranych kości. Najnowsze zdarzenia na górze.' : DominoI18n.text('Public moves and draw counts. Latest events first.', prefs.language);
     $('starter').value = prefs.starter; $('large').checked = prefs.large; $('progress-toggle').checked = prefs.progress;
     $('my-progress').hidden = !prefs.progress;
   }
@@ -341,15 +340,27 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
     }
   }
   function renderHistory() {
-    $('history-panel').hidden = prefs.history !== true;
-    $('fullscreen-history').hidden = prefs.history !== true;
-    document.body.classList.toggle('history-enabled', prefs.history === true);
-    $('history-rounds').replaceChildren();
-    if (!prefs.history) return;
+    const enabled = prefs.history === true;
+    const container = $('history-rounds');
+    const matchId = String(state.matchId);
+    const sameMatch = container.dataset.matchId === matchId;
+    historyPanel.hidden = historyOpener.hidden = !enabled;
+    document.body.classList.toggle('history-enabled', enabled);
+    if (!enabled || !sameMatch) historyPanel.open = false;
+    if (!enabled) return;
+    container.dataset.matchId = matchId;
+    const openRounds = new Map(sameMatch ? [...container.children].map(section => [section.dataset.round, section.open]) : []);
+    const focusedRound = document.activeElement?.closest('#history-rounds > details')?.dataset.round;
+    const scrollTop = sameMatch ? container.scrollTop : 0;
+    const sections = document.createDocumentFragment();
+    let restoredFocus;
     const rounds = [{ round:state.round, starter:state.roundStarter, events:state.events, result:state.roundResult, current:true }, ...(state.roundHistory || []).slice().reverse()];
     for (const round of rounds) {
-      const section = document.createElement('details'); section.open = !!round.current;
+      const section = document.createElement('details');
+      section.dataset.round = String(round.round);
+      section.open = openRounds.get(section.dataset.round) ?? !!round.current;
       const summary = document.createElement('summary'); summary.textContent = `${tr('round')} ${round.round}`; section.append(summary);
+      if (section.dataset.round === focusedRound) restoredFocus = summary;
       const list = document.createElement('ol');
       const messages = round.events.map(event => DominoHistory.eventText(event,prefs.language)).filter(Boolean);
       const result = DominoHistory.resultText(round.result,prefs.language);
@@ -358,8 +369,11 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
       const starter = tr(round.starter === 0 ? 'you' : 'computer');
       messages.unshift(prefs.language === 'pl' ? `Rozpoczyna: ${starter}.` : `Starts: ${starter}.`);
       for (const message of messages.reverse()) { const item = document.createElement('li'); item.textContent = message; list.append(item); }
-      section.append(list); $('history-rounds').append(section);
+      section.append(list); sections.append(section);
     }
+    container.replaceChildren(sections);
+    container.scrollTop = scrollTop;
+    restoredFocus?.focus({ preventScroll: true });
   }
   function balanceHand(id) {
     const hand=$(id), tiles=[...hand.querySelectorAll('.back,.tile')];
@@ -908,30 +922,34 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
   $('settings-save-retry').onclick = save;
   document.querySelector('.move-feedback').append($('fullscreen-history'));
   const fullscreenButton = $('fullscreen');
-  const historyDrawer = $('history-drawer');
   const historyPanel = $('history-panel');
-  const historySidebar = historyPanel.parentElement;
-  const wideFullscreen = matchMedia('(min-width: 1100px)');
+  const historyTitle = $('history-title');
   const historyOpener = $('fullscreen-history');
-  const historyWindow = GamesChestDialogWindow.mount(historyDrawer, {
-    accentHeader: true,
-    restoreFocus() {
-      historySidebar.prepend(historyPanel);
-      $('history-title').hidden = false;
-      if (historyOpener.getClientRects().length) historyOpener.focus({ preventScroll: true });
-      else GamesChestToolbar.focus(fullscreenButton);
-    },
+  let returnToGame = false;
+  historyPanel.addEventListener('toggle', () => {
+    historyOpener.setAttribute('aria-expanded', String(historyPanel.open));
+    if (historyPanel.open || !returnToGame) return;
+    returnToGame = false;
+    if (!historyOpener.getClientRects().length) return;
+    window.scrollTo(0, 0);
+    historyOpener.focus({ preventScroll: true });
   });
   historyOpener.onclick = () => {
-    if (historyDrawer.open) return;
-    const heading = DominoI18n.text($('history-title').textContent, prefs.language);
-    historyWindow.render({ heading, closeLabel: DominoI18n.text('Close', prefs.language) });
-    $('history-title').hidden = true;
-    historyWindow.body.append(historyPanel);
-    historyWindow.open();
+    if (historyPanel.open) {
+      historyPanel.open = false;
+      return;
+    }
+    returnToGame = true;
+    historyPanel.open = true;
+    historyTitle.focus({ preventScroll: true });
+    historyTitle.scrollIntoView({ block: 'start' });
   };
-  wideFullscreen.addEventListener('change', event => {
-    if (event.matches && historyDrawer.open) historyDrawer.close();
+  historyPanel.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || !historyPanel.open) return;
+    event.preventDefault();
+    event.stopPropagation();
+    historyTitle.focus({ preventScroll: true });
+    historyPanel.open = false;
   });
   let gameScrollY = 0;
   function tableOnly(open) {
@@ -939,7 +957,7 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
     if (open) gameScrollY = window.scrollY;
     document.body.classList.toggle('table-only', open);
     document.body.toggleAttribute('data-gc-page-fullscreen', open);
-    if (!open && historyDrawer.open) historyDrawer.close();
+    if (!open) returnToGame = false;
     fullscreenButton.setAttribute('aria-pressed', String(open));
     const label = open ? 'Exit full screen' : 'Full screen';
     fullscreenButton.setAttribute('aria-label', label);

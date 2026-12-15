@@ -83,6 +83,13 @@ body:not(.table-only) .layout > aside:not(:has(> .card:not([hidden]))) {
 .board-help{font-size:11px;color:var(--muted);margin:0 0 8px}
 .move-choice{display:flex;gap:8px;flex-wrap:wrap;align-items:center;border:1px solid var(--line);border-radius:12px;padding:8px}
 .declaration[aria-pressed="true"]{background:var(--wash);outline:2px solid var(--accent);outline-offset:1px}
+#history-title {
+  min-block-size: 44px;
+  align-content: center;
+  font-weight: 700;
+  cursor: pointer;
+  scroll-margin-block-start: max(8px, env(safe-area-inset-top));
+}
 #history-rounds{max-height:420px;overflow:auto;overflow-wrap:anywhere}
 #history-rounds details{border-top:1px solid var(--line);padding:10px 0}
 #history-rounds summary{cursor:pointer;font-weight:600;font-size:13px}
@@ -409,7 +416,7 @@ html[dir="rtl"] .eyebrow{letter-spacing:normal}
   border-color: var(--accent);
   background: var(--wash);
 }
-.table-only .layout > aside {
+.table-only .layout > aside:not(:has(#history-panel:not([hidden]))) {
   display: none;
 }
 .table-only .layout {
@@ -645,14 +652,16 @@ html[dir="rtl"] .eyebrow{letter-spacing:normal}
     font-size: 16px;
   }
 }
-#history-drawer #history-panel {
-  background: transparent;
-  border: 0;
-  box-shadow: none;
-  padding: 0;
-}
-#history-drawer #history-rounds {
-  max-height: none;
+:root:has(.history-enabled) { scrollbar-gutter: stable; }
+
+@media (max-width: 1099px) {
+  .table-only .layout > aside {
+    margin-block-start: 8px;
+  }
+  .table-only #history-rounds {
+    max-height: min(420px, 48dvh);
+    overscroll-behavior-y: contain;
+  }
 }
 @media (min-width: 851px) {
   .table-only .game .hand-title,
@@ -678,6 +687,7 @@ html[dir="rtl"] .eyebrow{letter-spacing:normal}
     gap: 12px;
   }
   .table-only.history-enabled .layout > aside {
+    align-self: start;
     display: block;
     max-height: calc(100dvh - 8px);
     overflow: auto;
