@@ -1644,6 +1644,18 @@
       "Da pescare",
       "Для добору"
     ],
+    "Scorecard": [
+      "Punktacja", "Scorecard", "Puntuación", "Punktestand", "计分表",
+      "अंक तालिका", "Scores", "النقاط", "Punteggio", "Рахунок"
+    ],
+    "Move history": [
+      "Historia ruchów", "Move history", "Historial de jugadas", "Zugverlauf", "走法记录",
+      "चालों का इतिहास", "Historique des coups", "سجل الحركات", "Cronologia mosse", "Історія ходів"
+    ],
+    "Total score": [
+      "Razem", "Total", "Total", "Gesamt", "总分",
+      "कुल", "Total", "المجموع", "Totale", "Разом"
+    ],
     "Game history": [
       "Historia rozgrywki",
       "Game history",

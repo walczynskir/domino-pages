@@ -59,15 +59,8 @@ button:not(.tile),select{border-radius:var(--control-radius)}
 }
 .turn-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 /* A long arm scrolls inside the table, never widens the page. */
-.layout{grid-template-columns:minmax(0,1fr) 270px}
-body:not(.table-only) .layout:not(:has(> aside > .card:not([hidden]))) {
-  grid-template-columns: minmax(0, 1fr);
-}
-body:not(.table-only) .layout > aside:not(:has(> .card:not([hidden]))) {
-  display: none;
-}
-.layout>.card,.layout>aside,.table{min-width:0;max-width:100%}
-@media(max-width:850px){.layout{grid-template-columns:minmax(0,1fr)}}
+.layout{grid-template-columns:minmax(0,1fr)}
+.layout>.card,.table{min-width:0;max-width:100%}
 @media(max-width:540px){.board-caption{flex-wrap:wrap}.hand-title{flex-wrap:wrap}}
 /* The most recent placement stays marked through draws and passes. */
 .tile.last-played{outline:3px solid var(--accent);outline-offset:2px;--domino-shadow:0 0 0 5px var(--paper),0 2px 3px #0003;box-shadow:0 0 0 5px var(--paper)}
@@ -83,14 +76,7 @@ body:not(.table-only) .layout > aside:not(:has(> .card:not([hidden]))) {
 .board-help{font-size:11px;color:var(--muted);margin:0 0 8px}
 .move-choice{display:flex;gap:8px;flex-wrap:wrap;align-items:center;border:1px solid var(--line);border-radius:12px;padding:8px}
 .declaration[aria-pressed="true"]{background:var(--wash);outline:2px solid var(--accent);outline-offset:1px}
-#history-title {
-  min-block-size: 44px;
-  align-content: center;
-  font-weight: 700;
-  cursor: pointer;
-  scroll-margin-block-start: max(8px, env(safe-area-inset-top));
-}
-#history-rounds{max-height:min(420px,var(--history-rounds-limit,420px));overflow:auto;overflow-wrap:anywhere}
+#history-rounds { overflow-wrap: anywhere; }
 #history-rounds details{border-top:1px solid var(--line);padding:10px 0}
 #history-rounds summary{cursor:pointer;font-weight:600;font-size:13px}
 #history-rounds ol{padding-inline-start:24px;font-size:12px;line-height:1.55;margin-bottom:0}
@@ -416,9 +402,6 @@ html[dir="rtl"] .eyebrow{letter-spacing:normal}
   border-color: var(--accent);
   background: var(--wash);
 }
-.table-only .layout > aside:not(:has(#history-panel:not([hidden]))) {
-  display: none;
-}
 .table-only .layout {
   display: block;
 }
@@ -606,12 +589,6 @@ html[dir="rtl"] .eyebrow{letter-spacing:normal}
 .domino-preview .tile { color: var(--ink); }
 .domino-preview .tile .half + .half { border-color: var(--line); }
 
-#fullscreen-history {
-  display: none;
-}
-.table-only #fullscreen-history:not([hidden]) {
-  display: inline-block;
-}
 .table-only .game-toolbar {
   width: min(100%, 760px);
   align-self: center;
@@ -641,70 +618,6 @@ html[dir="rtl"] .eyebrow{letter-spacing:normal}
     flex-wrap: nowrap;
     gap: 4px;
   }
-  .table-only #fullscreen-history {
-    min-inline-size: 44px;
-    min-block-size: 44px;
-    padding-inline: 0;
-    font-size: 0;
-  }
-  .table-only #fullscreen-history::before {
-    content: "☰" / "";
-    font-size: 16px;
-  }
-}
-:root:has(.history-enabled) { scrollbar-gutter: stable; }
-
-@media (max-width: 1099px) {
-  .table-only .layout > aside {
-    margin-block-start: 8px;
-  }
-  .table-only #history-rounds {
-    --history-rounds-limit: 48dvh;
-    overscroll-behavior-y: contain;
-  }
-}
-
-@media (orientation: landscape) and (max-width: 1099px) {
-  .table-only .layout > aside:has(#history-panel:not([hidden])) {
-    position: fixed;
-    display: block;
-    z-index: 20;
-    inset-block: max(4px, env(safe-area-inset-top)) max(4px, env(safe-area-inset-bottom));
-    left: max(4px, env(safe-area-inset-left));
-    width: min(300px, 52vw);
-    margin: 0;
-    visibility: hidden;
-    transform: translateX(calc(-100% - max(4px, env(safe-area-inset-left))));
-    transition: transform 160ms ease-out, visibility 0s linear 160ms;
-  }
-  .table-only .layout > aside:has(#history-panel[open]:not([hidden])) {
-    visibility: visible;
-    transform: none;
-    transition-delay: 0s;
-  }
-  .table-only #history-panel {
-    height: 100%;
-    padding: 0 12px 12px;
-    overflow-y: auto;
-    overscroll-behavior-y: contain;
-    background: var(--paper);
-    color: var(--ink);
-    border: 1px solid var(--line);
-    box-shadow: 0 4px 16px #0005;
-  }
-  .table-only #history-title {
-    position: sticky;
-    inset-block-start: 0;
-    background: var(--paper);
-  }
-  .table-only #history-rounds {
-    max-height: none;
-    overflow: visible;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .table-only .layout > aside:has(#history-panel:not([hidden])) { transition: none; }
 }
 
 @media (min-width: 851px) {
@@ -724,24 +637,6 @@ html[dir="rtl"] .eyebrow{letter-spacing:normal}
     justify-self: end;
   }
 }
-@media (min-width: 1100px) {
-  .table-only.history-enabled .layout {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 270px;
-    gap: 12px;
-  }
-  .table-only.history-enabled .layout > aside {
-    align-self: start;
-    display: block;
-    max-height: calc(100dvh - 8px);
-    overflow: auto;
-  }
-  .table-only .layout > aside > :not(#history-panel),
-  .table-only #fullscreen-history:not([hidden]) {
-    display: none;
-  }
-}
-
 @media (min-width: 851px) {
   .table-only .game-column {
     width: 100%;
@@ -875,13 +770,6 @@ html[dir="rtl"] .eyebrow{letter-spacing:normal}
     flex-direction: column;
     align-items: center;
   }
-  .table-only #fullscreen-history {
-    font-size: 0;
-  }
-  .table-only #fullscreen-history::before {
-    content: "☰";
-    font-size: 16px;
-  }
   .table-only .game .opponent {
     display: flex;
     align-items: center;
@@ -998,8 +886,6 @@ html[dir="rtl"] .eyebrow{letter-spacing:normal}
     width: 100%;
     gap: 5px;
   }
-  .table-only #fullscreen-history { font-size: 12px; }
-  .table-only #fullscreen-history::before { content: none; }
   .table-only .game .opponent {
     background: var(--wash);
     border-radius: 8px;

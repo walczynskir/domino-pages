@@ -1,4 +1,6 @@
 import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?v=0.58.2';
+import { mountHistoryPanel } from './vendor/games-chest-ui/history-panel.js?v=0.74.0';
+import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=0.74.0';
 (() => {
   'use strict';
   const G = DominoGame, E = DominoEngine, $ = id => document.getElementById(id);
@@ -155,7 +157,16 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
     $('opening-doubles-only').checked = prefs.openingDoublesOnly;
     $('opening-rule-label').textContent = prefs.language === 'pl' ? 'Otwarcie punktuje tylko dubletem (5–5)' : 'Opening scores only with a double (5–5)';
     $('history-toggle').checked = prefs.history === true;
-    $('history-toggle-label').textContent = $('history-title').textContent = DominoI18n.text('Game history', prefs.language);
+    $('history-toggle-label').textContent = DominoI18n.text('Move history', prefs.language);
+    for (const [prefix, copy] of [['score', 'Scorecard'], ['history', 'Move history']]) {
+      const title = $(prefix + '-title');
+      const label = DominoI18n.text(copy, prefs.language);
+      title.setAttribute('aria-label', label);
+      title.querySelector('.gc-history-panel__trigger-label').textContent = label;
+      const header = $(prefix + '-panel').querySelector('.gc-history-panel__header');
+      header.firstElementChild.textContent = label;
+      header.querySelector('[data-gc-history-close]').setAttribute('aria-label', DominoI18n.text('Close', prefs.language));
+    }
     $('history-note').textContent = prefs.language === 'pl' ? 'Jawne ruchy i liczba dobranych kości. Najnowsze zdarzenia na górze.' : DominoI18n.text('Public moves and draw counts. Latest events first.', prefs.language);
     $('starter').value = prefs.starter; $('large').checked = prefs.large; $('progress-toggle').checked = prefs.progress;
     $('my-progress').hidden = !prefs.progress;
@@ -339,42 +350,85 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
 
     }
   }
+  function renderScores(rounds) {
+    const points = new Intl.NumberFormat(prefs.language, { signDisplay: 'exceptZero' });
+    scorecard.configure({
+      categoryLabel: DominoI18n.text('Round', prefs.language),
+      columns: ['you', 'computer'].map(player => ({ label: DominoI18n.text(tr(player), prefs.language) })),
+      categories: rounds.map(round => ({ id: round.round, label: String(round.round) })),
+      totalLabel: DominoI18n.text('Total score', prefs.language),
+      totalPosition: 'top'
+    });
+    scorecard.update({
+      categories: rounds.map((round, index) => {
+        const previous = index + 1 === rounds.length && round.round === 1 ? [0, 0] : rounds[index + 1]?.scores;
+        return { id: round.round, cells: state.scores.map((_, player) => {
+          const start = previous?.[player], end = round.scores?.[player];
+          return { text: Number.isFinite(start) && Number.isFinite(end) ? points.format(end - start) : '—' };
+        }) };
+      }),
+      totals: state.scores.map(String)
+    });
+  }
+
   function renderHistory() {
     const enabled = prefs.history === true;
     const container = $('history-rounds');
     const matchId = String(state.matchId);
-    const sameMatch = container.dataset.matchId === matchId;
-    historyPanel.hidden = historyOpener.hidden = !enabled;
-    document.body.classList.toggle('history-enabled', enabled);
-    if (!enabled || !sameMatch) historyPanel.open = false;
-    if (!enabled) return;
-    container.dataset.matchId = matchId;
-    const openRounds = new Map(sameMatch ? [...container.children].map(section => [section.dataset.round, section.open]) : []);
-    const focusedRound = document.activeElement?.closest('#history-rounds > details')?.dataset.round;
-    const scrollTop = sameMatch ? container.scrollTop : 0;
-    const sections = document.createDocumentFragment();
-    let restoredFocus;
-    const rounds = [{ round:state.round, starter:state.roundStarter, events:state.events, result:state.roundResult, current:true }, ...(state.roundHistory || []).slice().reverse()];
-    for (const round of rounds) {
-      const section = document.createElement('details');
-      section.dataset.round = String(round.round);
-      section.open = openRounds.get(section.dataset.round) ?? !!round.current;
-      const summary = document.createElement('summary'); summary.textContent = `${tr('round')} ${round.round}`; section.append(summary);
-      if (section.dataset.round === focusedRound) restoredFocus = summary;
-      const list = document.createElement('ol');
-      const messages = round.events.map(event => DominoHistory.eventText(event,prefs.language)).filter(Boolean);
-      const result = DominoHistory.resultText(round.result,prefs.language);
-      if (result) messages.push(result);
-      if (round.current && state.matchWinner !== null) messages.push(tr(state.matchWinner === 0 ? 'matchWon' : 'matchLost'));
-      const starter = tr(round.starter === 0 ? 'you' : 'computer');
-      messages.unshift(prefs.language === 'pl' ? `Rozpoczyna: ${starter}.` : `Starts: ${starter}.`);
-      for (const message of messages.reverse()) { const item = document.createElement('li'); item.textContent = message; list.append(item); }
-      section.append(list); sections.append(section);
+    if (container.dataset.matchId !== matchId) {
+      historyPanel.reset();
+      container.replaceChildren();
+      container.dataset.matchId = matchId;
     }
-    container.replaceChildren(sections);
-    container.scrollTop = scrollTop;
-    restoredFocus?.focus({ preventScroll: true });
+    historyPanel.setAvailable('history-panel', enabled);
+    const currentRound = { round: state.round, starter: state.roundStarter, events: state.events,
+      result: state.roundResult, scores: state.scores, current: true };
+    const rounds = [currentRound, ...(state.roundHistory ?? []).slice().reverse()];
+    historyPanel.update('score-panel', () => renderScores(rounds));
+    if (!enabled) return;
+    const existing = new Map([...container.children].map(section => [section.dataset.round, section]));
+    historyPanel.update('history-panel', () => {
+      for (const [index, round] of rounds.entries()) {
+        const key = String(round.round);
+        let section = existing.get(key);
+        if (section) existing.delete(key);
+        else {
+          section = document.createElement('details');
+          section.dataset.round = key;
+          section.open = Boolean(round.current);
+          const title = document.createElement('summary');
+          title.dataset.gcHistoryAnchor = `round-${key}`;
+          section.append(title, document.createElement('ol'));
+        }
+        const title = DominoI18n.text(`${tr('round')} ${round.round}`, prefs.language);
+        if (section.firstElementChild.textContent !== title) section.firstElementChild.textContent = title;
+        const signature = JSON.stringify([prefs.language, round.starter, round.events, round.result,
+          round.current ? state.matchWinner : null]);
+        if (section.dataset.signature !== signature) {
+          const entries = round.events.map((event, eventIndex) =>
+            [`event-${eventIndex}`, DominoHistory.eventText(event, prefs.language)]).filter(([, message]) => message);
+          const result = DominoHistory.resultText(round.result, prefs.language);
+          if (result) entries.push(['result', result]);
+          if (round.current && state.matchWinner !== null) {
+            entries.push(['match', tr(state.matchWinner === 0 ? 'matchWon' : 'matchLost')]);
+          }
+          const starter = tr(round.starter === 0 ? 'you' : 'computer');
+          entries.unshift(['start', prefs.language === 'pl' ? `Rozpoczyna: ${starter}.` : `Starts: ${starter}.`]);
+          section.lastElementChild.replaceChildren(...entries.reverse().map(([entry, message]) => {
+            const item = document.createElement('li');
+            item.dataset.gcHistoryAnchor = `round-${key}-${entry}`;
+            item.textContent = DominoI18n.text(message, prefs.language);
+            return item;
+          }));
+          section.dataset.signature = signature;
+        }
+        const current = container.children[index];
+        if (current !== section) container.insertBefore(section, current ?? null);
+      }
+      for (const section of existing.values()) section.remove();
+    });
   }
+
   function balanceHand(id) {
     const hand=$(id), tiles=[...hand.querySelectorAll('.back,.tile')];
     if(!tiles.length){hand.replaceChildren();return;}
@@ -680,7 +734,6 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
     });
     setToolbarLabel('help-button', prefs.language === 'pl' ? 'Jak grać?' : DominoI18n.text('How to play', prefs.language));
     setToolbarLabel('settings-button', tr('settings'));
-    setToolbarLabel('fullscreen-history', DominoI18n.text('Game history', prefs.language));
     const full = document.body.classList.contains('table-only');
     setToolbarLabel('fullscreen', DominoI18n.text(full ? 'Exit full screen' : 'Full screen', prefs.language));
     fitToolbar();
@@ -697,29 +750,22 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
     document.body.classList.toggle('portrait-controls', portrait);
     const scoreboard = document.querySelector('.scoreboard');
     const tools = toolbar.querySelector('.game-tools');
-    const history = $('fullscreen-history');
     const picker = $('game-picker-button');
     const feedback = document.querySelector('.move-feedback');
     if (sidebar) {
       if ($('redo').nextElementSibling !== picker) $('redo').after(picker);
       if (scoreboard.parentElement !== toolbar) toolbar.prepend(scoreboard);
-      if (history.parentElement !== tools) tools.append(history);
       const statusBar = $('status').parentElement;
       if (feedback.parentElement !== statusBar) statusBar.append(feedback);
     } else {
       if (tools.firstElementChild !== picker) tools.prepend(picker);
       if (scoreboard.parentElement === toolbar) document.querySelector('.game').prepend(scoreboard);
-      if (history.parentElement !== feedback) feedback.append(history);
       if (feedback.parentElement === $('status').parentElement) {
         document.querySelector('.play-dock').before(feedback);
       }
     }
-    const historyParent = portrait ? scoreboard.parentElement : historySidebar;
-    if (historyPanel.parentElement !== historyParent) {
-      const focused = historyPanel.contains(document.activeElement) ? document.activeElement : null;
-      historyParent.append(historyPanel);
-      focused?.focus({ preventScroll: true });
-    }
+    historyShelf.toggleAttribute('data-gc-history-rail', sidebar);
+    historyPanel.placeIn(sidebar ? toolbar : gameColumn);
     if (portraitChanged) {
       balanceHand('opponent-hand');
       balanceHand('hand');
@@ -925,50 +971,17 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
     if (!settings.open) { backupRead++; schedule(); }
   });
   $('settings-save-retry').onclick = save;
-  document.querySelector('.move-feedback').append($('fullscreen-history'));
   const fullscreenButton = $('fullscreen');
-  const historyPanel = $('history-panel');
-  const historySidebar = historyPanel.parentElement;
-  const historyTitle = $('history-title');
-  const historyOpener = $('fullscreen-history');
-  const historyDrawerLayout = matchMedia('(orientation: landscape) and (max-width: 1099px)');
-  let returnToGame = false;
-  historyPanel.addEventListener('toggle', () => {
-    historyOpener.setAttribute('aria-expanded', String(historyPanel.open));
-    if (document.body.classList.contains('portrait-controls') && !historyPanel.hidden) {
-      if (historyPanel.open) historyPanel.scrollIntoView({ block: 'nearest' });
-      else if (document.activeElement === historyTitle) window.scrollTo(0, 0);
-    }
-    if (historyPanel.open || !returnToGame) return;
-    returnToGame = false;
-    if (!historyOpener.getClientRects().length) return;
-    if (!historyDrawerLayout.matches) window.scrollTo(0, 0);
-    historyOpener.focus({ preventScroll: true });
-  });
-  historyOpener.onclick = () => {
-    if (historyPanel.open) {
-      historyPanel.open = false;
-      return;
-    }
-    returnToGame = true;
-    historyPanel.open = true;
-    historyTitle.focus({ preventScroll: true });
-    if (!historyDrawerLayout.matches) historyTitle.scrollIntoView({ block: 'start' });
-  };
-  historyPanel.addEventListener('keydown', event => {
-    if (event.key !== 'Escape' || !historyPanel.open) return;
-    event.preventDefault();
-    event.stopPropagation();
-    historyTitle.focus({ preventScroll: true });
-    historyPanel.open = false;
-  });
+  const historyShelf = $('game-history');
+  const gameColumn = historyShelf.parentElement;
+  const historyPanel = mountHistoryPanel(historyShelf, { layout: document.body });
+  const scorecard = mountScorecard($('match-scores'));
   let gameScrollY = 0;
   function tableOnly(open) {
     if (document.body.classList.contains('table-only') === open) return;
     if (open) gameScrollY = window.scrollY;
     document.body.classList.toggle('table-only', open);
     document.body.toggleAttribute('data-gc-page-fullscreen', open);
-    if (!open) returnToGame = false;
     fullscreenButton.setAttribute('aria-pressed', String(open));
     const label = open ? 'Exit full screen' : 'Full screen';
     fullscreenButton.setAttribute('aria-label', label);
@@ -1148,7 +1161,7 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
     if(event.target===$('hand') && tileDrag?.pointerId===event.pointerId)cancelTileDrag();
   };
   window.addEventListener('blur',cancelTileDrag);
-  document.addEventListener('keydown',event=>{if(event.key!=='Escape')return;if(tileDrag){event.preventDefault();cancelTileDrag();}else if(selected&&!document.querySelector('dialog[open]')){event.preventDefault();const id=selected;selected=null;declaredMove=null;render();document.querySelector(`[data-hand-tile="${id}"]`)?.focus();}});
+  document.addEventListener('keydown',event=>{if(event.defaultPrevented||event.key!=='Escape')return;if(tileDrag){event.preventDefault();cancelTileDrag();}else if(selected&&!document.querySelector('dialog[open]')){event.preventDefault();const id=selected;selected=null;declaredMove=null;render();document.querySelector(`[data-hand-tile="${id}"]`)?.focus();}});
   $('table').onpointerdown = event => {
     if (event.target.closest('[data-place-arm],.board-zoom-controls') || boardZoom<=1 || draggedTile || !state.board || !event.isPrimary || event.button !== 0) return;
     event.preventDefault();
