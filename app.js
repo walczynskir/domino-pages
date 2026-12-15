@@ -709,11 +709,17 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
     } else {
       if (tools.firstElementChild !== picker) tools.prepend(picker);
       if (scoreboard.parentElement === toolbar) document.querySelector('.game').prepend(scoreboard);
-      const historyHost = portrait ? document.querySelector('.opponent') : feedback;
-      if (history.parentElement !== historyHost) historyHost.append(history);
+      if (history.parentElement !== feedback) feedback.append(history);
       if (feedback.parentElement === $('status').parentElement) {
         document.querySelector('.play-dock').before(feedback);
       }
+    }
+    const historyParent = portrait ? scoreboard.parentElement : historySidebar;
+    if (historyPanel.parentElement !== historyParent) {
+      const focused = historyPanel.contains(document.activeElement) ? document.activeElement : null;
+      if (portrait) scoreboard.after(historyPanel);
+      else historySidebar.append(historyPanel);
+      focused?.focus({ preventScroll: true });
     }
     if (portraitChanged) {
       balanceHand('opponent-hand');
@@ -923,6 +929,7 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
   document.querySelector('.move-feedback').append($('fullscreen-history'));
   const fullscreenButton = $('fullscreen');
   const historyPanel = $('history-panel');
+  const historySidebar = historyPanel.parentElement;
   const historyTitle = $('history-title');
   const historyOpener = $('fullscreen-history');
   let returnToGame = false;
