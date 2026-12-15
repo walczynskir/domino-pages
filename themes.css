@@ -101,9 +101,9 @@ body:not(.table-only) .layout > aside:not(:has(> .card:not([hidden]))) {
 .table{touch-action:none;user-select:none}
 /* Position stones from actual edges; doubles cannot widen an entire grid track. */
 #board{display:block}
-#board>.tile{justify-content:center}
-#board .half{width:31px;height:28px;flex-shrink:0}
-#board .tile.vertical>.half{width:28px;height:31px}
+:is(#board, .domino-preview-chain)>.tile{justify-content:center}
+:is(#board, .domino-preview-chain) .half{width:31px;height:28px;flex-shrink:0}
+:is(#board, .domino-preview-chain) .tile.vertical>.half{width:28px;height:31px}
 
 /* Same two-row header as Sudoku: brand + Contrast/A+, then two selectors. */
 header{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:14px}
@@ -569,6 +569,23 @@ html[dir="rtl"] .eyebrow{letter-spacing:normal}
 .tile:not(.playable) { border-color: var(--line); }
 .tile .half + .half { border-color: var(--line); }
 [data-theme="contrast"] .tile .half + .half { border-color: var(--ink); }
+
+.domino-preview {
+  --paper: var(--palette-paper);
+  --ink: var(--palette-ink);
+  --line: var(--palette-line);
+  position: relative;
+}
+.domino-preview-chain {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  inline-size: var(--domino-preview-width);
+  transform: translate(-50%, -50%) scale(.3);
+  transform: translate(-50%, -50%) scale(min(1, calc(86cqw / var(--domino-preview-width))));
+}
+.domino-preview .tile { color: var(--ink); }
+.domino-preview .tile .half + .half { border-color: var(--line); }
 
 #fullscreen-history {
   display: none;

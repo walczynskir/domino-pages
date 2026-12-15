@@ -94,6 +94,11 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
     }
     return node;
   }
+  function placedTileNode({ tile, vertical, x, y, width, height }) {
+    const node = tileNode(tile, false, vertical);
+    Object.assign(node.style, { position:'absolute', left:`${x}px`, top:`${y}px`, width:`${width}px`, height:`${height}px` });
+    return node;
+  }
   function labels() {
     const root = document.documentElement;
     if (root.lang !== prefs.language) root.lang = prefs.language;
@@ -175,8 +180,7 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
     const layout = boardLayout = DominoBoardView.layoutForTable(state.board, boardTableWidth, boardTableHeight);
     board.style.width=`${layout.width}px`;board.style.height=`${layout.height}px`;
     for(const item of layout.tiles){
-      const node=tileNode(item.tile,false,item.vertical);
-      Object.assign(node.style,{position:'absolute',left:`${item.x}px`,top:`${item.y}px`,width:`${item.width}px`,height:`${item.height}px`});
+      const node=placedTileNode(item);
       if(state.board.spinner && item.arm === null){node.classList.add('spinner-tile');node.title += ' · '+DominoI18n.text('Spinner tile',prefs.language);node.setAttribute('aria-label',node.title);}
       node.dataset.tileId = item.tile.id;
       board.append(node);
@@ -969,6 +973,26 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
     render();
   }
   const updateThemeTrigger = GamesChestThemeGallery.mountTrigger($('theme'), { dialog: $('theme-gallery'), open: openGallery });
+  const previewLayout = DominoBoardView.layout({
+    root: { id:'preview-0', a:4, b:4 }, spinner: true,
+    arms: [
+      [{ id:'preview-1', a:4, b:2 }, { id:'preview-2', a:2, b:2 }],
+      [{ id:'preview-3', a:4, b:6 }, { id:'preview-4', a:6, b:1 }],
+      [], []
+    ]
+  });
+  function themePreview({ id }) {
+    const scene = document.createElement('span');
+    scene.className = 'gc-theme-preview-scene domino-preview';
+    scene.dataset.gcPalette = scenicId(id);
+    const chain = document.createElement('span');
+    chain.className = 'domino-preview-chain';
+    chain.style.setProperty('--domino-preview-width', `${previewLayout.width}px`);
+    chain.style.blockSize = `${previewLayout.height}px`;
+    chain.append(...previewLayout.tiles.map(placedTileNode));
+    scene.append(chain);
+    return scene;
+  }
   function openGallery() {
     const current = prefs.theme === 'contrast' ? prefs.previousTheme : prefs.theme;
     clearTimeout(timer);
@@ -980,11 +1004,7 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
         } };
       }),
       featured: themeOrder.slice(0, 4), current, trigger: $('theme'), choose: chooseTheme, onClose: schedule,
-      preview: ({ id }) => GamesChestThemeGallery.scene({
-        theme: scenicId(id),
-        image: catalogue.pictures[scenicId(id)],
-        layout: 'domino', items: [{ a: 2, b: 4 }, { a: 4, b: 6 }].map((tile, index) => tileNode({ ...tile, id: 'preview-' + index })), columns: 2
-      })
+      preview: themePreview
     });
   }
   $('contrast').onclick=()=>{if(prefs.theme==='contrast')prefs.theme=prefs.previousTheme;else{prefs.previousTheme=prefs.theme;prefs.theme='contrast';}render();};
