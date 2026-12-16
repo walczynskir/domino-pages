@@ -246,7 +246,7 @@ import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=0.74.0';
       node.classList.remove('legal-end');delete node.dataset.placeArm;node.onclick=null;node.tabIndex=-1;node.setAttribute('role','img');
       node.setAttribute('aria-label',node.title);
     }
-    const room = { blocked: [], misplaced: [] };
+    const room = { blocked: [], misplaced: [], declarations: [] };
     const moves=selectedMoves();if(!moves.length) return room;
     const board = $('board');
     const boardBounds = board.getBoundingClientRect();
@@ -318,7 +318,10 @@ import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=0.74.0';
           point = DominoBoardView.markerPosition({ x: x + dx, y: y + dy }, size, viewport, obstacles, size / 2);
           if (point) break;
         }
-        if (!point) continue;
+        if (!point) {
+          if (direction) room.declarations.push(direction);
+          continue;
+        }
         addObstacle(point, size);
         const button = document.createElement('button');
         button.type = 'button';
@@ -373,9 +376,9 @@ import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=0.74.0';
 
     const centered = `translate(-50%, -50%) scale(${baseScale})`;
     board.style.transform = centered;
-    const directionsNeedingRoom = ({ blocked, misplaced }) => [...blocked, ...misplaced];
+    const directionsNeedingRoom = ({ blocked, misplaced, declarations }) => [...blocked, ...misplaced, ...declarations];
     const compareRoom = (a, b) => a.blocked.length - b.blocked.length ||
-      a.misplaced.length - b.misplaced.length;
+      a.declarations.length - b.declarations.length || a.misplaced.length - b.misplaced.length;
     const initial = renderTargets();
     const missing = directionsNeedingRoom(initial);
     if (!missing.length) return;
@@ -396,13 +399,14 @@ import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=0.74.0';
       missing.some(([, dy]) => dy < 0) ? vertical : 0,
       missing.some(([, dy]) => dy > 0) ? vertical : 0
     );
-    if (!adjusted.blocked.length && !adjusted.misplaced.length) return;
+    const remaining = directionsNeedingRoom(adjusted);
+    if (!remaining.length) return;
     const improved = compareRoom(adjusted, initial) < 0;
     const bestRoom = improved ? adjusted : initial;
     const bestTransform = improved ? board.style.transform : centered;
 
     // On a low table, clearing one end can crowd a legal move on the opposite edge.
-    const blocked = [...missing, ...directionsNeedingRoom(adjusted)];
+    const blocked = [...missing, ...remaining];
     const inline = blocked.some(([dx]) => dx !== 0) ? horizontal : 0;
     const block = blocked.some(([, dy]) => dy !== 0) ? vertical : 0;
     const balanced = fitWithRoom(inline, inline, block, block);

@@ -80,9 +80,10 @@
     const clamp = (value, max) => Math.min(max, Math.max(min, value));
     const x = clamp(preferred.x, maxX);
     const y = clamp(preferred.y, maxY);
+    // Compare centers against the same edges used to generate candidate positions.
     const fits = (cx, cy) => obstacles.every(rect =>
-      cx + half + gap <= rect.x || cx - half - gap >= rect.x + rect.width ||
-      cy + half + gap <= rect.y || cy - half - gap >= rect.y + rect.height);
+      cx <= rect.x - half - gap || cx >= rect.x + rect.width + half + gap ||
+      cy <= rect.y - half - gap || cy >= rect.y + rect.height + half + gap);
     const distance = (cx, cy) => (cx - preferred.x) ** 2 + (cy - preferred.y) ** 2;
     if (distance(x, y) <= reach ** 2 && fits(x, y)) return { x, y };
 
