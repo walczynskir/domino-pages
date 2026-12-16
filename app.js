@@ -1,5 +1,5 @@
 import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?v=0.58.2';
-import { mountHistoryPanel } from './vendor/games-chest-ui/history-panel.js?v=0.77.3';
+import { mountHistoryPanel } from './vendor/games-chest-ui/history-panel.js?v=0.77.6';
 import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=0.74.0';
 (() => {
   'use strict';

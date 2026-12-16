@@ -1,3 +1,6 @@
+// Starting a drag also cancels the native click. Keep small tap movements out of both paths.
+const DRAG_THRESHOLD = 12;
+
 function bindSwipe(control, getDirection, { begin, move, finish }) {
   let start;
   let suppressClick = false;
@@ -18,8 +21,8 @@ function bindSwipe(control, getDirection, { begin, move, finish }) {
   control.addEventListener('pointermove', event => {
     if (event.pointerId !== start?.id) return;
     const [distance, cross] = movement(event);
-    if (Math.hypot(distance, cross) >= 12) suppressClick = true;
-    if (!start.dragging && distance >= 6 && distance > cross) start.dragging = begin(start.direction);
+    if (Math.hypot(distance, cross) >= DRAG_THRESHOLD) suppressClick = true;
+    if (!start.dragging && distance >= DRAG_THRESHOLD && distance > cross) start.dragging = begin(start.direction);
     if (start.dragging) move(Math.max(0, distance), start.direction);
   });
   control.addEventListener('pointerup', event => {
@@ -28,7 +31,7 @@ function bindSwipe(control, getDirection, { begin, move, finish }) {
     const dragging = start.dragging;
     const sameDirection = start.direction === getDirection();
     start = undefined;
-    suppressClick ||= dragging || Math.hypot(distance, cross) >= 12;
+    suppressClick ||= dragging || Math.hypot(distance, cross) >= DRAG_THRESHOLD;
     if (dragging) finish(sameDirection && distance >= 32 && distance > cross);
   });
   control.addEventListener('lostpointercapture', event => {
@@ -70,12 +73,28 @@ export function mountHistoryPanel(root, { layout, onCommit } = {}) {
   const sibling = root.previousElementSibling;
   const board = sibling?.matches('[data-gc-page-rail]')
     ? sibling.querySelector('[data-gc-page-part="board"]') : sibling;
+  let watchingBoard = false;
   root.addEventListener('pointerdown', () => { root.dataset.gcHistoryInput = 'pointer'; }, true);
   root.ownerDocument.addEventListener('keydown', () => { root.dataset.gcHistoryInput = 'keyboard'; }, true);
   function measure() {
+    // In fullscreen the grid bounds the shade. The board itself depends on the
+    // bar height, so observing it while writing that height can cause a resize loop.
+    const fullscreen = root.closest('[data-gc-page-fullscreen]');
+    const needsBoard = Boolean(board && !fullscreen);
+    if (watchingBoard !== needsBoard) {
+      watchingBoard = needsBoard;
+      if (watchingBoard) {
+        // Re-observing the board during resize delivery can start a loop in WebKit.
+        view.requestAnimationFrame(() => {
+          if (watchingBoard) sizes.observe(board, { box: 'border-box' });
+        });
+      } else {
+        sizes.unobserve(board);
+      }
+    }
     const bar = triggers.getBoundingClientRect();
     layout?.style.setProperty('--gc-history-bar-size', Math.ceil(bar.height) + 'px');
-    if (root.closest('[data-gc-page-fullscreen]')) {
+    if (fullscreen) {
       const tools = toolbar?.getBoundingClientRect();
       root.style.setProperty('--gc-history-toolbar-space', Math.ceil((tools?.bottom ?? 0) + 4) + 'px');
       if (root.hasAttribute('data-gc-history-rail')) {
@@ -91,7 +110,6 @@ export function mountHistoryPanel(root, { layout, onCommit } = {}) {
   sizes.observe(triggers, { box: 'border-box' });
   sizes.observe(root, { box: 'border-box' });
   if (toolbar) sizes.observe(toolbar, { box: 'border-box' });
-  if (board) sizes.observe(board, { box: 'border-box' });
   measure();
 
   function stopSlide(panel) {
