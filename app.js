@@ -215,9 +215,26 @@ import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=0.74.0';
       declaration.onclick=()=>{declaredMove=declaredMove===selected?null:selected;renderChoices();$('choices').querySelector('.declaration')?.focus({preventScroll:true});};
       choices.append(declaration);
     }
-    for(const move of moves) {
+    const directions = ['←', '→', '↑', '↓'];
+    for (const move of moves) {
       const button=document.createElement('button');
-      button.textContent=state.board?`${tr('place')}: ${tr('arms')[move.arm]} · ${G.tip(state.board,move.arm)}`:tr('place');
+      if (state.board) {
+        const tip = G.tip(state.board, move.arm);
+        const label = `${tr('place')}: ${tr('arms')[move.arm]} · ${tip}`;
+        const full = document.createElement('span');
+        full.className = 'place-label';
+        full.textContent = label;
+        const compact = document.createElement('span');
+        compact.className = 'place-direction';
+        compact.dir = 'ltr';
+        compact.textContent = `${directions[move.arm]} ${tip}`;
+        compact.setAttribute('aria-hidden', 'true');
+        button.setAttribute('aria-label', label);
+        button.title = label;
+        button.append(full, compact);
+      } else {
+        button.textContent = tr('place');
+      }
       button.onclick=()=>playSelected(move.arm);choices.append(button);
     }
     DominoI18n.apply(choices,prefs.language);
