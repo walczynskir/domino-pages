@@ -69,7 +69,46 @@
     }
     return best;
   }
-  const api = { armTiles, isVertical, layout, layoutForTable, fitScale };
+  function markerPosition(preferred, size, viewport, obstacles, reach = size * 2) {
+    const gap = 4;
+    const half = size / 2;
+    const min = half + 2;
+    const maxX = viewport.width - min;
+    const maxY = viewport.height - min;
+    if (maxX < min || maxY < min) return null;
+
+    const clamp = (value, max) => Math.min(max, Math.max(min, value));
+    const x = clamp(preferred.x, maxX);
+    const y = clamp(preferred.y, maxY);
+    const fits = (cx, cy) => obstacles.every(rect =>
+      cx + half + gap <= rect.x || cx - half - gap >= rect.x + rect.width ||
+      cy + half + gap <= rect.y || cy - half - gap >= rect.y + rect.height);
+    const distance = (cx, cy) => (cx - preferred.x) ** 2 + (cy - preferred.y) ** 2;
+    if (distance(x, y) <= reach ** 2 && fits(x, y)) return { x, y };
+
+    // A nearer free position can only start at a blocked edge or at the preferred coordinate.
+    const xs = new Set([x]);
+    const ys = new Set([y]);
+    for (const rect of obstacles) {
+      xs.add(clamp(rect.x - half - gap, maxX));
+      xs.add(clamp(rect.x + rect.width + half + gap, maxX));
+      ys.add(clamp(rect.y - half - gap, maxY));
+      ys.add(clamp(rect.y + rect.height + half + gap, maxY));
+    }
+
+    let best = null;
+    let bestDistance = reach ** 2;
+    for (const cx of xs) {
+      for (const cy of ys) {
+        const candidateDistance = distance(cx, cy);
+        if (candidateDistance > bestDistance || !fits(cx, cy)) continue;
+        best = { x: cx, y: cy };
+        bestDistance = candidateDistance;
+      }
+    }
+    return best;
+  }
+  const api = { armTiles, isVertical, layout, layoutForTable, fitScale, markerPosition };
   if (typeof module !== 'undefined') module.exports = api;
   root.DominoBoardView = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

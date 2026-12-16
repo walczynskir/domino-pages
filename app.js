@@ -229,53 +229,69 @@ import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=0.74.0';
       node.setAttribute('aria-label',node.title);
     }
     const moves=selectedMoves();if(!moves.length) return;
-    const table=$('table'), bounds=table.getBoundingClientRect(), board=$('board');
-    const boardBounds=board.getBoundingClientRect();
-    const scale=boardBounds.width/Math.max(1,board.offsetWidth);
-    const layout = boardLayout;
-    const roots=layout?layout.tiles.filter(item=>item.arm===null):[];
+    const board = $('board');
+    const boardBounds = board.getBoundingClientRect();
+    const layerBounds = layer.getBoundingClientRect();
+    const viewport = { width: layer.clientWidth, height: layer.clientHeight };
+    const scale = boardBounds.width / Math.max(1, board.offsetWidth);
+    const tiles = boardLayout?.tiles ?? [];
+    const tileRects = new Map(tiles.map(tile => [tile, {
+      x: boardBounds.left - layerBounds.left + tile.x * scale,
+      y: boardBounds.top - layerBounds.top + tile.y * scale,
+      width: tile.width * scale,
+      height: tile.height * scale
+    }]));
     const place = DominoI18n.text(tr('place'), prefs.language);
     const armLabel = arm => DominoI18n.text(tr('arms')[arm], prefs.language);
-    const clickNodes=new Map();
+    const clickNodes = new Map();
     const markers = [];
-    for(const move of moves) {
-      let x=table.clientWidth/2,y=table.clientHeight/2,terminal=null,screenDirection=null;
-      if(layout) {
-        terminal=layout.tiles.filter(item=>item.arm===move.arm).at(-1)||roots[0];
-        // At zoom, hide markers only when their tile is outside the viewport.
-        const tileLeft = boardBounds.left - bounds.left + terminal.x * scale;
-        const tileTop = boardBounds.top - bounds.top + terminal.y * scale;
-        if (boardZoom > 1 && (
-          tileLeft >= table.clientWidth || tileTop >= table.clientHeight ||
-          tileLeft + terminal.width * scale <= 0 || tileTop + terminal.height * scale <= 0
-        )) continue;
-        const direction=terminal.direction||[[-1,0],[1,0],[0,-1],[0,1]][move.arm];screenDirection=direction;
-        x=boardBounds.left-bounds.left+(terminal.x+terminal.width/2)*scale+direction[0]*(terminal.width*scale/2+19);
-        y=boardBounds.top-bounds.top+(terminal.y+terminal.height/2)*scale+direction[1]*(terminal.height*scale/2+19);
-        const list=clickNodes.get(terminal.tile.id)||[];list.push(move.arm);clickNodes.set(terminal.tile.id,list);
+    const obstacles = [...tileRects.values()];
+    const targetSize = 44;
+    const addObstacle = (point, size) => obstacles.push({
+      x: point.x - size / 2, y: point.y - size / 2, width: size, height: size
+    });
+    for (const move of moves) {
+      let x = viewport.width / 2, y = viewport.height / 2;
+      let screenDirection = null;
+      if (tiles.length) {
+        const terminal = tiles.findLast(item => item.arm === move.arm) ?? tiles[0];
+        const rect = tileRects.get(terminal);
+        if (rect.x >= viewport.width || rect.y >= viewport.height ||
+            rect.x + rect.width <= 0 || rect.y + rect.height <= 0) continue;
+        screenDirection = terminal.direction ?? [[-1, 0], [1, 0], [0, -1], [0, 1]][move.arm];
+        const [dx, dy] = screenDirection;
+        x = rect.x + rect.width / 2 + dx * (rect.width / 2 + targetSize / 2 + 4);
+        y = rect.y + rect.height / 2 + dy * (rect.height / 2 + targetSize / 2 + 4);
+        const arms = clickNodes.get(terminal.tile.id) ?? [];
+        arms.push(move.arm);
+        clickNodes.set(terminal.tile.id, arms);
       }
+      const point = DominoBoardView.markerPosition({ x, y }, targetSize, viewport, obstacles);
+      if (!point) continue;
+      addObstacle(point, targetSize);
       const target=document.createElement('button');target.className='placement-target';target.dataset.placeArm=move.arm;
       target.textContent=screenDirection?(screenDirection[0]<0?'←':screenDirection[0]>0?'→':screenDirection[1]<0?'↑':'↓'):'+';
       target.setAttribute('aria-label', state.board ? `${place}: ${armLabel(move.arm)}` : place);
       target.title=target.getAttribute('aria-label');
-      const px=Math.min(table.clientWidth-22,Math.max(22,x));
-      const py=Math.min(table.clientHeight-22,Math.max(22,y));
-      target.style.left=`${px}px`;target.style.top=`${py}px`;
+      target.style.left = `${point.x}px`;
+      target.style.top = `${point.y}px`;
       target.onclick=()=>playSelected(move.arm);layer.append(target);
-      markers.push({ arm: move.arm, x: px, y: py, direction: screenDirection });
+      markers.push({ arm: move.arm, ...point, direction: screenDirection });
     }
     if (state.settings.requireDeclaration) {
       const compact = matchMedia('(min-width: 851px) and (hover: hover) and (pointer: fine)').matches;
-      const radius = compact ? 14 : 22;
-      const distance = 24 + radius;
-      const occupied = markers.map(({ x, y }) => ({ x, y, radius: 22 }));
+      const size = compact ? 28 : targetSize;
+      const distance = (targetSize + size) / 2 + 4;
       for (const { arm, x, y, direction } of markers) {
-        const offsets = direction?.[1] ? [[distance,0],[-distance,0],[0,distance],[0,-distance]] : [[0,-distance],[0,distance],[distance,0],[-distance,0]];
-        const points = offsets.map(([dx, dy]) => ({ x: x + dx, y: y + dy, radius }));
-        const point = points.find(p => p.x >= radius && p.y >= radius && p.x <= table.clientWidth - radius &&
-          p.y <= table.clientHeight - radius && occupied.every(q => Math.hypot(p.x - q.x, p.y - q.y) >= p.radius + q.radius + 2));
+        const offsets = direction?.[1] ? [[distance, 0], [-distance, 0], [0, distance], [0, -distance]] :
+          [[0, -distance], [0, distance], [distance, 0], [-distance, 0]];
+        let point;
+        for (const [dx, dy] of offsets) {
+          point = DominoBoardView.markerPosition({ x: x + dx, y: y + dy }, size, viewport, obstacles, size / 2);
+          if (point) break;
+        }
         if (!point) continue;
-        occupied.push(point);
+        addObstacle(point, size);
         const button = document.createElement('button');
         button.type = 'button';
         button.className = 'placement-target placement-declare';
