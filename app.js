@@ -1,5 +1,5 @@
 import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?v=0.58.2';
-import { mountHistoryPanel } from './vendor/games-chest-ui/history-panel.js?v=0.74.0';
+import { mountHistoryPanel } from './vendor/games-chest-ui/history-panel.js?v=0.75.0';
 import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=0.74.0';
 (() => {
   'use strict';
@@ -164,7 +164,6 @@ import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=0.74.0';
       title.setAttribute('aria-label', label);
       title.querySelector('.gc-history-panel__trigger-label').textContent = label;
       const header = $(prefix + '-panel').querySelector('.gc-history-panel__header');
-      header.firstElementChild.textContent = label;
       header.querySelector('[data-gc-history-close]').setAttribute('aria-label', DominoI18n.text('Close', prefs.language));
     }
     $('history-note').textContent = prefs.language === 'pl' ? 'Jawne ruchy i liczba dobranych kości. Najnowsze zdarzenia na górze.' : DominoI18n.text('Public moves and draw counts. Latest events first.', prefs.language);
