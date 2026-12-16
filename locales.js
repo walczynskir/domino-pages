@@ -1656,6 +1656,22 @@
       "Razem", "Total", "Total", "Gesamt", "总分",
       "कुल", "Total", "المجموع", "Totale", "Разом"
     ],
+    "Round / move": [
+      "Runda / ruch", "Round / move", "Ronda / jugada", "Runde / Zug", "轮次 / 走法",
+      "दौर / चाल", "Manche / coup", "جولة / حركة", "Turno / mossa", "Раунд / хід"
+    ],
+    "Declaration · {tile}": [
+      "Meldunek · {tile}", "Declaration · {tile}", "Anuncio · {tile}", "Ansage · {tile}", "报分 · {tile}",
+      "घोषणा · {tile}", "Annonce · {tile}", "إعلان · {tile}", "Dichiarazione · {tile}", "Оголошення · {tile}"
+    ],
+    "False declaration · {tile}": [
+      "Błędny meldunek · {tile}", "False declaration · {tile}", "Anuncio erróneo · {tile}", "Falsche Ansage · {tile}", "报分错误 · {tile}",
+      "गलत घोषणा · {tile}", "Fausse annonce · {tile}", "إعلان خاطئ · {tile}", "Dichiarazione errata · {tile}", "Хибне оголошення · {tile}"
+    ],
+    "Points · {tile}": [
+      "Punkty · {tile}", "Points · {tile}", "Puntos · {tile}", "Punkte · {tile}", "得分 · {tile}",
+      "अंक · {tile}", "Points · {tile}", "نقاط · {tile}", "Punti · {tile}", "Очки · {tile}"
+    ],
     "Game history": [
       "Historia rozgrywki",
       "Game history",
