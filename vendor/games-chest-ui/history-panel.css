@@ -284,7 +284,7 @@
     display: none;
   }
 
-  :root [data-gc-page-fullscreen] [data-gc-history-side="left"] :is([data-gc-history-trigger], [data-gc-history-close]) {
+  :root [data-gc-page-fullscreen] [data-gc-history-side="left"] [data-gc-history-trigger] {
     cursor: pointer;
     touch-action: manipulation;
   }
@@ -294,9 +294,43 @@
     z-index: 20;
     inset: max(4px, env(safe-area-inset-top)) auto
       max(4px, env(safe-area-inset-bottom)) max(4px, env(safe-area-inset-left));
-    inline-size: min(300px, 52vw);
+    /* Preserve room for the original three-column scorecard next to the grip. */
+    --gc-history-grip-width: 44px;
+    inline-size: min(calc(300px + var(--gc-history-grip-width)), 60vw);
     max-block-size: none;
     border-radius: var(--palette-game-panel-radius);
     clip-path: none;
+  }
+
+  /* The drawer always opens from the physical left. Keep the grip outside the scrollport. */
+  [data-gc-page-fullscreen] [data-gc-history-side="left"] .gc-history-panel__surface {
+    flex-direction: row-reverse;
+    border-block-end: 1px solid var(--palette-control-line);
+  }
+
+  [data-gc-page-fullscreen] [data-gc-history-side="left"] .gc-history-panel__surface:dir(rtl) {
+    flex-direction: row;
+  }
+
+  [data-gc-page-fullscreen] [data-gc-history-side="left"] .gc-history-panel__header {
+    align-items: center;
+  }
+
+  :root [data-gc-page-fullscreen] [data-gc-history-side="left"] [data-gc-history-close] {
+    inline-size: var(--gc-history-grip-width);
+    block-size: min(80px, 100%);
+  }
+
+  [data-gc-page-fullscreen] [data-gc-history-side="left"] [data-gc-history-close]::after {
+    transform: rotate(90deg);
+  }
+
+  [data-gc-page-fullscreen] [data-gc-history-side="left"] .gc-history-panel__scroll {
+    min-inline-size: 0;
+    padding-block-start: .65em;
+  }
+
+  .gc-history-panel__section[data-gc-history-dragging="left"] > .gc-history-panel__surface {
+    transform: translateX(calc(-1 * var(--gc-history-drag-offset, 0px)));
   }
 }
