@@ -1,5 +1,5 @@
 import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?v=0.58.2';
-import { mountHistoryPanel } from './vendor/games-chest-ui/history-panel.js?v=0.75.0';
+import { mountHistoryPanel } from './vendor/games-chest-ui/history-panel.js?v=0.76.1';
 import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=0.74.0';
 (() => {
   'use strict';
@@ -773,7 +773,7 @@ import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=0.74.0';
   }
   function fitToolbar() {
     const sidebar = document.body.classList.contains('table-only') &&
-      matchMedia('(orientation: landscape) and (min-width: 600px) and (max-height: 560px)').matches;
+      matchMedia('(orientation: landscape) and (min-width: 568px) and (max-height: 560px)').matches;
     const portrait = document.body.classList.contains('table-only') &&
       matchMedia('(orientation: portrait) and (max-width: 640px)').matches;
     const portraitChanged = document.body.classList.contains('portrait-controls') !== portrait;

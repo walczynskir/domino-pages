@@ -23,7 +23,7 @@ body.table-only .game .scoreboard {
 @media (max-width: 360px) {
   body.table-only .game-column > .game-toolbar { padding-inline: 8px; }
 }
-@media (orientation: landscape) and (min-width: 600px) and (max-height: 560px) {
+@media (orientation: landscape) and (min-width: 568px) and (max-height: 560px) {
   body.table-only .game-column {
     grid-template-rows: auto auto minmax(78px, 1fr) auto auto;
   }
@@ -143,7 +143,6 @@ body.table-only.landscape-controls .status-bar .move-feedback .last-move {
   padding-block: 0;
   background: transparent;
 }
-body:not(.table-only) .game-column > #game-history { margin-block-start: 10px; }
 body.table-only:not(.landscape-controls) .game-column {
   padding-block-end: var(--gc-history-bar-size, 44px);
 }
@@ -164,7 +163,7 @@ body.table-only:not(.landscape-controls) .game-column {
   }
   body.table-only .game #table {
     flex: none;
-    --landscape-controls-space: clamp(142px, 278px - 17vw, 176px);
+    --landscape-controls-space: clamp(150px, 278px - 17vw, 176px);
     block-size: max(76px, calc(100dvh - var(--landscape-controls-space) - var(--history-space, 0px) - env(safe-area-inset-top) - env(safe-area-inset-bottom)));
     min-height: 0;
   }
@@ -361,7 +360,7 @@ body.table-only.landscape-controls .round-actions #continue {
   margin: 0;
 }
 
-@media (orientation: landscape) and (min-width: 600px) and (max-height: 340px) {
+@media (orientation: landscape) and (min-width: 568px) and (max-height: 340px) {
   body.table-only.landscape-controls .game-column > .game-toolbar {
     gap: 2px;
     padding-block: 2px;
