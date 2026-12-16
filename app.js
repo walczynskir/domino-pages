@@ -485,13 +485,17 @@ import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=0.74.0';
   }
 
 
-  function render() {
+  function placePoolTray() {
     const poolTray = document.querySelector('.pool-tray');
-    const computerSide = state.roundStarter === 0;
+    const computerSide = state.roundStarter === 0 && !document.body.classList.contains('portrait-controls');
     const boardFrame = document.querySelector('.board-frame');
     const poolAnchor = computerSide ? boardFrame : boardFrame.nextSibling;
     if (poolAnchor !== poolTray) boardFrame.parentNode.insertBefore(poolTray,poolAnchor);
     poolTray.classList.toggle('pool-above',computerSide);
+  }
+
+  function render() {
+    placePoolTray();
     recordResult(); labels(); renderHistory(); drawBoard(); enableBoardInteraction();
     $('round').textContent = `${tr('round')} ${state.round}`;
     $('you-score').textContent = state.scores[0]; $('computer-score').textContent = state.scores[1];
@@ -766,6 +770,7 @@ import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=0.74.0';
     historyShelf.toggleAttribute('data-gc-history-rail', sidebar);
     historyPanel.placeIn(sidebar ? toolbar : gameColumn);
     if (portraitChanged) {
+      placePoolTray();
       balanceHand('opponent-hand');
       balanceHand('hand');
     }
