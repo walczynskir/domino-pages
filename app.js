@@ -351,40 +351,13 @@ import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=0.74.0';
   }
   function renderScores(rounds) {
     const points = new Intl.NumberFormat(prefs.language, { signDisplay: 'exceptZero' });
-    const categories = rounds.flatMap((round, index) => {
-      const previous = rounds[index + 1]?.scores ?? (round.round === 1 ? [0, 0] : []);
-      const totals = (round.scores ?? []).map((end, player) =>
-        Number.isFinite(previous[player]) && Number.isFinite(end) ? points.format(end - previous[player]) : '—');
-      const summary = {
-        id: `score-round-${round.round}`,
-        label: String(round.round),
-        cells: state.scores.map((_, player) => ({ text: totals[player] ?? '—' }))
-      };
-      const running = [...previous];
-      const moves = [];
-      for (const [moveIndex, event] of (round.events ?? []).entries()) {
-        if (typeof event.id !== 'string' || (event.player !== 0 && event.player !== 1)) continue;
-        if (!(event.declared || event.falseDeclaration || event.points > 0 || event.deducted > 0)) continue;
-        const player = event.player;
-        let change = (event.points || 0) - (event.deducted || 0);
-        if (Number.isFinite(running[player])) {
-          const next = Math.min(150, Math.max(0, running[player] + change));
-          change = next - running[player];
-          running[player] = next;
-        }
-        const label = event.falseDeclaration ? 'False declaration · {tile}' :
-          event.declared ? 'Declaration · {tile}' : 'Points · {tile}';
-        moves.push({
-          id: `${summary.id}-move-${moveIndex}`,
-          label: DominoI18n.text(label, prefs.language).replace('{tile}', event.id.replace('-', '–')),
-          move: true,
-          cells: state.scores.map((_, column) => ({ text: column === player ? points.format(change) : '—' }))
-        });
-      }
-      return [summary, ...moves.reverse()];
-    });
+    const categories = DominoHistory.scoreEntries(rounds).map(({ id, label, player, change }) => ({
+      id,
+      label: DominoI18n.text(label, prefs.language),
+      cells: state.scores.map((_, column) => ({ text: column === player ? points.format(change) : '—' }))
+    }));
     scorecard.configure({
-      categoryLabel: DominoI18n.text('Round / move', prefs.language),
+      categoryLabel: DominoI18n.text('Points for', prefs.language),
       columns: ['you', 'computer'].map(player => ({ label: DominoI18n.text(tr(player), prefs.language) })),
       categories,
       totalLabel: DominoI18n.text('Total score', prefs.language),
@@ -392,10 +365,8 @@ import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=0.74.0';
     });
     scorecard.update({ categories, totals: state.scores.map(String) });
     const rows = $('match-scores').tBodies[0].rows;
-    categories.forEach(({ id, move }, index) => {
-      const row = rows[index + 1];
-      row.dataset.gcHistoryAnchor = id;
-      row.toggleAttribute('data-domino-score-move', Boolean(move));
+    categories.forEach(({ id }, index) => {
+      rows[index + 1].dataset.gcHistoryAnchor = id;
     });
   }
 

@@ -32,7 +32,38 @@
     const reason = result.reason === 'blocked' ? (pl ? 'Blokada.' : 'Blocked round.') : (pl ? 'Wyłożone wszystkie kości.' : 'All tiles played.');
     return `${reason} ${player}: +${result.points} ${pl ? 'pkt za resztę' : 'remainder points'}.`;
   }
-  const api = { eventText, resultText };
+  function scoreEntries(rounds) {
+    return rounds.flatMap((round, index) => {
+      const previous = rounds[index + 1]?.scores ?? (round.round === 1 ? [0, 0] : []);
+      const running = [...previous];
+      const entries = [];
+      const roundId = `score-round-${round.round}`;
+      function addEntry(id, label, player, change) {
+        if (Number.isFinite(running[player])) {
+          const next = Math.min(150, Math.max(0, running[player] + change));
+          change = next - running[player];
+          running[player] = next;
+        }
+        entries.push({ id: `${roundId}-${id}`, label, player, change });
+      }
+
+      for (const [moveIndex, event] of (round.events ?? []).entries()) {
+        if (typeof event.id !== 'string' || (event.player !== 0 && event.player !== 1)) continue;
+        const declaration = event.declared || event.falseDeclaration || event.deducted > 0;
+        if (!declaration && !(event.points > 0)) continue;
+        addEntry(`move-${moveIndex}`, declaration ? 'Score declaration' : 'Scoring move',
+          event.player, (event.points || 0) - (event.deducted || 0));
+      }
+
+      const { winner, points } = round.result ?? {};
+      if ((winner === 0 || winner === 1) && points > 0) {
+        addEntry('remainder', 'Remainder points', winner, points);
+      }
+      return entries.reverse();
+    });
+  }
+
+  const api = { eventText, resultText, scoreEntries };
   if (typeof module !== 'undefined') module.exports = api;
   root.DominoHistory = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

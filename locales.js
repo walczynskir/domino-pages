@@ -1656,21 +1656,21 @@
       "Razem", "Total", "Total", "Gesamt", "总分",
       "कुल", "Total", "المجموع", "Totale", "Разом"
     ],
-    "Round / move": [
-      "Runda / ruch", "Round / move", "Ronda / jugada", "Runde / Zug", "轮次 / 走法",
-      "दौर / चाल", "Manche / coup", "جولة / حركة", "Turno / mossa", "Раунд / хід"
+    "Points for": [
+      "Punkty za", "Points for", "Puntos por", "Punkte für", "得分项目",
+      "अंक का आधार", "Points pour", "سبب النقاط", "Punti per", "Очки за"
     ],
-    "Declaration · {tile}": [
-      "Meldunek · {tile}", "Declaration · {tile}", "Anuncio · {tile}", "Ansage · {tile}", "报分 · {tile}",
-      "घोषणा · {tile}", "Annonce · {tile}", "إعلان · {tile}", "Dichiarazione · {tile}", "Оголошення · {tile}"
+    "Score declaration": [
+      "Meldunek", "Score declaration", "Anuncio", "Ansage", "报分",
+      "घोषणा", "Annonce", "إعلان", "Dichiarazione", "Оголошення"
     ],
-    "False declaration · {tile}": [
-      "Błędny meldunek · {tile}", "False declaration · {tile}", "Anuncio erróneo · {tile}", "Falsche Ansage · {tile}", "报分错误 · {tile}",
-      "गलत घोषणा · {tile}", "Fausse annonce · {tile}", "إعلان خاطئ · {tile}", "Dichiarazione errata · {tile}", "Хибне оголошення · {tile}"
+    "Scoring move": [
+      "Dołożenie", "Scoring move", "Jugada", "Zug", "得分走法",
+      "अंक वाली चाल", "Coup", "حركة مسجّلة", "Mossa", "Результативний хід"
     ],
-    "Points · {tile}": [
-      "Punkty · {tile}", "Points · {tile}", "Puntos · {tile}", "Punkte · {tile}", "得分 · {tile}",
-      "अंक · {tile}", "Points · {tile}", "نقاط · {tile}", "Punti · {tile}", "Очки · {tile}"
+    "Remainder points": [
+      "Reszta", "Remainder points", "Resto", "Restpunkte", "剩余牌分",
+      "बाकी गोटियों के अंक", "Reste", "نقاط القطع المتبقية", "Resto", "Залишок"
     ],
     "Game history": [
       "Historia rozgrywki",

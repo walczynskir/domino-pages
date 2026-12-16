@@ -77,11 +77,6 @@ button:not(.tile),select{border-radius:var(--control-radius)}
 .move-choice{display:flex;gap:8px;flex-wrap:wrap;align-items:center;border:1px solid var(--line);border-radius:12px;padding:8px}
 .declaration[aria-pressed="true"]{background:var(--wash);outline:2px solid var(--accent);outline-offset:1px}
 #match-scores { --gc-scorecard-category-width: 33.333%; }
-@media (orientation: portrait) {
-  #match-scores:has([data-domino-score-move]) { --gc-scorecard-category-width: 44%; }
-}
-#match-scores tbody tr:not([data-domino-score-move]) > th { font-weight: 750; }
-#match-scores [data-domino-score-move] > th { padding-inline-start: .55rem; }
 #history-rounds { overflow-wrap: anywhere; }
 #history-rounds details{border-top:1px solid var(--line);padding:10px 0}
 #history-rounds summary{cursor:pointer;font-weight:600;font-size:13px}
