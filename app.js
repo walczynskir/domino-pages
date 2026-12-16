@@ -28,6 +28,7 @@ import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=0.74.0';
   let series = DominoResults.startSeries(0);
   let boardZoom=1, pendingDrop=null;
   let boardLayout = null, boardTableWidth = 0, boardTableHeight = 0;
+  const placementTargetSize = 44;
   let viewZoom = null, drag = null, boardKey = null, draggedTile = null, tileDrag = null, suppressTileClickUntil = 0;
   const tr = name => dictionary[prefs.language][name];
   try {
@@ -245,7 +246,7 @@ import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=0.74.0';
       node.classList.remove('legal-end');delete node.dataset.placeArm;node.onclick=null;node.tabIndex=-1;node.setAttribute('role','img');
       node.setAttribute('aria-label',node.title);
     }
-    const moves=selectedMoves();if(!moves.length) return;
+    const moves=selectedMoves();if(!moves.length) return [];
     const board = $('board');
     const boardBounds = board.getBoundingClientRect();
     const layerBounds = layer.getBoundingClientRect();
@@ -262,8 +263,9 @@ import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=0.74.0';
     const armLabel = arm => DominoI18n.text(tr('arms')[arm], prefs.language);
     const clickNodes = new Map();
     const markers = [];
+    const missingDirections = [];
     const obstacles = [...tileRects.values()];
-    const targetSize = 44;
+    const targetSize = placementTargetSize;
     const addObstacle = (point, size) => obstacles.push({
       x: point.x - size / 2, y: point.y - size / 2, width: size, height: size
     });
@@ -284,7 +286,10 @@ import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=0.74.0';
         clickNodes.set(terminal.tile.id, arms);
       }
       const point = DominoBoardView.markerPosition({ x, y }, targetSize, viewport, obstacles);
-      if (!point) continue;
+      if (!point) {
+        if (screenDirection) missingDirections.push(screenDirection);
+        continue;
+      }
       addObstacle(point, targetSize);
       const target=document.createElement('button');target.className='placement-target';target.dataset.placeArm=move.arm;
       target.textContent=screenDirection?(screenDirection[0]<0?'←':screenDirection[0]>0?'→':screenDirection[1]<0?'↑':'↓'):'+';
@@ -333,6 +338,7 @@ import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=0.74.0';
         node.setAttribute('aria-label', `${node.title} · ${place}: ${armLabel(arms[0])}`);
       }
     }
+    return missingDirections;
   }
   function recordResult() {
     DominoResults.record(state, stats);
@@ -355,11 +361,29 @@ import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=0.74.0';
       viewZoom.x = Math.max(-limitX, Math.min(limitX, viewZoom.x));
       viewZoom.y = Math.max(-limitY, Math.min(limitY, viewZoom.y));
       board.style.transform = `translate(-50%, -50%) translate(${viewZoom.x}px, ${viewZoom.y}px) scale(${viewZoom.scale})`;
-    } else {
-      const scale = baseScale;
-      board.style.transform = `translate(-50%, -50%) scale(${scale})`;
+      renderTargets();
+      return;
     }
-    renderTargets();
+
+    const centered = `translate(-50%, -50%) scale(${baseScale})`;
+    board.style.transform = centered;
+    const missing = renderTargets();
+    if (!missing.length) return;
+
+    // Reserve room beside any blocked end without changing the table or the hand.
+    const width = table.clientWidth, height = table.clientHeight;
+    const clearance = placementTargetSize + 8;
+    const horizontal = Math.min(clearance, width / 4), vertical = Math.min(clearance, height / 4);
+    const left = missing.some(([dx]) => dx < 0) ? horizontal : 0;
+    const right = missing.some(([dx]) => dx > 0) ? horizontal : 0;
+    const top = missing.some(([, dy]) => dy < 0) ? vertical : 0;
+    const bottom = missing.some(([, dy]) => dy > 0) ? vertical : 0;
+    const scale = DominoBoardView.fitScale(board.offsetWidth, board.offsetHeight, width - left - right, height - top - bottom);
+    board.style.transform = `translate(-50%, -50%) translate(${(left - right) / 2}px, ${(top - bottom) / 2}px) scale(${scale})`;
+    if (renderTargets().length >= missing.length) {
+      board.style.transform = centered;
+      renderTargets();
+    }
   }
   function releaseBoardPan() {
     const pointerId=drag?.id;
