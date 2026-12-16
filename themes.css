@@ -92,7 +92,7 @@ button:not(.tile),select{border-radius:var(--control-radius)}
 .table.dragging,.table.dragging #board .tile{cursor:grabbing}
 @media(max-width:540px){.board-view-tools{flex-wrap:wrap}}
 
-.table{touch-action:none;user-select:none}
+.table{touch-action:pan-y pinch-zoom;user-select:none}
 /* Position stones from actual edges; doubles cannot widen an entire grid track. */
 #board{display:block}
 :is(#board, .domino-preview-chain)>.tile{justify-content:center}

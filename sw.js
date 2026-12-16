@@ -1,5 +1,5 @@
 const cachePrefix = 'domino-offline-';
-const cacheName = cachePrefix + '1.30.6';
+const cacheName = cachePrefix + '1.30.7';
 const scope = self.registration.scope;
 const assetNames = [
   'progress.css', 'progress-backup.js', 'preferences-strings.js',
