@@ -563,7 +563,21 @@ import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=0.74.0';
     $('hand').replaceChildren(...state.hands[0].map(tile => {
       const node = tileNode(tile,true,false), playable = active && moves.some(m => m.id === tile.id);
       node.disabled = !playable; node.classList.toggle('playable',playable); node.classList.toggle('selected',selected === tile.id || (!selected && state.lastDrawn?.[0] === tile.id)); node.setAttribute('aria-pressed',String(selected === tile.id));
-      node.onclick = event => { if(performance.now()<suppressTileClickUntil)return; if(state.lastDrawn) state.lastDrawn[0]=null; declaredMove = null; selected = selected === tile.id ? null : tile.id; render(); if(event.detail===0){if(selected)$('choices').querySelector('button')?.focus();else document.querySelector(`[data-hand-tile="${tile.id}"]`)?.focus();} };
+      node.onclick = event => {
+        if (performance.now() < suppressTileClickUntil) return;
+        if (state.lastDrawn) state.lastDrawn[0] = null;
+        declaredMove = null;
+        selected = selected === tile.id ? null : tile.id;
+        const scrollY = window.scrollY;
+        render();
+        if (document.body.classList.contains('table-only') && window.scrollY !== scrollY) {
+          window.scrollTo({ top: scrollY, behavior: 'instant' });
+        }
+        if (event.detail === 0) {
+          if (selected) $('choices').querySelector('button')?.focus();
+          else document.querySelector(`[data-hand-tile="${tile.id}"]`)?.focus();
+        }
+      };
       node.dataset.handTile=tile.id;
       node.draggable=false;
       return node;
@@ -776,6 +790,7 @@ import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=0.74.0';
     const portrait = document.body.classList.contains('table-only') &&
       matchMedia('(orientation: portrait) and (max-width: 640px)').matches;
     const portraitChanged = document.body.classList.contains('portrait-controls') !== portrait;
+    const landscapeChanged = document.body.classList.contains('landscape-controls') !== sidebar;
     document.body.classList.toggle('landscape-controls', sidebar);
     if (sidebar) document.body.dataset.gcPageToolbar = 'rail';
     else delete document.body.dataset.gcPageToolbar;
@@ -800,6 +815,8 @@ import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=0.74.0';
     historyPanel.placeIn(sidebar ? toolbar : gameColumn);
     if (portraitChanged) {
       placePoolTray();
+    }
+    if (portraitChanged || landscapeChanged) {
       balanceHand('opponent-hand');
       balanceHand('hand');
     }
