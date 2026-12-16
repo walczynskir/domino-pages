@@ -246,7 +246,8 @@ import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=0.74.0';
       node.classList.remove('legal-end');delete node.dataset.placeArm;node.onclick=null;node.tabIndex=-1;node.setAttribute('role','img');
       node.setAttribute('aria-label',node.title);
     }
-    const moves=selectedMoves();if(!moves.length) return [];
+    const room = { blocked: [], misplaced: [] };
+    const moves=selectedMoves();if(!moves.length) return room;
     const board = $('board');
     const boardBounds = board.getBoundingClientRect();
     const layerBounds = layer.getBoundingClientRect();
@@ -263,7 +264,6 @@ import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=0.74.0';
     const armLabel = arm => DominoI18n.text(tr('arms')[arm], prefs.language);
     const clickNodes = new Map();
     const markers = [];
-    const missingDirections = [];
     const obstacles = [...tileRects.values()];
     const targetSize = placementTargetSize;
     const addObstacle = (point, size) => obstacles.push({
@@ -272,6 +272,7 @@ import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=0.74.0';
     for (const move of moves) {
       let x = viewport.width / 2, y = viewport.height / 2;
       let screenDirection = null;
+      let endCenter = null;
       if (tiles.length) {
         const terminal = tiles.findLast(item => item.arm === move.arm) ?? tiles[0];
         const rect = tileRects.get(terminal);
@@ -279,16 +280,21 @@ import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=0.74.0';
             rect.x + rect.width <= 0 || rect.y + rect.height <= 0) continue;
         screenDirection = terminal.direction ?? [[-1, 0], [1, 0], [0, -1], [0, 1]][move.arm];
         const [dx, dy] = screenDirection;
-        x = rect.x + rect.width / 2 + dx * (rect.width / 2 + targetSize / 2 + 4);
-        y = rect.y + rect.height / 2 + dy * (rect.height / 2 + targetSize / 2 + 4);
+        endCenter = { x: rect.x + rect.width / 2, y: rect.y + rect.height / 2 };
+        x = endCenter.x + dx * (rect.width / 2 + targetSize / 2 + 4);
+        y = endCenter.y + dy * (rect.height / 2 + targetSize / 2 + 4);
         const arms = clickNodes.get(terminal.tile.id) ?? [];
         arms.push(move.arm);
         clickNodes.set(terminal.tile.id, arms);
       }
       const point = DominoBoardView.markerPosition({ x, y }, targetSize, viewport, obstacles);
       if (!point) {
-        if (screenDirection) missingDirections.push(screenDirection);
+        if (screenDirection) room.blocked.push(screenDirection);
         continue;
+      }
+      if (endCenter && ((point.x - endCenter.x) * screenDirection[0] +
+          (point.y - endCenter.y) * screenDirection[1]) < 0) {
+        room.misplaced.push(screenDirection);
       }
       addObstacle(point, targetSize);
       const target=document.createElement('button');target.className='placement-target';target.dataset.placeArm=move.arm;
@@ -338,7 +344,7 @@ import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=0.74.0';
         node.setAttribute('aria-label', `${node.title} · ${place}: ${armLabel(arms[0])}`);
       }
     }
-    return missingDirections;
+    return room;
   }
   function recordResult() {
     DominoResults.record(state, stats);
@@ -367,21 +373,41 @@ import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=0.74.0';
 
     const centered = `translate(-50%, -50%) scale(${baseScale})`;
     board.style.transform = centered;
-    const missing = renderTargets();
+    const directionsNeedingRoom = ({ blocked, misplaced }) => [...blocked, ...misplaced];
+    const compareRoom = (a, b) => a.blocked.length - b.blocked.length ||
+      a.misplaced.length - b.misplaced.length;
+    const initial = renderTargets();
+    const missing = directionsNeedingRoom(initial);
     if (!missing.length) return;
 
     // Reserve room beside any blocked end without changing the table or the hand.
     const width = table.clientWidth, height = table.clientHeight;
     const clearance = placementTargetSize + 8;
     const horizontal = Math.min(clearance, width / 4), vertical = Math.min(clearance, height / 4);
-    const left = missing.some(([dx]) => dx < 0) ? horizontal : 0;
-    const right = missing.some(([dx]) => dx > 0) ? horizontal : 0;
-    const top = missing.some(([, dy]) => dy < 0) ? vertical : 0;
-    const bottom = missing.some(([, dy]) => dy > 0) ? vertical : 0;
-    const scale = DominoBoardView.fitScale(board.offsetWidth, board.offsetHeight, width - left - right, height - top - bottom);
-    board.style.transform = `translate(-50%, -50%) translate(${(left - right) / 2}px, ${(top - bottom) / 2}px) scale(${scale})`;
-    if (renderTargets().length >= missing.length) {
-      board.style.transform = centered;
+    const fitWithRoom = (left, right, top, bottom) => {
+      const scale = DominoBoardView.fitScale(board.offsetWidth, board.offsetHeight,
+        width - left - right, height - top - bottom);
+      board.style.transform = `translate(-50%, -50%) translate(${(left - right) / 2}px, ${(top - bottom) / 2}px) scale(${scale})`;
+      return renderTargets();
+    };
+    const adjusted = fitWithRoom(
+      missing.some(([dx]) => dx < 0) ? horizontal : 0,
+      missing.some(([dx]) => dx > 0) ? horizontal : 0,
+      missing.some(([, dy]) => dy < 0) ? vertical : 0,
+      missing.some(([, dy]) => dy > 0) ? vertical : 0
+    );
+    if (!adjusted.blocked.length && !adjusted.misplaced.length) return;
+    const improved = compareRoom(adjusted, initial) < 0;
+    const bestRoom = improved ? adjusted : initial;
+    const bestTransform = improved ? board.style.transform : centered;
+
+    // On a low table, clearing one end can crowd a legal move on the opposite edge.
+    const blocked = [...missing, ...directionsNeedingRoom(adjusted)];
+    const inline = blocked.some(([dx]) => dx !== 0) ? horizontal : 0;
+    const block = blocked.some(([, dy]) => dy !== 0) ? vertical : 0;
+    const balanced = fitWithRoom(inline, inline, block, block);
+    if (compareRoom(balanced, bestRoom) >= 0) {
+      board.style.transform = bestTransform;
       renderTargets();
     }
   }
