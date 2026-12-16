@@ -261,6 +261,11 @@ body.table-only.portrait-controls .game #choices:not(:empty) {
   overflow-x: auto;
 }
 body.table-only.portrait-controls #choices > button { flex: none; }
+body.table-only.portrait-controls .game :is(.turn-actions, #choices) > button {
+  min-height: max(34px, calc(1lh + 10px));
+  padding-block: 0;
+  white-space: nowrap;
+}
 body.table-only.portrait-controls #continue { min-height: 44px; }
 body.table-only.portrait-controls .move-feedback:has(#declaration-feedback:not([hidden])) {
   display: grid;
