@@ -296,6 +296,7 @@
       max(4px, env(safe-area-inset-bottom)) max(4px, env(safe-area-inset-left));
     /* Preserve room for the original three-column scorecard next to the grip. */
     --gc-history-grip-width: 44px;
+    --gc-history-edge-width: 28px;
     inline-size: min(calc(300px + var(--gc-history-grip-width)), 60vw);
     max-block-size: none;
     border-radius: var(--palette-game-panel-radius);
@@ -306,6 +307,9 @@
   [data-gc-page-fullscreen] [data-gc-history-side="left"] .gc-history-panel__surface {
     flex-direction: row-reverse;
     border-block-end: 1px solid var(--palette-control-line);
+    background-image: linear-gradient(to left,
+      color-mix(in srgb, var(--palette-ink) 7%, var(--palette-paper)) var(--gc-history-edge-width),
+      transparent var(--gc-history-edge-width));
   }
 
   [data-gc-page-fullscreen] [data-gc-history-side="left"] .gc-history-panel__surface:dir(rtl) {
@@ -321,13 +325,34 @@
     block-size: min(80px, 100%);
   }
 
+  /* Center the marks on the physical right edge, keeping the full hit target. */
+  [data-gc-page-fullscreen] [data-gc-history-side="left"] [data-gc-history-close]::before,
   [data-gc-page-fullscreen] [data-gc-history-side="left"] [data-gc-history-close]::after {
-    transform: rotate(90deg);
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    right: calc(var(--gc-history-edge-width) / 2 + 2px);
+    box-sizing: border-box;
+    inline-size: 2px;
+    block-size: 36px;
+    margin: auto;
+    border: 1px solid var(--palette-muted, var(--palette-ink));
+    border-radius: 1px;
+  }
+
+  [data-gc-page-fullscreen] [data-gc-history-side="left"] [data-gc-history-close]::after {
+    right: calc(var(--gc-history-edge-width) / 2 - 4px);
   }
 
   [data-gc-page-fullscreen] [data-gc-history-side="left"] .gc-history-panel__scroll {
     min-inline-size: 0;
     padding-block-start: .65em;
+  }
+
+  :root:not([data-high-contrast], [data-theme="contrast"], [data-gc-palette="contrast"])
+    [data-gc-page-fullscreen] [data-gc-history-side="left"] .gc-history-panel__scroll {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--palette-muted) 48%, transparent) transparent;
   }
 
   .gc-history-panel__section[data-gc-history-dragging="left"] > .gc-history-panel__surface {
