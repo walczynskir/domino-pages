@@ -983,13 +983,6 @@ html[dir="rtl"] .eyebrow{letter-spacing:normal}
 }
 
 @media (orientation: portrait) and (max-width: 640px) {
-  .table-only .game-column {
-    height: calc(100dvh - max(4px, env(safe-area-inset-top)) - max(4px, env(safe-area-inset-bottom)));
-    min-height: 0;
-  }
-  .table-only .game {
-    min-height: 0;
-  }
   .table-only .game > :not(.board-frame) {
     flex-shrink: 0;
   }

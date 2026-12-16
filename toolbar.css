@@ -143,8 +143,8 @@ body.table-only.landscape-controls .status-bar .move-feedback .last-move {
   padding-block: 0;
   background: transparent;
 }
-body.table-only:not(.landscape-controls) .game-column {
-  padding-block-end: var(--gc-history-bar-size, 44px);
+body.table-only:not(.landscape-controls) {
+  --gc-page-fullscreen-max-width: calc(1222px + 2 * var(--gc-page-gutter));
 }
 @media (orientation: landscape) and (max-height: 560px) {
   body.table-only:not(.landscape-controls) .game #table {
@@ -154,10 +154,6 @@ body.table-only:not(.landscape-controls) .game-column {
 
 /* Size the playing surface from the viewport, independently of the controls. */
 @media (orientation: landscape) and (max-height: 560px) {
-  body.table-only .game-column {
-    height: auto;
-    min-height: calc(100dvh - max(4px, env(safe-area-inset-top)) - max(4px, env(safe-area-inset-bottom)));
-  }
   body.table-only .board-frame {
     flex: none;
   }
@@ -169,10 +165,6 @@ body.table-only:not(.landscape-controls) .game-column {
   }
 }
 @media (orientation: portrait) and (max-width: 640px) {
-  body.table-only .game-column {
-    height: auto;
-    min-height: calc(100dvh - max(4px, env(safe-area-inset-top)) - max(4px, env(safe-area-inset-bottom)));
-  }
   body.table-only .board-frame {
     flex: none;
   }
