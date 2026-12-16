@@ -1900,18 +1900,6 @@
       "Penalità",
       "Штраф"
     ],
-    "Draw second tile": [
-      "Draw second tile",
-      "Draw second tile",
-      "Robar segunda ficha",
-      "Zweiten Stein ziehen",
-      "摸第二张",
-      "दूसरी गोटी लें",
-      "Piocher le second domino",
-      "اسحب القطعة الثانية",
-      "Pesca la seconda tessera",
-      "Добрати другу кісточку"
-    ],
     "Draw tile": [
       "Draw tile",
       "Draw tile",

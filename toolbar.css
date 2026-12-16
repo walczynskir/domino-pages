@@ -244,7 +244,7 @@ body.table-only.portrait-controls .game .pool-back.reserved {
   height: 18px;
   flex-basis: 18px;
 }
-body.table-only.portrait-controls .game #hand { padding-block: 4px; }
+body.table-only.portrait-controls .game #hand { padding-block: 12px 4px; }
 body.table-only.portrait-controls .game:has(#continue:not([hidden])) :is(.pool-tray, .turn-actions),
 body.table-only.portrait-controls .play-dock:has(#continue:not([hidden])) .player-area:has(#hand:empty),
 body.table-only.portrait-controls .play-dock:has(#choices:not(:empty)) .hand-title:has(#draw:disabled) {

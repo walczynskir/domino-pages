@@ -556,6 +556,7 @@ import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=0.74.0';
     GameVictory(state.matchWinner === 0, tr('matchWon'), document.getElementById('table'));
     balanceHand('hand');
     renderChoices();
+    const drawLabel = prefs.language === 'pl' ? 'Dobierz kość' : 'Draw tile';
     let message;
     if (state.matchWinner !== null) {
       const points = E.matchPoints(state.scores[1 - state.matchWinner]);
@@ -571,8 +572,7 @@ import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=0.74.0';
     else if (!moves.length) {
       if (state.pool.length <= 2) message = prefs.language === 'pl' ? 'Pas' : 'Pass.';
       else if (!state.settings.mustDraw) message = prefs.language === 'pl' ? 'Dobierz lub spasuj' : 'Draw or pass';
-      else if (state.drawnThisTurn === 1) message = prefs.language === 'pl' ? 'Dobierz drugą kość' : 'Draw second tile';
-      else message = prefs.language === 'pl' ? 'Dobierz kość' : 'Draw tile';
+      else message = drawLabel;
     } else if (state.settings.requireDeclaration) {
       message = prefs.language === 'pl' ? 'Zagraj i zamelduj' : 'Declare and place';
     } else message = prefs.language === 'pl' ? 'Dołóż kość' : 'Place a tile';
@@ -601,7 +601,7 @@ import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=0.74.0';
     $('status').textContent = message;
     $('status').title = message;
     $('draw').disabled = !active || moves.length > 0;
-    $('draw').textContent = state.pool.length > 2 ? (prefs.language === 'pl' ? (state.drawnThisTurn === 1 ? 'Dobierz drugą kość' : 'Dobierz kość') : (state.drawnThisTurn === 1 ? 'Draw second tile' : 'Draw tile')) : (prefs.language === 'pl' ? 'Pas' : 'Pass');
+    $('draw').textContent = state.pool.length > 2 ? drawLabel : (prefs.language === 'pl' ? 'Pas' : 'Pass');
     $('optional-pass').hidden = !active || moves.length > 0 || state.pool.length <= 2 || state.settings.mustDraw !== false;
     $('optional-pass').textContent = prefs.language === 'pl' ? 'Pas bez dobierania' : 'Pass without drawing';
 
