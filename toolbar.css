@@ -10,7 +10,7 @@ body.table-only .game-column > .game-toolbar {
   width: 100%;
   align-self: stretch;
   background: var(--paper);
-  padding: 8px 16px;
+  padding: 8px 0;
   margin: 0 0 4px;
   border: 0;
   border-radius: var(--radius);
@@ -19,9 +19,6 @@ body.table-only .game-column > .game-toolbar {
 body.table-only .game .scoreboard {
   flex-shrink: 0;
   padding: 4px 12px;
-}
-@media (max-width: 360px) {
-  body.table-only .game-column > .game-toolbar { padding-inline: 8px; }
 }
 @media (orientation: landscape) and (min-width: 568px) and (max-height: 560px) {
   body.table-only .game-column {
