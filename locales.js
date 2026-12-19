@@ -1608,17 +1608,17 @@
       "Pesca obbligatoria",
       "Обов’язковий добір"
     ],
-    "Without a move, draw up to 2 tiles. Turn off to allow passing without drawing. Applies immediately.": [
-      "Without a move, draw up to 2 tiles. Turn off to allow passing without drawing. Applies immediately.",
-      "Without a move, draw up to 2 tiles. Turn off to allow passing without drawing. Applies immediately.",
-      "Sin jugada, roba hasta 2 fichas. Desactiva para poder pasar sin robar. Efecto inmediato.",
-      "Ohne Zug bis zu 2 Steine ziehen. Ausschalten erlaubt Passen ohne Ziehen. Gilt sofort.",
-      "无法出牌时最多摸2张。关闭后可不摸牌直接过牌。立即生效。",
-      "चाल न होने पर अधिकतम 2 गोटियाँ लें। बंद करने पर बिना गोटी लिए पास कर सकते हैं। तुरंत लागू।",
-      "Sans coup, piochez jusqu’à 2 dominos. Désactivez pour passer sans piocher. Effet immédiat.",
-      "دون حركة، اسحب قطعتين كحد أقصى. عطّله للسماح بالمرور دون سحب. يسري فورًا.",
-      "Senza mosse pesca fino a 2 tessere. Disattiva per passare senza pescare. Effetto immediato.",
-      "Без ходу добери до 2 кісточок. Вимкнення дозволяє пас без добору. Діє одразу."
+    "Without a move, draw up to 2 tiles. Turn off to allow passing without drawing.": [
+      "Without a move, draw up to 2 tiles. Turn off to allow passing without drawing.",
+      "Without a move, draw up to 2 tiles. Turn off to allow passing without drawing.",
+      "Sin jugada, roba hasta 2 fichas. Desactiva para poder pasar sin robar.",
+      "Ohne Zug bis zu 2 Steine ziehen. Ausschalten erlaubt Passen ohne Ziehen.",
+      "无法出牌时最多摸2张。关闭后可不摸牌直接过牌。",
+      "चाल न होने पर अधिकतम 2 गोटियाँ लें। बंद करने पर बिना गोटी लिए पास कर सकते हैं।",
+      "Sans coup, piochez jusqu’à 2 dominos. Désactivez pour passer sans piocher.",
+      "دون حركة، اسحب قطعتين كحد أقصى. عطّله للسماح بالمرور دون سحب.",
+      "Senza mosse pesca fino a 2 tessere. Disattiva per passare senza pescare.",
+      "Без ходу добери до 2 кісточок. Вимкнення дозволяє пас без добору."
     ],
     "Opening scores only with a double (5–5)": [
       "Opening scores only with a double (5–5)",

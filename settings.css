@@ -5,19 +5,21 @@
 
 .backup-actions { display:flex; flex-wrap:wrap; gap:8px; margin-block:12px; }
 .backup-actions button { min-height:44px; min-width:44px; white-space:normal; overflow-wrap:anywhere; }
-#confirm { --gc-new-dialog-height: 23rem; }
-#confirm:has(#confirm-text:not([hidden])) { --gc-new-dialog-height: 27rem; }
-#confirm[data-gc-dialog-fixed-height]:has(#new-game-series-panel:not([hidden])) .gc-new-game-dialog__body {
-  padding-block-end: calc(var(--gc-new-dialog-pad) + 4px);
-  scroll-padding-block-end: 16px;
+#confirm[data-gc-dialog-fixed-height] .gc-new-game-dialog__body {
+  overflow: hidden;
+  min-inline-size: 0;
 }
-@media (orientation: landscape) and (min-width: 560px) and (max-height: 360px) {
+#new-game-modes { min-inline-size: 0; }
+#new-game-modes > .gc-new-game-dialog__scroll-frame { flex: 1 1 auto; }
+@media (orientation: landscape) and (max-height: 360px) {
   #confirm[data-gc-dialog-fixed-height]:has(#confirm-text:not([hidden])) .gc-new-game-dialog__body {
+    display: grid;
     grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-    align-items: start;
-    gap: 8px;
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: 4px 8px;
   }
-  #confirm #new-game-error { grid-column: 1 / -1; }
+  #confirm[data-gc-dialog-fixed-height] #confirm-text { align-self: start; }
+  #confirm[data-gc-dialog-fixed-height] #new-game-error { grid-column: 1 / -1; }
 }
 #new-game-tabs {
   display: grid;
@@ -35,8 +37,8 @@
   border: 1px solid var(--gc-new-dialog-line);
   padding: 8px 10px;
 }
-#new-game-single-panel p { margin: 0; }
-#new-game-series-panel {
+#new-game-modes [role="tabpanel"] { padding-block-end: 14px; }
+.new-game-series-goal {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
@@ -53,3 +55,26 @@
   outline: 2px solid var(--palette-ink, var(--ink));
   outline-offset: -2px;
 }
+
+#new-game-rules .settings-section { min-inline-size: 0; margin: 0; padding: 0; border: 0; }
+#new-game-rules .settings-section + .settings-section { margin-block-start: 12px; }
+#new-game-rules legend { padding: 0; font-weight: 700; }
+#new-game-rules .setting-item + .setting-item { border-block-start: 1px solid var(--gc-new-dialog-line); }
+#new-game-rules .setting-row { display: flex; align-items: center; gap: 6px; }
+#new-game-rules .setting-row label {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  gap: 8px;
+  min-inline-size: 0;
+  min-block-size: 44px;
+  overflow-wrap: anywhere;
+}
+#new-game-rules input[type="checkbox"] { flex: none; margin: 0; accent-color: var(--accent); }
+#new-game-rules select { inline-size: 100%; min-block-size: 44px; margin-block-end: 6px; }
+#new-game-rules select:disabled { opacity: .6; }
+#new-game-rules .setting-info { flex: 0 0 44px; min-block-size: 44px; padding: 0; }
+#new-game-rules .setting-info[aria-expanded="true"] { background: var(--wash); }
+#new-game-rules .setting-description { padding: 6px; background: var(--wash); }
+#new-game-rules .setting-description :is(p, ul), #penalty-note { margin: 0; }
+#new-game-rules .setting-description ul { padding-inline-start: 1.2em; }

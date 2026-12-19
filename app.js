@@ -38,6 +38,11 @@ import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=0.85.2';
       if (saved.version !== 1 || !saved.state || saved.state.version !== 1) throw new Error('Version');
       if (!Array.isArray(saved.state.hands) || saved.state.hands.length !== 2 || !Array.isArray(saved.state.pool) || !Array.isArray(saved.state.scores)) throw new Error('State');
       state = saved.state; undoHistory = saved.undoHistory; prefs = { ...prefs, ...saved.prefs }; stats = { ...stats, ...saved.stats };
+      const { roundStarter, ...active } = saved.state.settings ?? {};
+      const previousRules = { ...active, starter: roundStarter };
+      for (const option of ['starter','mustDraw','requireDeclaration','openingDoublesOnly','aiDifficulty','declarationPenalty']) {
+        prefs[option] = saved.prefs?.[option] ?? previousRules[option] ?? prefs[option];
+      }
       series = DominoResults.loadSeries(saved.series);
     }
   } catch { storageProblem = true; }
@@ -48,16 +53,21 @@ import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=0.85.2';
   if (!dictionary[prefs.language]) prefs.language = 'pl';
   if (!themeAvailable(prefs.theme)) prefs.theme = 'classic';
   if (!themeAvailable(prefs.previousTheme) || prefs.previousTheme === 'contrast') prefs.previousTheme = 'classic';
-  if (!['alternate','winner'].includes(prefs.starter)) prefs.starter = 'alternate';
-  if (!state) state = G.create(Math.random, null, { roundStarter:prefs.starter, mustDraw:prefs.mustDraw,requireDeclaration:prefs.requireDeclaration,aiDifficulty:prefs.aiDifficulty,declarationPenalty:prefs.declarationPenalty,openingDoublesOnly:prefs.openingDoublesOnly });
-  state.settings.mustDraw = state.settings.mustDraw !== false;
-  state.settings.requireDeclaration = state.settings.requireDeclaration !== false;
-  state.settings.openingDoublesOnly = state.settings.openingDoublesOnly !== false;
-  if (!['easy','medium','hard','expert','grandmaster'].includes(state.settings.aiDifficulty)) state.settings.aiDifficulty = 'medium';
-  prefs.aiDifficulty ??= state.settings.aiDifficulty;
-  state.settings.declarationPenalty ||= 'three';
+  if (!['alternate', 'winner'].includes(prefs.starter)) prefs.starter = 'alternate';
+  if (!state) state = G.create(Math.random, null, matchSettings(prefs));
+  const activeSettings = state.settings ?? {};
+  state.settings = {
+    ...activeSettings,
+    roundStarter: activeSettings.roundStarter === 'winner' ? 'winner' : 'alternate',
+    mustDraw: activeSettings.mustDraw !== false,
+    requireDeclaration: activeSettings.requireDeclaration !== false,
+    openingDoublesOnly: activeSettings.openingDoublesOnly !== false,
+    aiDifficulty: ['easy','medium','hard','expert','grandmaster'].includes(activeSettings.aiDifficulty)
+      ? activeSettings.aiDifficulty : 'medium',
+    declarationPenalty: ['none','five','three'].includes(activeSettings.declarationPenalty)
+      ? activeSettings.declarationPenalty : 'three'
+  };
   state.declarationErrors ||= [0,0];
-  prefs.declarationPenalty ??= state.settings.declarationPenalty;
   state.scores = state.scores.map(score => Math.min(150, score));
   for (const round of state.roundHistory || []) if (round.scores) round.scores = round.scores.map(score => Math.min(150, score));
   G.repairEmptyHandTie(state);
@@ -133,16 +143,6 @@ import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=0.85.2';
     $('large').closest('label').title = tr('large');
     $('contrast').setAttribute('aria-pressed', String(prefs.theme === 'contrast'));
     document.querySelector('meta[name="theme-color"]').content = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim(); $('language').value = prefs.language;
-    $('difficulty-label').textContent = prefs.language === 'pl' ? 'Poziom komputera' : 'Computer skill';
-    $('difficulty').value = prefs.aiDifficulty;
-    for (const [value,pl,en] of [['easy','Początkujący','Beginner'],['medium','Średni','Intermediate'],['hard','Zaawansowany','Advanced'],['expert','Ekspert','Expert'],['grandmaster','Arcymistrz','Grandmaster']]) $('difficulty').querySelector(`[value="${value}"]`).textContent = prefs.language === 'pl' ? pl : en;
-    $('require-declaration').checked = !prefs.requireDeclaration;
-    $('declaration-penalty').disabled = !state.settings.requireDeclaration;
-    $('declaration-label').textContent = prefs.language === 'pl' ? 'Automatyczne meldowanie' : 'Automatic declarations';
-    $('declaration-note').textContent = prefs.language === 'pl' ? (state.settings.requireDeclaration ? 'Wyłączone: meldujesz sam przed dołożeniem. Po zapomnianym meldunku zobaczysz informację o utraconych punktach. Błędny meldunek liczy się po wyłożeniu kości; licznik zeruje się w nowej partii.' : 'Włączone: punkty naliczają się automatycznie, bez meldowania i bez kar za błędne meldunki. Dobry wybór na początek.') : (state.settings.requireDeclaration ? 'Off: declare before placing a tile. A reminder after the move shows any points lost. False declarations count after placement; the counter resets in a new game.' : 'On: points are awarded automatically, with no declarations or false declaration penalties. A good choice for beginners.');
-    $('penalty-label').textContent = prefs.language === 'pl' ? 'Kara za błędny meldunek' : 'False declaration penalty';
-    $('declaration-penalty').value = prefs.declarationPenalty;
-    for (const [value,pl,en] of [['none','Bez kary','No penalty'],['five','Odejmij 5 punktów','Deduct 5 points'],['three','3 błędy = przegrana partia','3 errors = game lost']]) $('declaration-penalty').querySelector(`[value="${value}"]`).textContent = prefs.language === 'pl' ? pl : en;
     $('declaration-errors').hidden = !state.settings.requireDeclaration || state.settings.declarationPenalty === 'none';
     const errors = state.declarationErrors[0];
     $('declaration-errors').textContent = prefs.language === 'pl' ? `Błędne meldunki: ${errors} ${state.settings.declarationPenalty === 'three' ? '/ 3 · ' + '⚠'.repeat(Math.min(3,errors)) + '○'.repeat(Math.max(0,3-errors)) : '· kara −5 pkt'}${errors === 2 && state.settings.declarationPenalty === 'three' && state.matchWinner === null ? ' · Następny błąd oznacza przegraną!' : ''}` : `False declarations: ${errors}${state.settings.declarationPenalty === 'three' ? ' / 3' : ' · −5 points'}${errors === 2 && state.settings.declarationPenalty === 'three' && state.matchWinner === null ? ' · Next error loses the game!' : ''}`;
@@ -150,13 +150,6 @@ import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=0.85.2';
     $('declaration-errors').setAttribute('aria-label',$('declaration-errors').textContent);
     $('declaration-errors').textContent = '⚠ ' + errors + (state.settings.declarationPenalty === 'three' ? '/3' : '');
     $('declaration-errors').classList.toggle('penalty-warning',errors >= 2);
-    $('penalty-note').hidden = !state.settings.requireDeclaration || state.settings.declarationPenalty !== 'five';
-    $('penalty-note').textContent = DominoI18n.text('After the penalty, your score cannot be lower than 0.',prefs.language);
-    $('must-draw').checked = prefs.mustDraw;
-    $('must-draw-label').textContent = prefs.language === 'pl' ? 'Obowiązkowe dobieranie' : 'Mandatory drawing';
-    $('must-draw-note').textContent = prefs.language === 'pl' ? 'Przy braku ruchu musisz dobrać do 2 kości. Wyłączenie pozwala spasować bez dobierania. Zmiana działa od razu.' : 'Without a move, draw up to 2 tiles. Turn off to allow passing without drawing. Applies immediately.';
-    $('opening-doubles-only').checked = prefs.openingDoublesOnly;
-    $('opening-rule-label').textContent = prefs.language === 'pl' ? 'Otwarcie punktuje tylko dubletem (5–5)' : 'Opening scores only with a double (5–5)';
     $('history-toggle').checked = prefs.history === true;
     $('history-toggle-label').textContent = DominoI18n.text('Move history', prefs.language);
     for (const [prefix, copy] of [['score', 'Scorecard'], ['history', 'Move history']]) {
@@ -168,7 +161,7 @@ import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=0.85.2';
       header.querySelector('[data-gc-history-close]').setAttribute('aria-label', DominoI18n.text('Close', prefs.language));
     }
     $('history-note').textContent = prefs.language === 'pl' ? 'Jawne ruchy i liczba dobranych kości. Najnowsze zdarzenia na górze.' : DominoI18n.text('Public moves and draw counts. Latest events first.', prefs.language);
-    $('starter').value = prefs.starter; $('large').checked = prefs.large; $('progress-toggle').checked = prefs.progress;
+    $('large').checked = prefs.large; $('progress-toggle').checked = prefs.progress;
     $('my-progress').hidden = !prefs.progress;
   }
   function drawBoard() {
@@ -709,8 +702,6 @@ import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=0.85.2';
     renderBackup();
     const copy = settingsDialogStrings[prefs.language] || settingsDialogStrings.en;
     $('settings-autosave').textContent = copy.autosave;
-    $('settings-group-0').textContent = DominoI18n.text('Computer', prefs.language);
-    $('settings-group-1').textContent = copy.rules;
     $('settings-group-2').textContent = copy.display;
     const close = DominoI18n.text('Close', prefs.language);
     const error = $('settings-save-error');
@@ -719,9 +710,7 @@ import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=0.85.2';
     $('settings-save-error-text').textContent = copy.error;
     $('settings-save-retry').textContent = copy.retry;
     for (const timing of $('settings').querySelectorAll('[data-setting-applies]')) {
-      const pendingRules = {difficulty:'aiDifficulty','must-draw':'mustDraw','opening-doubles-only':'openingDoublesOnly','require-declaration':'requireDeclaration','declaration-penalty':'declarationPenalty'};
-      const control=timing.closest('label')?.htmlFor, option=pendingRules[control];
-      timing.textContent = copy[option && prefs[option]!==state.settings[option] ? 'next' : timing.dataset.settingApplies];
+      timing.textContent = copy[timing.dataset.settingApplies];
     }
     for (const button of $('settings').querySelectorAll('.setting-info')) {
       const label = button.closest('.setting-item').querySelector('.setting-name').textContent;
@@ -834,7 +823,7 @@ import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=0.85.2';
     updateNewGame({
       label: DominoI18n.text(tr('new'), prefs.language),
       optionsLabel: DominoI18n.text('New game options', prefs.language),
-      confirmStart: DominoResults.unfinished(state)
+      confirmStart: needsNewGameConfirmation()
     });
     setToolbarLabel('help-button', prefs.language === 'pl' ? 'Jak grać?' : DominoI18n.text('How to play', prefs.language));
     setToolbarLabel('settings-button', tr('settings'));
@@ -918,47 +907,41 @@ import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=0.85.2';
       render(); schedule();
     };
   }
-  $('opening-doubles-only').onchange=e=>{prefs.openingDoublesOnly=e.target.checked;state.settings.openingDoublesOnly=prefs.openingDoublesOnly;render();};
-  $('difficulty').onchange=e=>{prefs.aiDifficulty=e.target.value;state.settings.aiDifficulty=prefs.aiDifficulty;render();};
-  $('require-declaration').onchange=e=>{prefs.requireDeclaration=!e.target.checked;state.settings.requireDeclaration=prefs.requireDeclaration;declaredMove=null;render();};
-  $('declaration-penalty').onchange=e=>{prefs.declarationPenalty=e.target.value;state.settings.declarationPenalty=prefs.declarationPenalty;render();};
-  $('must-draw').onchange=e=>{prefs.mustDraw=e.target.checked;state.settings.mustDraw=prefs.mustDraw;render();};
-  function matchSettings() {
+  function matchSettings(options) {
     return {
-      roundStarter: prefs.starter, mustDraw: prefs.mustDraw,
-      requireDeclaration: prefs.requireDeclaration, aiDifficulty: prefs.aiDifficulty,
-      declarationPenalty: prefs.declarationPenalty, openingDoublesOnly: prefs.openingDoublesOnly
+      roundStarter: options.starter, mustDraw: options.mustDraw,
+      requireDeclaration: options.requireDeclaration, aiDifficulty: options.aiDifficulty,
+      declarationPenalty: options.declarationPenalty, openingDoublesOnly: options.openingDoublesOnly
     };
   }
   $('continue').onclick = () => {
     clearTimeout(timer);
     if (state.matchWinner === null) G.nextRound(state);
     else {
-      if (DominoResults.seriesWinner(series) !== -1) {
-        series = DominoResults.startSeries(series.target, series.preferredTarget);
-      }
+      const seriesEnded = DominoResults.seriesWinner(series) !== -1;
       state = G.nextMatch(state);
-      Object.assign(state.settings, matchSettings());
+      if (!series.target || seriesEnded) Object.assign(state.settings, matchSettings(prefs));
+      if (seriesEnded) series = DominoResults.startSeries(series.target, series.preferredTarget);
       undoHistory = DominoUndo.create(state);
     }
     selected = null; declaredMove = null; render(); schedule();
   };
   const showNewGameDialog = GamesChestNewGameDialog.mount($('confirm'), { sharedWindow: true });
-  function replaceMatch(target) {
+  function replaceMatch(target, nextPrefs = prefs) {
     const nextSeries = DominoResults.startSeries(target, series.preferredTarget);
     let replacement;
     try {
       replacement = DominoResults.replace(state, stats,
-        starter => G.create(Math.random, starter, matchSettings()),
+        starter => G.create(Math.random, starter, matchSettings(nextPrefs)),
         (nextState, nextStats) => localStorage.setItem(key, JSON.stringify({
-          version: 1, state: nextState, prefs, stats: nextStats,
+          version: 1, state: nextState, prefs: nextPrefs, stats: nextStats,
           undoHistory: DominoUndo.create(nextState), series: nextSeries
         })));
     } catch {
       storageProblem = true;
       return false;
     }
-    state = replacement.state; stats = replacement.stats; series = nextSeries;
+    state = replacement.state; stats = replacement.stats; series = nextSeries; prefs = nextPrefs;
     undoHistory = DominoUndo.create(state);
     selected = null; declaredMove = null;
     $('confirm').close(); render(); schedule();
@@ -968,8 +951,12 @@ import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=0.85.2';
     $('new-game-error').textContent = tr('storage');
     $('new-game-error').hidden = false;
   }
+  function needsNewGameConfirmation() {
+    return DominoResults.unfinished(state) ||
+      (series.lastMatchId !== null && DominoResults.seriesWinner(series) === -1);
+  }
   function startLastGame(opener) {
-    if (DominoResults.unfinished(state)) {
+    if (needsNewGameConfirmation()) {
       openNewGame(opener, false);
     } else if (!replaceMatch(series.target)) {
       openNewGame(opener, false);
@@ -978,14 +965,53 @@ import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=0.85.2';
   }
   const gameModes = $('new-game-modes');
   const gameTabs = [$('new-game-single'), $('new-game-series')];
+  const singlePanel = $('new-game-single-panel');
   const seriesPanel = $('new-game-series-panel');
+  const gameRules = $('new-game-rules');
   const seriesTarget = $('new-game-series-target');
   const seriesTargetValue = $('new-game-series-value');
+  function updateDeclarationFields() {
+    const manual = !$('require-declaration').checked;
+    $('declaration-penalty').disabled = !manual;
+    $('penalty-note').hidden = !manual || $('declaration-penalty').value !== 'five';
+    $('declaration-note').textContent = prefs.language === 'pl' ? (manual ? 'Wyłączone: meldujesz sam przed dołożeniem. Po zapomnianym meldunku zobaczysz informację o utraconych punktach. Błędny meldunek liczy się po wyłożeniu kości; licznik zeruje się w nowej partii.' : 'Włączone: punkty naliczają się automatycznie, bez meldowania i bez kar za błędne meldunki. Dobry wybór na początek.') : (manual ? 'Off: declare before placing a tile. A reminder after the move shows any points lost. False declarations count after placement; the counter resets in a new game.' : 'On: points are awarded automatically, with no declarations or false declaration penalties. A good choice for beginners.');
+    DominoI18n.apply($('declaration-note'), prefs.language);
+  }
+  $('require-declaration').onchange = $('declaration-penalty').onchange = updateDeclarationFields;
+  function fillNewGameRules() {
+    const text = source => DominoI18n.text(source, prefs.language);
+    $('new-game-computer').textContent = text('Computer');
+    $('new-game-rules-title').textContent = text('Game rules');
+    $('starter').value = prefs.starter;
+    $('difficulty-label').textContent = prefs.language === 'pl' ? 'Poziom komputera' : 'Computer skill';
+    $('difficulty').value = prefs.aiDifficulty;
+    for (const [value,pl,en] of [['easy','Początkujący','Beginner'],['medium','Średni','Intermediate'],['hard','Zaawansowany','Advanced'],['expert','Ekspert','Expert'],['grandmaster','Arcymistrz','Grandmaster']]) $('difficulty').querySelector(`[value="${value}"]`).textContent = prefs.language === 'pl' ? pl : en;
+    $('require-declaration').checked = !prefs.requireDeclaration;
+    $('declaration-label').textContent = prefs.language === 'pl' ? 'Automatyczne meldowanie' : 'Automatic declarations';
+    $('penalty-label').textContent = prefs.language === 'pl' ? 'Kara za błędny meldunek' : 'False declaration penalty';
+    $('declaration-penalty').value = prefs.declarationPenalty;
+    for (const [value,pl,en] of [['none','Bez kary','No penalty'],['five','Odejmij 5 punktów','Deduct 5 points'],['three','3 błędy = przegrana partia','3 errors = game lost']]) $('declaration-penalty').querySelector(`[value="${value}"]`).textContent = prefs.language === 'pl' ? pl : en;
+    $('penalty-note').textContent = DominoI18n.text('After the penalty, your score cannot be lower than 0.',prefs.language);
+    $('must-draw').checked = prefs.mustDraw;
+    $('must-draw-label').textContent = prefs.language === 'pl' ? 'Obowiązkowe dobieranie' : 'Mandatory drawing';
+    $('must-draw-note').textContent = prefs.language === 'pl' ? 'Przy braku ruchu musisz dobrać do 2 kości. Wyłączenie pozwala spasować bez dobierania.' : 'Without a move, draw up to 2 tiles. Turn off to allow passing without drawing.';
+    $('opening-doubles-only').checked = prefs.openingDoublesOnly;
+    $('opening-rule-label').textContent = prefs.language === 'pl' ? 'Otwarcie punktuje tylko dubletem (5–5)' : 'Opening scores only with a double (5–5)';
+    updateDeclarationFields();
+    const copy = settingsDialogStrings[prefs.language] || settingsDialogStrings.en;
+    for (const button of gameRules.querySelectorAll('.setting-info')) {
+      const label = button.closest('.setting-item').querySelector('.setting-name').textContent;
+      button.setAttribute('aria-label', copy.about + text(label));
+      button.removeAttribute('aria-labelledby');
+    }
+  }
   function showSeriesTarget() {
     seriesTargetValue.value = new Intl.NumberFormat(prefs.language).format(Number(seriesTarget.value));
   }
   function showGameMode(seriesSelected) {
-    $('new-game-single-panel').hidden = seriesSelected;
+    const panel = seriesSelected ? seriesPanel : singlePanel;
+    if (gameRules.parentElement !== panel) panel.append(gameRules);
+    singlePanel.hidden = seriesSelected;
     seriesPanel.hidden = !seriesSelected;
     seriesTarget.disabled = !seriesSelected || gameModes.hidden;
     for (const [index, tab] of gameTabs.entries()) {
@@ -1013,6 +1039,8 @@ import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=0.85.2';
     seriesTarget.value = String(series.preferredTarget);
     showSeriesTarget();
     showGameMode(Boolean(series.target));
+    singlePanel.scrollTop = seriesPanel.scrollTop = 0;
+    if (chooseMode) fillNewGameRules();
 
     const text = source => DominoI18n.text(source, prefs.language);
     $('confirm-title').textContent = prefs.language === 'pl' ? 'Nowa gra' : text('New game');
@@ -1034,7 +1062,15 @@ import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=0.85.2';
   $('confirm-new').onclick = () => {
     if (!$('confirm').open) return;
     const target = gameModes.hidden ? series.target : seriesPanel.hidden ? 0 : Number(seriesTarget.value);
-    if (!replaceMatch(target)) showNewGameError();
+    if (!replaceMatch(target, gameModes.hidden ? prefs : {
+      ...prefs,
+      starter: $('starter').value,
+      mustDraw: $('must-draw').checked,
+      openingDoublesOnly: $('opening-doubles-only').checked,
+      requireDeclaration: !$('require-declaration').checked,
+      declarationPenalty: $('declaration-penalty').value,
+      aiDifficulty: $('difficulty').value
+    })) showNewGameError();
   };
   DominoHelp.mount({
     opener: $('help-button'), getLanguage: () => prefs.language,
@@ -1048,7 +1084,8 @@ import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=0.85.2';
     onOpen: () => clearTimeout(timer),
     bindInfo: false,
   });
-  for (const button of settings.querySelectorAll('.setting-info')) {
+  for (const button of document.querySelectorAll('#settings .setting-info, #new-game-rules .setting-info')) {
+    const dialog = button.closest('dialog');
     const description = $(button.getAttribute('aria-controls'));
     let pinned = false;
     function expand(open) {
@@ -1065,12 +1102,9 @@ import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=0.85.2';
       pinned = !pinned;
       expand(pinned);
     };
-    settings.addEventListener('keydown', event => {
+    dialog.addEventListener('close', () => { pinned = false; expand(false); });
+    dialog.addEventListener('keydown', event => {
       if (event.key !== 'Escape' || description.hidden) return;
-      pinned = false;
-      expand(false);
-    });
-    settings.addEventListener('close', () => {
       pinned = false;
       expand(false);
     });
@@ -1173,7 +1207,6 @@ import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=0.85.2';
   $('large').onchange=e=>{prefs.large=e.target.checked;render();};
   $('history-toggle').onchange=e=>{prefs.history=e.target.checked;render();};
   $('progress-toggle').onchange=e=>{prefs.progress=e.target.checked;render();};
-  $('starter').onchange=e=>{prefs.starter=e.target.value;save();};
   function changeBoardZoom(value) {
     const old=boardZoom;boardZoom=Math.max(1,Math.min(2,Math.round(value*10)/10));
     const previous=viewZoom;
