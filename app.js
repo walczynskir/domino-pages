@@ -980,14 +980,15 @@ import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=0.85.2';
     ['expert', 'Ekspert', 'Expert'],
     ['grandmaster', 'Arcymistrz', 'Grandmaster']
   ];
+  const penaltyChoices = $('declaration-penalty');
   function updateDeclarationFields() {
     const manual = !$('require-declaration').checked;
-    $('declaration-penalty').disabled = !manual;
-    $('penalty-note').hidden = !manual || $('declaration-penalty').value !== 'five';
+    penaltyChoices.disabled = !manual;
+    $('penalty-note').hidden = !manual || penaltyChoices.querySelector('input:checked').value !== 'five';
     $('declaration-note').textContent = prefs.language === 'pl' ? (manual ? 'Wyłączone: meldujesz sam przed dołożeniem. Po zapomnianym meldunku zobaczysz informację o utraconych punktach. Błędny meldunek liczy się po wyłożeniu kości; licznik zeruje się w nowej partii.' : 'Włączone: punkty naliczają się automatycznie, bez meldowania i bez kar za błędne meldunki. Dobry wybór na początek.') : (manual ? 'Off: declare before placing a tile. A reminder after the move shows any points lost. False declarations count after placement; the counter resets in a new game.' : 'On: points are awarded automatically, with no declarations or false declaration penalties. A good choice for beginners.');
     DominoI18n.apply($('declaration-note'), prefs.language);
   }
-  $('require-declaration').onchange = $('declaration-penalty').onchange = updateDeclarationFields;
+  $('require-declaration').onchange = penaltyChoices.onchange = updateDeclarationFields;
   function fillNewGameRules() {
     const text = source => DominoI18n.text(source, prefs.language);
     $('new-game-rules-title').textContent = text('Game rules');
@@ -1005,8 +1006,12 @@ import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=0.85.2';
     $('require-declaration').checked = !prefs.requireDeclaration;
     $('declaration-label').textContent = prefs.language === 'pl' ? 'Automatyczne meldowanie' : 'Automatic declarations';
     $('penalty-label').textContent = prefs.language === 'pl' ? 'Kara za błędny meldunek' : 'False declaration penalty';
-    $('declaration-penalty').value = prefs.declarationPenalty;
-    for (const [value,pl,en] of [['none','Bez kary','No penalty'],['five','Odejmij 5 punktów','Deduct 5 points'],['three','3 błędy = przegrana partia','3 errors = game lost']]) $('declaration-penalty').querySelector(`[value="${value}"]`).textContent = prefs.language === 'pl' ? pl : en;
+    const penalty = ['none','five','three'].includes(prefs.declarationPenalty) ? prefs.declarationPenalty : 'three';
+    for (const [value, pl, en] of [['none','Bez kary','No penalty'], ['five','Odejmij 5 punktów','Deduct 5 points'], ['three','3 błędy = przegrana partia','3 errors = game lost']]) {
+      const option = penaltyChoices.querySelector(`[value="${value}"]`);
+      option.checked = value === penalty;
+      option.nextElementSibling.textContent = prefs.language === 'pl' ? pl : en;
+    }
     $('penalty-note').textContent = DominoI18n.text('After the penalty, your score cannot be lower than 0.',prefs.language);
     $('must-draw').checked = prefs.mustDraw;
     $('must-draw-label').textContent = prefs.language === 'pl' ? 'Obowiązkowe dobieranie' : 'Mandatory drawing';
@@ -1083,7 +1088,7 @@ import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=0.85.2';
       mustDraw: $('must-draw').checked,
       openingDoublesOnly: $('opening-doubles-only').checked,
       requireDeclaration: !$('require-declaration').checked,
-      declarationPenalty: $('declaration-penalty').value,
+      declarationPenalty: penaltyChoices.querySelector('input:checked').value,
       aiDifficulty: difficulty.value
     })) showNewGameError();
   };
