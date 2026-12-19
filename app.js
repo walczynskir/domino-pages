@@ -968,9 +968,11 @@ import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=0.85.2';
   const singlePanel = $('new-game-single-panel');
   const seriesPanel = $('new-game-series-panel');
   const gameRules = $('new-game-rules');
-  const seriesTarget = $('new-game-series-target');
-  const seriesTargetValue = $('new-game-series-value');
-  const difficulty = $('difficulty');
+  const seriesTarget = GamesChestLevelSlider.mount($('series-goal'), {
+    id: 'new-game-series-target', outputId: 'new-game-series-value', min: 2
+  });
+  const levelHelp = $('computer-level').querySelector('ul');
+  const difficulty = GamesChestLevelSlider.mount($('computer-level'), { id: 'difficulty' });
   const computerLevels = [
     ['easy', 'Początkujący', 'Beginner'],
     ['medium', 'Średni', 'Intermediate'],
@@ -978,13 +980,6 @@ import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=0.85.2';
     ['expert', 'Ekspert', 'Expert'],
     ['grandmaster', 'Arcymistrz', 'Grandmaster']
   ];
-  function showDifficulty() {
-    const [, pl, en] = computerLevels[difficulty.valueAsNumber - 1];
-    const label = prefs.language === 'pl' ? pl : DominoI18n.text(en, prefs.language);
-    $('difficulty-value').value = label;
-    difficulty.setAttribute('aria-valuetext', label);
-  }
-  difficulty.addEventListener('input', showDifficulty);
   function updateDeclarationFields() {
     const manual = !$('require-declaration').checked;
     $('declaration-penalty').disabled = !manual;
@@ -995,13 +990,16 @@ import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=0.85.2';
   $('require-declaration').onchange = $('declaration-penalty').onchange = updateDeclarationFields;
   function fillNewGameRules() {
     const text = source => DominoI18n.text(source, prefs.language);
-    $('new-game-computer').textContent = text('Computer');
     $('new-game-rules-title').textContent = text('Game rules');
     $('starter').value = prefs.starter;
-    $('difficulty-label').textContent = prefs.language === 'pl' ? 'Poziom komputera' : 'Computer skill';
-    const levelIndex = computerLevels.findIndex(([key]) => key === prefs.aiDifficulty);
-    difficulty.valueAsNumber = levelIndex < 0 ? 2 : levelIndex + 1;
-    showDifficulty();
+    const levels = computerLevels.map(([value, pl, en]) => ({
+      value, label: prefs.language === 'pl' ? pl : text(en)
+    }));
+    difficulty.set({
+      label: prefs.language === 'pl' ? 'Poziom komputera' : text('Computer skill'),
+      value: levels.some(level => level.value === prefs.aiDifficulty) ? prefs.aiDifficulty : 'medium',
+      levels, help: levelHelp, helpLabel: text('Information')
+    });
     $('require-declaration').checked = !prefs.requireDeclaration;
     $('declaration-label').textContent = prefs.language === 'pl' ? 'Automatyczne meldowanie' : 'Automatic declarations';
     $('penalty-label').textContent = prefs.language === 'pl' ? 'Kara za błędny meldunek' : 'False declaration penalty';
@@ -1021,15 +1019,12 @@ import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=0.85.2';
       button.removeAttribute('aria-labelledby');
     }
   }
-  function showSeriesTarget() {
-    seriesTargetValue.value = new Intl.NumberFormat(prefs.language).format(Number(seriesTarget.value));
-  }
   function showGameMode(seriesSelected) {
     const panel = seriesSelected ? seriesPanel : singlePanel;
     if (gameRules.parentElement !== panel) panel.append(gameRules);
     singlePanel.hidden = seriesSelected;
     seriesPanel.hidden = !seriesSelected;
-    seriesTarget.disabled = !seriesSelected || gameModes.hidden;
+    seriesTarget.input.disabled = !seriesSelected || gameModes.hidden;
     for (const [index, tab] of gameTabs.entries()) {
       const selected = Boolean(index) === seriesSelected;
       tab.setAttribute('aria-selected', String(selected));
@@ -1046,14 +1041,16 @@ import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=0.85.2';
       gameTabs[destination].focus();
     };
   }
-  seriesTarget.addEventListener('input', showSeriesTarget);
   function openNewGame(opener, chooseMode) {
     clearTimeout(timer);
     $('new-game-error').hidden = true;
     gameModes.hidden = !chooseMode;
     $('confirm').toggleAttribute('data-gc-dialog-fixed-height', chooseMode);
-    seriesTarget.value = String(series.preferredTarget);
-    showSeriesTarget();
+    const numbers = new Intl.NumberFormat(prefs.language);
+    seriesTarget.set({
+      label: DominoI18n.text('Wins needed', prefs.language), value: series.preferredTarget,
+      levels: Array.from({ length: 8 }, (_, i) => ({ value: i + 2, label: numbers.format(i + 2) }))
+    });
     showGameMode(Boolean(series.target));
     singlePanel.scrollTop = seriesPanel.scrollTop = 0;
     if (chooseMode) fillNewGameRules();
@@ -1077,7 +1074,7 @@ import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=0.85.2';
   $('confirm').addEventListener('close', schedule);
   $('confirm-new').onclick = () => {
     if (!$('confirm').open) return;
-    const target = gameModes.hidden ? series.target : seriesPanel.hidden ? 0 : Number(seriesTarget.value);
+    const target = gameModes.hidden ? series.target : seriesPanel.hidden ? 0 : seriesTarget.value;
     if (!replaceMatch(target, gameModes.hidden ? prefs : {
       ...prefs,
       starter: $('starter').value,
@@ -1085,7 +1082,7 @@ import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=0.85.2';
       openingDoublesOnly: $('opening-doubles-only').checked,
       requireDeclaration: !$('require-declaration').checked,
       declarationPenalty: $('declaration-penalty').value,
-      aiDifficulty: computerLevels[difficulty.valueAsNumber - 1][0]
+      aiDifficulty: difficulty.value
     })) showNewGameError();
   };
   DominoHelp.mount({

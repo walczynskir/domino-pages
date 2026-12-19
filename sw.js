@@ -1,5 +1,5 @@
 const cachePrefix = 'domino-offline-';
-const cacheName = cachePrefix + '1.31.1';
+const cacheName = cachePrefix + '1.31.2';
 const scope = self.registration.scope;
 const assetNames = [
   'progress.css', 'progress-backup.js', 'preferences-strings.js',
@@ -69,6 +69,8 @@ const assetNames = [
   "vendor/games-chest-ui/game-toolbar.css",
   "vendor/games-chest-ui/game-toolbar.js",
   "vendor/games-chest-ui/contrast-control.css",
+  "vendor/games-chest-ui/level-slider.css",
+  "vendor/games-chest-ui/level-slider.js",
   "vendor/games-chest-ui/new-game-dialog.css",
   "vendor/games-chest-ui/new-game-dialog.js",
   "vendor/games-chest-ui/dialog-buttons.css",
