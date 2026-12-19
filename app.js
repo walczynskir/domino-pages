@@ -991,7 +991,9 @@ import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=0.85.2';
   function fillNewGameRules() {
     const text = source => DominoI18n.text(source, prefs.language);
     $('new-game-rules-title').textContent = text('Game rules');
-    $('starter').value = prefs.starter;
+    for (const option of $('starter').querySelectorAll('input')) {
+      option.checked = option.value === prefs.starter;
+    }
     const levels = computerLevels.map(([value, pl, en]) => ({
       value, label: prefs.language === 'pl' ? pl : text(en)
     }));
@@ -1077,7 +1079,7 @@ import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=0.85.2';
     const target = gameModes.hidden ? series.target : seriesPanel.hidden ? 0 : seriesTarget.value;
     if (!replaceMatch(target, gameModes.hidden ? prefs : {
       ...prefs,
-      starter: $('starter').value,
+      starter: $('starter').querySelector('input:checked').value,
       mustDraw: $('must-draw').checked,
       openingDoublesOnly: $('opening-doubles-only').checked,
       requireDeclaration: !$('require-declaration').checked,
