@@ -970,6 +970,21 @@ import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=0.85.2';
   const gameRules = $('new-game-rules');
   const seriesTarget = $('new-game-series-target');
   const seriesTargetValue = $('new-game-series-value');
+  const difficulty = $('difficulty');
+  const computerLevels = [
+    ['easy', 'Początkujący', 'Beginner'],
+    ['medium', 'Średni', 'Intermediate'],
+    ['hard', 'Zaawansowany', 'Advanced'],
+    ['expert', 'Ekspert', 'Expert'],
+    ['grandmaster', 'Arcymistrz', 'Grandmaster']
+  ];
+  function showDifficulty() {
+    const [, pl, en] = computerLevels[difficulty.valueAsNumber - 1];
+    const label = prefs.language === 'pl' ? pl : DominoI18n.text(en, prefs.language);
+    $('difficulty-value').value = label;
+    difficulty.setAttribute('aria-valuetext', label);
+  }
+  difficulty.addEventListener('input', showDifficulty);
   function updateDeclarationFields() {
     const manual = !$('require-declaration').checked;
     $('declaration-penalty').disabled = !manual;
@@ -984,8 +999,9 @@ import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=0.85.2';
     $('new-game-rules-title').textContent = text('Game rules');
     $('starter').value = prefs.starter;
     $('difficulty-label').textContent = prefs.language === 'pl' ? 'Poziom komputera' : 'Computer skill';
-    $('difficulty').value = prefs.aiDifficulty;
-    for (const [value,pl,en] of [['easy','Początkujący','Beginner'],['medium','Średni','Intermediate'],['hard','Zaawansowany','Advanced'],['expert','Ekspert','Expert'],['grandmaster','Arcymistrz','Grandmaster']]) $('difficulty').querySelector(`[value="${value}"]`).textContent = prefs.language === 'pl' ? pl : en;
+    const levelIndex = computerLevels.findIndex(([key]) => key === prefs.aiDifficulty);
+    difficulty.valueAsNumber = levelIndex < 0 ? 2 : levelIndex + 1;
+    showDifficulty();
     $('require-declaration').checked = !prefs.requireDeclaration;
     $('declaration-label').textContent = prefs.language === 'pl' ? 'Automatyczne meldowanie' : 'Automatic declarations';
     $('penalty-label').textContent = prefs.language === 'pl' ? 'Kara za błędny meldunek' : 'False declaration penalty';
@@ -1069,7 +1085,7 @@ import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=0.85.2';
       openingDoublesOnly: $('opening-doubles-only').checked,
       requireDeclaration: !$('require-declaration').checked,
       declarationPenalty: $('declaration-penalty').value,
-      aiDifficulty: $('difficulty').value
+      aiDifficulty: computerLevels[difficulty.valueAsNumber - 1][0]
     })) showNewGameError();
   };
   DominoHelp.mount({

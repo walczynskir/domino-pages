@@ -44,14 +44,15 @@
   align-items: center;
   gap: 0 8px;
 }
-#new-game-series-target {
-  grid-column: 1 / -1;
+#new-game-series-target { grid-column: 1 / -1; }
+#difficulty-value { display: block; font-weight: 600; overflow-wrap: anywhere; }
+:is(#new-game-series-target, #difficulty) {
   inline-size: 100%;
   min-block-size: 44px;
   margin: 0;
   accent-color: var(--palette-primary-bg, var(--accent));
 }
-#new-game-series-target:focus-visible {
+:is(#new-game-series-target, #difficulty):focus-visible {
   outline: 2px solid var(--palette-ink, var(--ink));
   outline-offset: -2px;
 }

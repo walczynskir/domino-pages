@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="vendor/games-chest-ui/new-game-dialog.css?v=0.58.1">
 <link rel="stylesheet" href="vendor/games-chest-ui/new-game-button.css?v=0.26.1">
 <link rel="stylesheet" href="vendor/games-chest-ui/game-toolbar.css?v=0.25.1">
-<link rel="stylesheet" href="vendor/games-chest-ui/shared-settings.css?v=0.74.0"><link rel="stylesheet" href="settings.css?v=1.31.0">
+<link rel="stylesheet" href="vendor/games-chest-ui/shared-settings.css?v=0.74.0"><link rel="stylesheet" href="settings.css?v=1.31.1">
 <link rel="stylesheet" href="progress.css?v=1.22.0">
 <link rel="stylesheet" href="vendor/games-chest-ui/shared-footer.css?v=0.56.1">
 <script defer src="vendor/games-chest-ui/shared-footer.js?v=0.38.1"></script>
@@ -83,7 +83,7 @@
   </section>
   <div class="footer-details">
     <a id="credits-link" href="credits.html" data-footer-copy="credits" translate="no">Autorzy i licencje</a>
-    <span id="footer-version" translate="no">v1.31.0</span>
+    <span id="footer-version" translate="no">v1.31.1</span>
     <span id="save-note" role="status" translate="no"></span>
   </div>
 </footer>
@@ -127,7 +127,7 @@
         <div id="new-game-single-panel" role="tabpanel" aria-labelledby="new-game-single" data-gc-dialog-scroll>
           <div id="new-game-rules">
           <fieldset class="settings-section"><legend id="new-game-computer"></legend>
-            <div class="setting-item"><div class="setting-row"><label for="difficulty"><span class="setting-caption"><span class="setting-name" id="difficulty-label"></span></span></label><button class="setting-info gc-dialog-button" type="button" aria-expanded="false" aria-controls="difficulty-note" aria-labelledby="difficulty-label" title="Information">ⓘ</button></div><div class="setting-select"><select id="difficulty"><option value="easy"></option><option value="medium"></option><option value="hard"></option><option value="expert"></option><option value="grandmaster"></option></select></div><div id="difficulty-note" class="setting-description small muted" hidden><ul><li>Beginner: picks a random legal move.</li><li>Intermediate: favors scoring moves but sometimes picks a weaker one.</li><li>Advanced: maximizes immediate points and favors higher-pip tiles when tied.</li><li>Expert: estimates the opponent’s hand from visible tiles, draws and passes, then checks a reply and a counter.</li><li>Grandmaster: samples more possible hands and searches deeper when no tiles can be drawn.</li></ul></div></div>
+            <div class="setting-item"><div class="setting-row"><label for="difficulty"><span class="setting-caption"><span class="setting-name" id="difficulty-label"></span></span></label><button class="setting-info gc-dialog-button" type="button" aria-expanded="false" aria-controls="difficulty-note" aria-labelledby="difficulty-label" title="Information">ⓘ</button></div><output id="difficulty-value" for="difficulty" aria-hidden="true" translate="no"></output><input id="difficulty" type="range" min="1" max="5" step="1" value="2"><div id="difficulty-note" class="setting-description small muted" hidden><ul><li>Beginner: picks a random legal move.</li><li>Intermediate: favors scoring moves but sometimes picks a weaker one.</li><li>Advanced: maximizes immediate points and favors higher-pip tiles when tied.</li><li>Expert: estimates the opponent’s hand from visible tiles, draws and passes, then checks a reply and a counter.</li><li>Grandmaster: samples more possible hands and searches deeper when no tiles can be drawn.</li></ul></div></div>
           </fieldset><fieldset class="settings-section"><legend id="new-game-rules-title"></legend>
             <div class="setting-item"><div class="setting-row"><label for="starter"><span class="setting-caption"><span class="setting-name" id="starter-label"></span></span></label><button class="setting-info gc-dialog-button" type="button" aria-expanded="false" aria-controls="starter-description" aria-labelledby="starter-label" title="Information">ⓘ</button></div><div class="setting-select"><select id="starter"><option value="alternate" id="alternate-option"></option><option value="winner" id="winner-option"></option></select></div><div id="starter-description" class="setting-description small muted" hidden><p id="setting-note"></p><p id="tie-note"></p></div></div>
             <div class="setting-item"><div class="setting-row"><label for="must-draw"><input type="checkbox" id="must-draw"><span class="setting-caption"><span class="setting-name" id="must-draw-label"></span></span></label><button class="setting-info gc-dialog-button" type="button" aria-expanded="false" aria-controls="must-draw-note" aria-labelledby="must-draw-label" title="Information">ⓘ</button></div><div id="must-draw-note" class="setting-description small muted" hidden></div></div>
@@ -155,7 +155,7 @@
 <script src="settings-strings.js?v=1.9.0"></script><script src="vendor/games-chest-ui/shared-preferences.js"></script><script src="vendor/games-chest-ui/shared-progress-backup.js"></script><script src="progress-backup.js?v=1.18.0"></script><script src="preferences-strings.js?v=1.10.0"></script><script src="vendor/games-chest-ui/statistics-reset.js?v=0.67.2"></script><script src="vendor/games-chest-ui/new-game-button.js?v=0.11.0"></script>
 <script src="vendor/games-chest-ui/game-toolbar.js?v=0.12.1"></script>
 <script src="vendor/games-chest-ui/new-game-dialog.js?v=0.40.0"></script>
-<script type="module" src="app.js?v=1.31.0"></script>
+<script type="module" src="app.js?v=1.31.1"></script>
 <script>
   if (window === window.top && "serviceWorker" in navigator) {
     navigator.serviceWorker.register("./sw.js").catch(error => console.warn("Offline setup failed", error));
