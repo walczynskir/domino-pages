@@ -1,3 +1,4 @@
+import { bindGamePageFullscreen } from './vendor/games-chest-ui/game-page.js?v=0.99.0';
 import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?v=0.58.2';
 import { mountHistoryPanel } from './vendor/games-chest-ui/history-panel.js?v=0.78.2';
 import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=0.85.2';
@@ -1143,7 +1144,6 @@ import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=0.85.2';
     if (document.body.classList.contains('table-only') === open) return;
     if (open) gameScrollY = window.scrollY;
     document.body.classList.toggle('table-only', open);
-    document.body.toggleAttribute('data-gc-page-fullscreen', open);
     fullscreenButton.setAttribute('aria-pressed', String(open));
     const label = open ? 'Exit full screen' : 'Full screen';
     fullscreenButton.setAttribute('aria-label', label);
@@ -1155,28 +1155,12 @@ import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=0.85.2';
     window.scrollTo(0, open ? 0 : gameScrollY);
     fitToolbar();
   }
-  async function exitTableOnly() {
-    if (document.fullscreenElement === document.documentElement) {
-      try { await document.exitFullscreen(); } catch { /* Keep the in-page exit available. */ }
-    }
-    tableOnly(false);
-  }
-  fullscreenButton.onclick = async () => {
-    if (document.body.classList.contains('table-only')) return exitTableOnly();
-    tableOnly(true);
-    if (matchMedia('(display-mode: standalone)').matches || navigator.standalone === true) return;
-    try {
-      await document.documentElement.requestFullscreen?.();
-    } catch { /* The expanded layout also works in an ordinary browser tab. */ }
-  };
-  document.addEventListener('fullscreenchange', () => {
-    if (!document.fullscreenElement) tableOnly(false);
-  });
+  bindGamePageFullscreen(document.body, { onChange: tableOnly });
   document.addEventListener('keydown', event => {
     if (event.key !== 'Escape' || event.defaultPrevented || document.fullscreenElement ||
         !document.body.classList.contains('table-only') || document.querySelector('dialog[open]')) return;
     event.preventDefault();
-    exitTableOnly();
+    fullscreenButton.click();
     GamesChestToolbar.focus(fullscreenButton);
   });
   $('language').onchange=e=>{prefs.language=e.target.value;render();};
