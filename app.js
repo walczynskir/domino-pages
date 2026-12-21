@@ -1,5 +1,5 @@
 import { bindGamePageFullscreen } from './vendor/games-chest-ui/game-page.js?v=0.99.0';
-import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?v=0.58.2';
+import { bindSettingsInfo, mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?v=0.58.2';
 import { mountHistoryPanel } from './vendor/games-chest-ui/history-panel.js?v=0.78.2';
 import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=0.85.2';
 (() => {
@@ -1098,38 +1098,14 @@ import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=0.85.2';
     onOpen: () => clearTimeout(timer), onClose: schedule,
   });
   const settings = $('settings');
+  bindSettingsInfo(settings, { previewOnHover: true });
   const gameSettings = mountSettingsDialog($('settings'), {
     sharedWindow: true,
     opener: $('settings-button'),
     restoreFocus: () => GamesChestToolbar.focus($('settings-button')),
     onOpen: () => clearTimeout(timer),
-    bindInfo: false,
   });
-  for (const button of document.querySelectorAll('#settings .setting-info, #new-game-rules .setting-info')) {
-    const dialog = button.closest('dialog');
-    const description = $(button.getAttribute('aria-controls'));
-    let pinned = false;
-    function expand(open) {
-      button.setAttribute('aria-expanded', String(open));
-      description.hidden = !open;
-    }
-    button.addEventListener('pointerenter', event => {
-      if (event.pointerType === 'mouse') expand(true);
-    });
-    button.closest('.setting-item').addEventListener('pointerleave', event => {
-      if (event.pointerType === 'mouse' && !pinned) expand(false);
-    });
-    button.onclick = () => {
-      pinned = !pinned;
-      expand(pinned);
-    };
-    dialog.addEventListener('close', () => { pinned = false; expand(false); });
-    dialog.addEventListener('keydown', event => {
-      if (event.key !== 'Escape' || description.hidden) return;
-      pinned = false;
-      expand(false);
-    });
-  }
+  bindSettingsInfo(gameRules, { previewOnHover: true });
   settings.addEventListener('close', () => {
     if (!settings.open) { backupRead++; schedule(); }
   });
