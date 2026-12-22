@@ -1098,14 +1098,14 @@ import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=0.85.2';
     onOpen: () => clearTimeout(timer), onClose: schedule,
   });
   const settings = $('settings');
-  bindSettingsInfo(settings, { previewOnHover: true });
+  bindSettingsInfo(settings);
   const gameSettings = mountSettingsDialog($('settings'), {
     sharedWindow: true,
     opener: $('settings-button'),
     restoreFocus: () => GamesChestToolbar.focus($('settings-button')),
     onOpen: () => clearTimeout(timer),
   });
-  bindSettingsInfo(gameRules, { previewOnHover: true });
+  bindSettingsInfo(gameRules);
   settings.addEventListener('close', () => {
     if (!settings.open) { backupRead++; schedule(); }
   });
