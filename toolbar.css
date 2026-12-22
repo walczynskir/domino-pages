@@ -265,6 +265,9 @@ body.table-only.landscape-controls .game .play-dock {
   align-content: safe center;
   overflow: auto;
 }
+body.table-only.landscape-controls .game .play-dock .hand-title {
+  justify-content: center;
+}
 
 @media (orientation: landscape) and (max-height: 560px) {
   body.table-only .game .play-dock:has(#continue[hidden]) {
