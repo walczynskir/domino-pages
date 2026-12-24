@@ -841,7 +841,7 @@ import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=1.18.4-7a
     const sidebar = document.body.classList.contains('table-only') &&
       matchMedia('(orientation: landscape) and (min-width: 568px) and (max-height: 560px)').matches;
     const portrait = document.body.classList.contains('table-only') &&
-      matchMedia('(orientation: portrait) and (max-width: 640px)').matches;
+      matchMedia('(orientation: portrait)').matches;
     const portraitChanged = document.body.classList.contains('portrait-controls') !== portrait;
     const landscapeChanged = document.body.classList.contains('landscape-controls') !== sidebar;
     document.body.classList.toggle('landscape-controls', sidebar);

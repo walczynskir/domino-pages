@@ -160,7 +160,7 @@ body.table-only:not(.landscape-controls) {
     min-height: 0;
   }
 }
-@media (orientation: portrait) and (max-width: 640px) {
+@media (orientation: portrait) {
   body.table-only .board-frame {
     flex: none;
   }
@@ -213,23 +213,25 @@ body.table-only.portrait-controls #opponent-hand .half {
 body.table-only.portrait-controls .game .pool-tray {
   margin-block: 4px;
 }
-body.table-only.portrait-controls .game #pool-tiles {
-  grid-template-columns: repeat(14, minmax(0, 18px)) 36px;
-  min-height: 40px;
-}
-body.table-only.portrait-controls .game .pool-back:not(.reserved) {
-  width: 18px;
-  min-width: 18px;
-  height: 36px;
-}
-body.table-only.portrait-controls .game .reserved-stack,
-body.table-only.portrait-controls .game .pool-back.reserved {
-  width: 36px;
-  min-width: 36px;
-}
-body.table-only.portrait-controls .game .pool-back.reserved {
-  height: 18px;
-  flex-basis: 18px;
+@media (max-width: 640px) {
+  body.table-only.portrait-controls .game #pool-tiles {
+    grid-template-columns: repeat(14, minmax(0, 18px)) 36px;
+    min-height: 40px;
+  }
+  body.table-only.portrait-controls .game .pool-back:not(.reserved) {
+    width: 18px;
+    min-width: 18px;
+    height: 36px;
+  }
+  body.table-only.portrait-controls .game .reserved-stack,
+  body.table-only.portrait-controls .game .pool-back.reserved {
+    width: 36px;
+    min-width: 36px;
+  }
+  body.table-only.portrait-controls .game .pool-back.reserved {
+    height: 18px;
+    flex-basis: 18px;
+  }
 }
 body.table-only.portrait-controls .game #hand { padding-block: 12px 4px; }
 body.table-only.portrait-controls .game:has(#continue:not([hidden])) :is(.pool-tray, .turn-actions),
@@ -250,6 +252,12 @@ body.table-only.portrait-controls .game :is(.turn-actions, #choices) > button {
   white-space: nowrap;
 }
 body.table-only.portrait-controls #continue { min-height: 44px; }
+@media (width > 640px) {
+  body.table-only.portrait-controls .game .last-move {
+    margin-block: 3px;
+    padding-block: 2px;
+  }
+}
 body.table-only.portrait-controls .move-feedback:has(#declaration-feedback:not([hidden])) {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
@@ -305,11 +313,14 @@ body.table-only.landscape-controls .game .play-dock .hand-title {
 
 #choices .place-direction { display: none; }
 
-@media (orientation: portrait) and (max-width: 640px), (orientation: landscape) and (max-height: 560px) {
+@media (orientation: portrait), (orientation: landscape) and (max-height: 560px) {
   body.table-only .play-dock:has(#hand .playable) #choices:empty {
     display: flex;
     min-height: var(--turn-action-height, 34px);
   }
+}
+
+@media (orientation: portrait) and (max-width: 640px), (orientation: landscape) and (max-height: 560px) {
   body.table-only .game #choices:not(:empty) {
     flex-wrap: nowrap;
     justify-content: center;
