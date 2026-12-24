@@ -1,7 +1,7 @@
-import { bindGamePageFullscreen } from './vendor/games-chest-ui/game-page.js?v=1.18.0-3e01e762e8a9';
-import { bindSettingsInfo, mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?v=1.18.0-3e01e762e8a9';
-import { mountHistoryPanel } from './vendor/games-chest-ui/history-panel.js?v=1.18.0-3e01e762e8a9';
-import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=1.18.0-3e01e762e8a9';
+import { bindGamePageFullscreen } from './vendor/games-chest-ui/game-page.js?v=1.18.1-54d6ad2d7be5';
+import { bindSettingsInfo, mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?v=1.18.1-54d6ad2d7be5';
+import { mountHistoryPanel } from './vendor/games-chest-ui/history-panel.js?v=1.18.1-54d6ad2d7be5';
+import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=1.18.1-54d6ad2d7be5';
 (() => {
   'use strict';
   const G = DominoGame, E = DominoEngine, $ = id => document.getElementById(id);
@@ -31,6 +31,7 @@ import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=1.18.0-3e
   let boardLayout = null, boardTableWidth = 0, boardTableHeight = 0;
   const placementTargetSize = 44;
   let viewZoom = null, drag = null, boardKey = null, draggedTile = null, tileDrag = null, suppressTileClickUntil = 0;
+  const gameNames = {"pl": "Domino", "en": "Domino", "de": "Domino", "es": "Dominó", "fr": "Domino", "it": "Domino", "uk": "Доміно", "ar": "دومينو", "hi": "डोमिनो", "zh-Hans": "多米诺"};
   const tr = name => dictionary[prefs.language][name];
   try {
     const raw = localStorage.getItem(key);
@@ -121,6 +122,8 @@ import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=1.18.0-3e
     if (Object.hasOwn(DominoProgressBackup.themeGoals, prefs.theme)) root.dataset.scenicReward = scenicId(prefs.theme);
     else delete root.dataset.scenicReward;
     document.body.classList.toggle('large', prefs.large);
+    document.title = gameNames[prefs.language];
+    document.querySelector('.brand-name').textContent = document.title;
     const map = { 'language-label':'language','theme-label':'theme','you-label':'you','computer-label':'computer',target:'target','hand-label':'hand','wins-label':'wins','matches-label':'matches','match-points-label':'matchPoints','local-note':'local','settings-title':'settings','starter-label':'starter','alternate-option':'alternate','winner-option':'winner','tie-note':'tie','large-label':'large','progress-toggle-label':'progressToggle','setting-note':'settingNote','confirm-title':'new',cancel:'cancel','confirm-new':'new' };
     for (const [id, name] of Object.entries(map)) $(id).textContent = tr(name);
     document.querySelector('.board-zoom-controls').setAttribute('aria-label',prefs.language==='pl'?'Powiększenie planszy':'Board zoom');
@@ -492,12 +495,13 @@ import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=1.18.0-3e
           if (round.current && state.matchWinner !== null) {
             entries.push(['match', tr(state.matchWinner === 0 ? 'matchWon' : 'matchLost')]);
           }
-          const starter = tr(round.starter === 0 ? 'you' : 'computer');
-          entries.unshift(['start', prefs.language === 'pl' ? `Rozpoczyna: ${starter}.` : `Starts: ${starter}.`]);
+          const starter = DominoI18n.text(round.starter === 0 ? 'You' : 'Computer', prefs.language);
+          entries.unshift(['start', DominoI18n.text('Starts:', prefs.language) + ' ' + starter]);
           section.lastElementChild.replaceChildren(...entries.reverse().map(([entry, message]) => {
             const item = document.createElement('li');
             item.dataset.gcHistoryAnchor = `round-${key}-${entry}`;
-            item.textContent = DominoI18n.text(message, prefs.language);
+            item.setAttribute('translate', 'no');
+            item.textContent = entry === 'match' ? DominoI18n.text(message, prefs.language) : message;
             return item;
           }));
           section.dataset.signature = signature;
@@ -609,7 +613,8 @@ import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=1.18.0-3e
     $('pool-tiles').style.setProperty('--pool-columns', 'repeat(14, minmax(0, 26px)) 52px');
     $('pool-tiles').style.setProperty('--pool-start',String(15-available));
     const drawLabel = prefs.language === 'pl' ? 'Dobierz kość' : DominoI18n.text('Draw tile', prefs.language);
-    const poolCount = prefs.language === 'pl' ? `${available} kości do dobrania, 2 niedostępne` : `${available} drawable tiles, 2 unavailable`;
+    const poolCount = DominoI18n.text('Available to draw', prefs.language) + ' · ' + available
+      + ' · ' + DominoI18n.text('Reserved tiles', prefs.language) + ' · 2';
     pool.setAttribute('aria-label', pool.disabled ? poolCount : `${drawLabel} · ${poolCount}`);
     const poolBacks = state.pool.map((_,index)=>{const back=document.createElement('span');back.className='back pool-back'+(index>=available?' reserved':'');back.setAttribute('aria-hidden','true');return back;});
     const reservedStack = document.createElement('span');

@@ -166,7 +166,7 @@
       "Entraîneur Sudoku est gratuit. Si vous le souhaitez, aidez les personnes touchées par la guerre en Ukraine ou les chiens et chats de Gdynia, en Pologne.",
       "مدرّب سودوكو مجاني. إن رغبت، ادعم المتضررين من الحرب في أوكرانيا أو الكلاب والقطط في غدينيا، بولندا.",
       "Allenatore Sudoku è gratuito. Se vuoi, sostieni le persone colpite dalla guerra in Ucraina oppure i cani e i gatti di Gdynia, in Polonia.",
-      "Тренер судоку безплатний. За бажанням підтримай людей, які постраждали від війни в Україні, або собак і котів у Гдині, Польща."
+      "Тренер судоку безплатний. За бажанням підтримайте людей, які постраждали від війни в Україні, або собак і котів у Гдині, Польща."
     ],
     "Help Ukraine · PAH": [
       "Pomoc Ukrainie · PAH",
@@ -226,7 +226,7 @@
       "VOTRE PROGRESSION",
       "تقدمك",
       "I TUOI PROGRESSI",
-      "ТВІЙ ПРОГРЕС"
+      "Ваш ПРОГРЕС"
     ],
     "Small digits. Many possibilities.": [
       "Małe liczby. Dużo możliwości.",
@@ -382,7 +382,7 @@
       "À vous de jouer. Vos dominos.",
       "دورك. قطعك.",
       "Il tuo turno. Il tuo domino.",
-      "Твій хід. Твоє доміно."
+      "Ваш хід. Ваше доміно."
     ],
     "Classic tiles, your rules. Play the computer to 150 points.": [
       "Klasyczne kości, Twoje zasady. Zagraj z komputerem do 150 punktów.",
@@ -394,7 +394,7 @@
       "Des dominos classiques, vos règles. Affrontez l’ordinateur jusqu’à 150 points.",
       "قطع كلاسيكية وقواعدك الخاصة. العب ضد الكمبيوتر حتى 150 نقطة.",
       "Tessere classiche, le tue regole. Sfida il computer fino a 150 punti.",
-      "Класичні кісточки, твої правила. Грай з комп’ютером до 150 очок."
+      "Класичні кісточки, ваші правила. Грайте з комп’ютером до 150 очок."
     ],
     "You": [
       "Ty",
@@ -406,7 +406,7 @@
       "Vous",
       "أنت",
       "Tu",
-      "Ти"
+      "Ви"
     ],
     "Computer": [
       "Komputer",
@@ -454,7 +454,7 @@
       "Vos dominos",
       "قطعك",
       "Le tue tessere",
-      "Твої кісточки"
+      "Ваші кісточки"
     ],
     "Draw / pass": [
       "Dobierz / pas",
@@ -586,7 +586,7 @@
       "Pas de coup ? Piochez jusqu’à 2 dominos. Un domino compatible doit être joué.",
       "لا توجد حركة؟ اسحب قطعتين كحد أقصى. يجب لعب القطعة المناسبة المسحوبة.",
       "Nessuna mossa? Pesca fino a 2 tessere. Una tessera compatibile va giocata.",
-      "Немає ходу? Добери до 2 кісточок. Якщо підходить, її треба зіграти."
+      "Немає ходу? Доберіть до 2 кісточок. Якщо підходить, її треба зіграти."
     ],
     "The final 2 tiles in the pool are unavailable.": [
       "Ostatnie 2 kości w puli są niedostępne.",
@@ -601,8 +601,8 @@
       "Останні 2 кісточки в запасі недоступні."
     ],
     "Opponent remainder rounds up to 5. A tied block awards no remainder points.": [
-      "Reszta przeciwnika zaokrąglana w górę do 5. Remisowa blokada bez punktów za resztę.",
-      "Opponent remainder rounds up to 5. A tied block awards no remainder points.",
+      "Sumę oczek przeciwnika zaokrągla się w górę do wielokrotności 5. Przy remisie po blokadzie nikt nie dostaje punktów za resztę.",
+      "Round the opponent’s remaining pips up to a multiple of 5. A tied block awards no remainder points.",
       "El resto rival se redondea al siguiente múltiplo de 5. Un bloqueo empatado no da puntos por resto.",
       "Der Rest des Gegners wird auf das nächste Vielfache von 5 aufgerundet. Bei gleichem Rest nach einer Blockade gibt es keine Restpunkte.",
       "对手余牌点数向上取整到5的倍数。封局平手时不计余牌分。",
@@ -802,7 +802,7 @@
       "Choisissez un domino, annoncez si nécessaire puis cliquez sur une extrémité surlignée. Vous pouvez aussi le glisser.",
       "اختر قطعة وأعلن إن لزم، ثم اضغط طرفًا مميزًا. يمكنك أيضًا سحب القطعة.",
       "Scegli una tessera, dichiara se serve e clicca un’estremità evidenziata. Puoi anche trascinarla.",
-      "Обери кісточку, за потреби оголоси очки й натисни підсвічений кінець. Кісточку можна перетягнути."
+      "Оберіть кісточку, за потреби оголосіть очки й натисніть підсвічений кінець. Кісточку можна перетягнути."
     ],
     "No matching tile. Draw or pass.": [
       "Nie masz pasującej kości. Dobierz lub spasuj.",
@@ -814,7 +814,7 @@
       "Aucun domino compatible. Piochez ou passez.",
       "لا توجد قطعة مناسبة. اسحب أو مرّر.",
       "Nessuna tessera compatibile. Pesca o passa.",
-      "Немає відповідної кісточки. Добери або пасуй."
+      "Немає відповідної кісточки. Доберіть або пасуйте."
     ],
     "You must play the indicated matching tile.": [
       "Musisz wyłożyć zaznaczoną pasującą kość.",
@@ -838,7 +838,7 @@
       "Ouvrez la manche avec un domino.",
       "ابدأ الجولة بقطعة.",
       "Apri la mano con una tessera.",
-      "Почни раунд кісточкою."
+      "Почніть раунд кісточкою."
     ],
     "A new round begins here.": [
       "Tutaj zaczyna się nowa runda.",
@@ -1102,7 +1102,7 @@
       "Vous gagnez la partie !",
       "فزت بالمباراة!",
       "Hai vinto la partita!",
-      "Ти виграв партію!"
+      "Ви виграли партію!"
     ],
     "Computer wins the game.": [
       "Komputer wygrywa partię.",
@@ -1126,7 +1126,7 @@
       "Vous gagnez la manche.",
       "فزت بالجولة.",
       "Hai vinto la mano.",
-      "Ти виграв раунд."
+      "Ви виграли раунд."
     ],
     "Computer wins the round.": [
       "Komputer wygrywa rundę.",
@@ -1366,7 +1366,7 @@
       "Comment souhaitez-vous poser le domino ?",
       "كيف تريد وضع القطعة؟",
       "Come vuoi posare la tessera?",
-      "Як хочеш докласти кісточку?"
+      "Як хочете докласти кісточку?"
     ],
     "Choose your declaration before confirming the move. The tile has not been placed yet.": [
       "Przed zatwierdzeniem ruchu zdecyduj, czy chcesz zameldować punkty. Kość nie została jeszcze dołożona.",
@@ -1378,7 +1378,7 @@
       "Choisissez l’annonce avant de confirmer. Le domino n’est pas encore posé.",
       "اختر إعلانك قبل تأكيد الحركة. لم توضع القطعة بعد.",
       "Scegli la dichiarazione prima di confermare. La tessera non è ancora posata.",
-      "Обери оголошення перед підтвердженням. Кісточку ще не викладено."
+      "Оберіть оголошення перед підтвердженням. Кісточку ще не викладено."
     ],
     "Place without declaring": [
       "Dołóż bez meldunku",
@@ -1426,7 +1426,7 @@
       "Pas de coup ? Piochez jusqu’à 2 dominos ou passez. Un domino pioché compatible doit être joué.",
       "لا توجد حركة؟ اسحب قطعتين كحد أقصى أو مرّر. يجب لعب القطعة المناسبة المسحوبة.",
       "Nessuna mossa? Pesca fino a 2 tessere o passa. Una tessera pescata compatibile va giocata.",
-      "Немає ходу? Добери до 2 кісточок або пасуй. Відповідну добрану кісточку треба зіграти."
+      "Немає ходу? Доберіть до 2 кісточок або пасуйте. Відповідну добрану кісточку треба зіграти."
     ],
     "Contrast": ["Kontrast", "Contrast", "Contraste", "Kontrast", "对比度", "कंट्रास्ट", "Contraste", "التباين", "Contrasto", "Контраст"],
     "◐ Contrast": [
@@ -1511,7 +1511,7 @@
       "Désactivé : annoncez avant de poser. Un rappel après le coup indique les points perdus. Les fausses annonces comptent après la pose ; le compteur est remis à zéro à chaque partie.",
       "معطّل: أعلن قبل وضع القطعة. يظهر تنبيه بالنقاط المفقودة بعد الحركة. تُحسب الأخطاء بعد الوضع، ويُصفّر العداد في مباراة جديدة.",
       "Disattivato: dichiara prima di posare. Dopo la mossa vengono indicati i punti persi. Gli errori contano dopo la posa; il contatore si azzera a ogni partita.",
-      "Вимкнено: оголошуй перед доєднанням. Після ходу буде повідомлення про втрачені очки. Помилки рахуються після викладання; лічильник обнуляється в новій партії."
+      "Вимкнено: оголошуйте перед доєднанням. Після ходу буде повідомлення про втрачені очки. Помилки рахуються після викладання; лічильник обнуляється в новій партії."
     ],
     "On: points are awarded automatically, with no declarations or false declaration penalties. A good choice for beginners.": [
       "Gdy ta opcja jest włączona, punkty naliczają się automatycznie. Nie musisz ich meldować i nie grożą Ci kary za błędne meldunki. To dobre rozwiązanie na początek.",
@@ -1619,7 +1619,7 @@
       "Sans coup, piochez jusqu’à 2 dominos. Désactivez pour passer sans piocher.",
       "دون حركة، اسحب قطعتين كحد أقصى. عطّله للسماح بالمرور دون سحب.",
       "Senza mosse pesca fino a 2 tessere. Disattiva per passare senza pescare.",
-      "Без ходу добери до 2 кісточок. Вимкнення дозволяє пас без добору."
+      "Без ходу доберіть до 2 кісточок. Вимкнення дозволяє пас без добору."
     ],
     "Opening scores only with a double (5–5)": [
       "Na otwarcie punktuje tylko dublet 5–5",
@@ -1695,7 +1695,7 @@
       "Coups publics et nombre de dominos piochés. Du plus récent au plus ancien.",
       "الحركات الظاهرة وعدد القطع المسحوبة. الأحدث أولًا.",
       "Mosse pubbliche e numero di tessere pescate. Eventi recenti in cima.",
-      "Відкриті ходи й кількість добору. Найновіші події вгорі."
+      "Історія показує ходи обох гравців і кількість узятих кісточок. Найновіші події вгорі."
     ],
     "Declared": [
       "Zameldowano",
@@ -1743,7 +1743,7 @@
       "votre bonus de reste",
       "مكافأة الباقي لك",
       "il tuo bonus resto",
-      "твоя премія за залишок"
+      "ваша премія за залишок"
     ],
     "No matching tile. No available tiles — pass.": [
       "Nie masz pasującej kości. Pula jest wyczerpana, więc spasuj.",
@@ -1767,7 +1767,7 @@
       "Le premier domino pioché ne convient pas. Piochez le second.",
       "القطعة الأولى لا تناسب. اسحب الثانية.",
       "La prima tessera pescata non va bene. Pesca la seconda.",
-      "Перша добрана кісточка не підходить. Добери другу."
+      "Перша добрана кісточка не підходить. Доберіть другу."
     ],
     "No matching tile. Draw one tile.": [
       "Nie masz pasującej kości. Dobierz jedną.",
@@ -1779,7 +1779,7 @@
       "Aucun domino compatible. Piochez-en un.",
       "لا توجد قطعة مناسبة. اسحب قطعة واحدة.",
       "Nessuna tessera compatibile. Pescane una.",
-      "Немає відповідної кісточки. Добери одну."
+      "Немає відповідної кісточки. Доберіть одну."
     ],
     "No matching tile. Draw tiles or pass.": [
       "Nie masz pasującej kości. Dobierz lub spasuj.",
@@ -1791,7 +1791,7 @@
       "Aucun domino compatible. Piochez ou passez.",
       "لا قطعة مناسبة. اسحب أو مرّر.",
       "Nessuna tessera compatibile. Pesca o passa.",
-      "Немає відповідної кісточки. Добери або пасуй."
+      "Немає відповідної кісточки. Доберіть або пасуйте."
     ],
     "no points": [
       "bez punktów",
@@ -1863,7 +1863,7 @@
       "Vous avez oublié d’annoncer",
       "نسيت الإعلان",
       "Hai dimenticato di dichiarare",
-      "Ти забув оголосити"
+      "Ви забули оголосити"
     ],
     "Forfeit after three false declarations.": [
       "Przegrana za trzy błędne meldunki.",
@@ -1901,8 +1901,8 @@
       "Penalità",
       "Штраф"
     ],
-    "Tap the pool to draw": ["Stuknij pulę, by dobrać", "Tap the pool to draw", "Toca la reserva para robar", "Zum Ziehen Vorrat antippen", "点击牌池摸牌", "खींचने के लिए पूल पर टैप करें", "Touchez la réserve pour piocher", "اضغط على المخزون للسحب", "Tocca la riserva per pescare", "Торкнися запасу, щоб добрати"],
-    "Tap the pool or pass": ["Stuknij pulę lub spasuj", "Tap the pool or pass", "Toca la reserva o pasa", "Vorrat antippen oder passen", "点击牌池或跳过", "पूल पर टैप करें या पास करें", "Touchez la réserve ou passez", "اضغط على المخزون أو مرّر", "Tocca la riserva o passa", "Торкнися запасу або пропусти"],
+    "Tap the pool to draw": ["Stuknij pulę, by dobrać", "Tap the pool to draw", "Toca la reserva para robar", "Zum Ziehen Vorrat antippen", "点击牌池摸牌", "खींचने के लिए पूल पर टैप करें", "Touchez la réserve pour piocher", "اضغط على المخزون للسحب", "Tocca la riserva per pescare", "Торкніться запасу, щоб добрати"],
+    "Tap the pool or pass": ["Stuknij pulę lub spasuj", "Tap the pool or pass", "Toca la reserva o pasa", "Vorrat antippen oder passen", "点击牌池或跳过", "पूल पर टैप करें या पास करें", "Touchez la réserve ou passez", "اضغط على المخزون أو مرّر", "Tocca la riserva o passa", "Торкніться запасу або пропустіть"],
     "Draw tile": [
       "Dobierz kość",
       "Draw tile",
@@ -2107,6 +2107,8 @@
       "pesca.",
       "добір."
     ],
+    "Available to draw": ["Do dobrania", "Available to draw", "Fichas disponibles", "Zum Ziehen verfügbar", "可摸牌数", "उठाने के लिए उपलब्ध गोटियाँ", "Dominos à piocher", "القطع المتاحة للسحب", "Tessere disponibili", "Доступно для добору"],
+    "Reserved tiles": ["Niedostępne", "Unavailable", "No disponibles", "Gesperrt", "不可摸牌数", "अनुपलब्ध गोटियाँ", "Dominos indisponibles", "القطع غير المتاحة", "Tessere non disponibili", "Недоступно"],
     "drawable tiles, 2 unavailable": [
       "kości do dobrania, 2 niedostępne",
       "drawable tiles, 2 unavailable",
@@ -2225,7 +2227,7 @@
       "Domino est gratuit. Si vous le souhaitez, aidez les personnes touchées par la guerre en Ukraine ou les chiens et chats de Gdynia, en Pologne.",
       "الدومينو مجاني. إن رغبت، ادعم المتضررين من الحرب في أوكرانيا أو الكلاب والقطط في غدينيا، بولندا.",
       "Domino è gratuito. Se vuoi, sostieni le persone colpite dalla guerra in Ucraina oppure i cani e i gatti di Gdynia, in Polonia.",
-      "Доміно безплатне. За бажанням підтримай людей, які постраждали від війни в Україні, або собак і котів у Гдині, Польща."
+      "Доміно безплатне. За бажанням підтримайте людей, які постраждали від війни в Україні, або собак і котів у Гдині, Польща."
     ],
     "How to play dominoes": [
       "Jak grać w domino?",
@@ -2297,7 +2299,7 @@
       "Une courte démo avec des dominos d’exemple : votre partie reste intacte.",
       "عرض قصير بقطع تجريبية — تبقى مباراتك دون تغيير.",
       "Una breve dimostrazione con tessere d’esempio: la tua partita non cambia.",
-      "Короткий показ на прикладах — твоя партія не змінюється."
+      "Короткий показ на прикладах — ваша партія не змінюється."
     ],
     "Choose your tile": [
       "Wybierz swoją kość",
@@ -2309,7 +2311,7 @@
       "Choisissez votre domino",
       "اختر قطعتك",
       "Scegli la tua tessera",
-      "Обери свою кісточку"
+      "Оберіть свою кісточку"
     ],
     "Click a tile in your hand. Matching board ends get an outline and arrow markers.": [
       "Kliknij kość w ręce. Pasujące końce planszy dostaną obwódkę i strzałki.",
@@ -2321,7 +2323,7 @@
       "Cliquez sur un domino de votre main. Les extrémités compatibles sont entourées et marquées de flèches.",
       "اضغط قطعة في يدك. تُحدَّد الأطراف المناسبة بإطار وأسهم.",
       "Clicca una tessera della tua mano. Le estremità compatibili hanno un bordo e delle frecce.",
-      "Натисни кісточку в руці. Відповідні кінці буде позначено обводкою та стрілками."
+      "Натисніть кісточку в руці. Відповідні кінці буде позначено обводкою та стрілками."
     ],
     "Declare before placing": [
       "Zamelduj przed dołożeniem",
@@ -2333,7 +2335,7 @@
       "Annoncez avant de poser",
       "أعلن قبل الوضع",
       "Dichiara prima di posare",
-      "Оголоси перед доєднанням"
+      "Оголосіть перед доєднанням"
     ],
     "If you expect points, turn on “Declare”. It applies to the next placement of the chosen tile.": [
       "Jeśli spodziewasz się punktów, włącz „Melduję”. Meldunek dotyczy najbliższego dołożenia wybranej kości.",
@@ -2345,7 +2347,7 @@
       "Si vous pensez marquer, activez « Annoncer ». Cela vaut pour la prochaine pose du domino choisi.",
       "إذا توقعت نقاطًا، فعّل «أعلن». يسري على الوضع التالي للقطعة المختارة.",
       "Se prevedi punti, attiva “Dichiara”. Vale per la prossima posa della tessera scelta.",
-      "Якщо очікуєш очки, увімкни «Оголосити». Це діє для наступного доєднання обраної кісточки."
+      "Якщо очікуєте очки, увімкніть «Оголосити». Це діє для наступного доєднання обраної кісточки."
     ],
     "Place on the board": [
       "Dołóż na planszy",
@@ -2357,7 +2359,7 @@
       "Posez sur le plateau",
       "ضع على اللوحة",
       "Posa sul tavolo",
-      "Доклади на полі"
+      "Докладіть на полі"
     ],
     "Click a highlighted end tile or arrow. You can also drag the tile. After dropping, choose “Declare and place” or “Place without declaring”. Dropping elsewhere cancels the move.": [
       "Kliknij podświetloną kość na końcu układu lub strzałkę. Możesz też przeciągnąć kość. Po upuszczeniu wybierz „Melduję i dokładam” albo „Dołóż bez meldunku”. Poza końcem ruch jest anulowany.",
@@ -2369,7 +2371,7 @@
       "Cliquez sur une extrémité surlignée ou une flèche. Vous pouvez glisser le domino, puis choisir « Annoncer et poser » ou « Poser sans annoncer ». Ailleurs, le coup est annulé.",
       "اضغط الطرف المميز أو السهم. يمكنك سحب القطعة ثم اختيار «أعلن ثم ضع» أو «ضع دون إعلان». إسقاطها في مكان آخر يلغي الحركة.",
       "Clicca un’estremità evidenziata o una freccia. Puoi trascinare la tessera e scegliere “Dichiara e posa” o “Posa senza dichiarare”. Altrove la mossa si annulla.",
-      "Натисни підсвічений кінцевий камінь або стрілку. Можна перетягнути кісточку, а потім обрати «Оголосити й докласти» або «Докласти без оголошення». Поза ціллю хід скасовується."
+      "Натисніть підсвічений кінцевий камінь або стрілку. Можна перетягнути кісточку, а потім обрати «Оголосити й докласти» або «Докласти без оголошення». Поза ціллю хід скасовується."
     ],
     "Draw one at a time": [
       "Dobieraj pojedynczo",
@@ -2381,7 +2383,7 @@
       "Piochez un à un",
       "اسحب واحدة كل مرة",
       "Pesca una alla volta",
-      "Добирай по одній"
+      "Добирайте по одній"
     ],
     "No matching tile? Draw one. Only if it does not fit, draw a second. A matching tile must be played. The new tile is outlined.": [
       "Nie masz pasującej kości? Dobierz jedną. Tylko jeśli nie pasuje, dobierz drugą. Pasującą trzeba zagrać. Nowa kość ma obwódkę.",
@@ -2393,7 +2395,7 @@
       "Aucun domino compatible ? Piochez-en un, puis un second seulement si le premier ne convient pas. Un domino compatible doit être joué. Le nouveau est entouré.",
       "لا قطعة مناسبة؟ اسحب واحدة، ثم ثانية فقط إن لم تناسب الأولى. يجب لعب القطعة المناسبة. تُحدَّد الجديدة بإطار.",
       "Nessuna tessera compatibile? Pescane una, poi una seconda solo se non va bene. Una tessera compatibile va giocata. La nuova è evidenziata.",
-      "Немає відповідної кісточки? Добери одну. Лише якщо не підходить, добери другу. Відповідну треба зіграти. Нова має обводку."
+      "Немає відповідної кісточки? Доберіть одну. Лише якщо не підходить, доберіть другу. Відповідну треба зіграти. Нова має обводку."
     ],
     "Play your way": [
       "Graj po swojemu",
@@ -2405,7 +2407,7 @@
       "Jouez à votre façon",
       "العب بطريقتك",
       "Gioca a modo tuo",
-      "Грай по-своєму"
+      "Грайте по-своєму"
     ],
     "In ⚙ choose the computer skill and optionally automatic declarations. Use +/− in the board corner to zoom in 10% steps. Use minus to return to the whole board. Drag the enlarged board to pan. Holding does not change the scale.": [
       "W ⚙ wybierz poziom komputera i opcjonalnie automatyczne meldowanie. Przyciski +/− w rogu planszy powiększają ją co 10%. Minusem wrócisz do całości. Powiększoną planszę przesuwasz myszą lub palcem. Przytrzymanie nie zmienia skali.",
@@ -2417,7 +2419,7 @@
       "Dans ⚙, choisissez le niveau et les annonces automatiques. +/− dans le coin modifient le zoom par pas de 10 %. Réduisez pour tout voir. Faites glisser le plateau agrandi pour le déplacer. Maintenir appuyé ne change pas le zoom.",
       "في ⚙ اختر المستوى والإعلان التلقائي. +/− في الزاوية يغيّران التكبير بخطوات 10٪. استخدم الناقص لرؤية اللوحة كاملة، واسحب اللوحة المكبّرة لتحريكها. الضغط المطوّل لا يغيّر المقياس.",
       "In ⚙ scegli livello e dichiarazioni automatiche. +/− nell’angolo cambiano lo zoom del 10%. Usa meno per vedere tutto. Trascina il tavolo ingrandito per spostarlo. Tenere premuto non cambia la scala.",
-      "У ⚙ обери рівень і автоматичні оголошення. +/− у куті змінюють масштаб кроком 10%. Мінус повертає весь стіл. Збільшене поле можна перетягувати. Утримання не змінює масштаб."
+      "У ⚙ оберіть рівень і автоматичні оголошення. +/− у куті змінюють масштаб кроком 10%. Мінус повертає весь стіл. Збільшене поле можна перетягувати. Утримання не змінює масштаб."
     ],
     "Chosen tile": [
       "Wybrana kość",
@@ -2453,7 +2455,7 @@
       "Piocher le premier → le second",
       "اسحب الأولى ← الثانية",
       "Pesca prima → seconda",
-      "Добери першу → другу"
+      "Доберіть першу → другу"
     ],
     "Quick rules": [
       "W skrócie",
@@ -2513,7 +2515,7 @@
       "Piochez au plus deux dominos, un à un. Les deux derniers sont indisponibles.",
       "اسحب قطعتين كحد أقصى، واحدة كل مرة. آخر قطعتين غير متاحتين.",
       "Pesca al massimo due tessere, una alla volta. Le ultime due sono indisponibili.",
-      "Добирай не більш ніж дві, по одній. Останні дві недоступні."
+      "Добирайте не більш ніж дві, по одній. Останні дві недоступні."
     ],
     "In manual mode, undeclared move points are lost. By default three false declarations lose the game.": [
       "Przy ręcznym meldowaniu brak meldunku odbiera punkty za ruch. Domyślnie trzeci błędny meldunek oznacza przegraną partię.",
@@ -2588,7 +2590,7 @@
       "Блокування настає, коли жоден гравець не може приєднати кісточку і немає доступних кісточок для добору. Виклавши всі кісточки, ви завершуєте раунд і отримуєте суму решти суперника, округлену вгору до кратного п’яти. При блокуванні перемагає менша сума та отримує решту суперника; нічия не дає очок за решту. Самотнє 0–0 рахується як 5. Очки накопичуються між раундами; партія закінчується одразу після досягнення 150."
     ],
     "Winning a game adds 1 point to the games tally. If the loser has fewer than 75 points, the win is worth 2 points. This is a fixed rule, not a settings option.": [
-      "Za wygraną partię otrzymujesz 1 punkt w wyniku partii. Jeśli przegrany ma mniej niż 75 punktów, wygrana jest warta 2 punkty. To stała zasada, a nie opcja w ustawieniach.",
+      "Wygrana daje 1 punkt w klasyfikacji partii. Jeśli przegrany ma mniej niż 75 punktów, wygrana jest warta 2 punkty. To stała zasada, a nie opcja w ustawieniach.",
       "Winning a game adds 1 point to the games tally. If the loser has fewer than 75 points, the win is worth 2 points. This is a fixed rule, not a settings option.",
       "Ganar una partida suma 1 punto al marcador de partidas. Si quien pierde tiene menos de 75 puntos, la victoria vale 2 puntos. Es una regla fija, no una opción de ajustes.",
       "Ein Sieg bringt 1 Punkt in der Partienwertung. Hat der Verlierer weniger als 75 Punkte, zählt der Sieg 2 Punkte. Das ist eine feste Regel und keine Einstellungsoption.",
@@ -2597,7 +2599,7 @@
       "Une victoire rapporte 1 point au total des parties. Si le perdant a moins de 75 points, la victoire vaut 2 points. C’est une règle fixe, pas une option des paramètres.",
       "الفوز بمباراة يضيف نقطة واحدة إلى حصيلة المباريات. إذا كانت نقاط الخاسر أقل من 75، تكون قيمة الفوز نقطتين. هذه قاعدة ثابتة وليست خيارًا في الإعدادات.",
       "Vincere una partita aggiunge 1 punto al totale delle partite. Se chi perde ha meno di 75 punti, la vittoria vale 2 punti. È una regola fissa, non un’opzione delle impostazioni.",
-      "Перемога в партії додає 1 очко до загального рахунку партій. Якщо переможений має менше ніж 75 очок, перемога варта 2 очок. Це постійне правило, а не опція налаштувань."
+      "Перемога в партії додає 1 очко до загального рахунку партій. Якщо переможений має менше ніж 75 очок, перемога дає 2 очки. Це постійне правило, а не опція налаштувань."
     ],
     "Declarations depend on settings. By default, declare manually: turn on “Declare” before placing a tile. Without declaring, you lose the points for that move. After dragging, you can choose “Declare and place”. Enable automatic declarations in settings to score without announcing. The false declaration penalty is configurable too; by default, the third error loses the game.": [
       "Meldowanie zależy od ustawień. Domyślnie meldujesz sam: przed dołożeniem kości włącz „Melduję”. Bez meldunku tracisz punkty za ten ruch. Po przeciągnięciu kości możesz wybrać „Melduję i dokładam”. W ustawieniach możesz włączyć automatyczne meldowanie — wtedy punkty naliczają się bez zgłaszania. Kara za błędny meldunek też jest ustawiana; domyślnie trzeci błąd oznacza przegraną partię.",
