@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="pl" data-theme="classic">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#365b80"><title>Domino</title><link rel="stylesheet" href="style.css?v=1.21.3"><link rel="stylesheet" href="vendor/games-chest-ui/shared-palettes.css?v=1.18.0-3e01e762e8a9"><link rel="stylesheet" href="themes.css?v=1.33.0"><link rel="icon" type="image/svg+xml" href="favicon.svg?v=1.10.1"><link rel="icon" sizes="any" href="favicon.ico?v=1.10.1"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=1.10.1"><link rel="stylesheet" href="shared-game.css?v=1.6.1"><link rel="stylesheet" href="vendor/games-chest-ui/shared-victory.css?v=1.18.0-3e01e762e8a9">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#365b80"><title>Domino</title><link rel="stylesheet" href="style.css?v=1.21.3"><link rel="stylesheet" href="vendor/games-chest-ui/shared-palettes.css?v=1.18.0-3e01e762e8a9"><link rel="stylesheet" href="themes.css?v=1.34.0"><link rel="icon" type="image/svg+xml" href="favicon.svg?v=1.10.1"><link rel="icon" sizes="any" href="favicon.ico?v=1.10.1"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=1.10.1"><link rel="stylesheet" href="shared-game.css?v=1.6.1"><link rel="stylesheet" href="vendor/games-chest-ui/shared-victory.css?v=1.18.0-3e01e762e8a9">
 <link rel="stylesheet" href="vendor/games-chest-ui/games-chest-menu.css?v=1.18.0-3e01e762e8a9"><script defer src="vendor/games-chest-ui/games-chest-menu.js?v=1.18.0-3e01e762e8a9" data-game="domino"></script><script defer src="https://cloud.umami.is/script.js" data-website-id="a4d24ffd-fa55-44e7-8c3b-dc5a5e42a2f2" data-domains="domino.games-chest.com" data-tag="domino"></script>
 <link rel="manifest" href="manifest.webmanifest?v=1.10.1">
-<link rel="stylesheet" href="toolbar.css?v=1.33.0">
+<link rel="stylesheet" href="toolbar.css?v=1.34.0">
 <link rel="stylesheet" href="vendor/games-chest-ui/new-game-dialog.css?v=1.18.0-3e01e762e8a9">
 <link rel="stylesheet" href="vendor/games-chest-ui/level-slider.css?v=1.18.0-3e01e762e8a9">
 <link rel="stylesheet" href="vendor/games-chest-ui/new-game-button.css?v=1.18.0-3e01e762e8a9">
@@ -45,9 +45,9 @@
 <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><rect x="2" y="2" width="6" height="6" rx="1"/><rect x="12" y="2" width="6" height="6" rx="1"/><rect x="2" y="12" width="6" height="6" rx="1"/><rect x="12" y="12" width="6" height="6" rx="1"/></svg><span class="toolbar-label" data-gc-toolbar-label>Inne gry</span></button><button id="undo" type="button" hidden data-gc-action="undo"><span data-gc-toolbar-icon aria-hidden="true" translate="no">↶</span><span data-gc-toolbar-label>Undo</span></button><button id="redo" type="button" hidden data-gc-action="redo"><span data-gc-toolbar-icon aria-hidden="true" translate="no">↷</span><span data-gc-toolbar-label>Redo</span></button><button id="fullscreen" type="button" aria-pressed="false" aria-label="Full screen" title="Full screen" data-gc-action="fullscreen"><span data-gc-toolbar-icon aria-hidden="true" translate="no">⛶</span><span id="fullscreen-label" data-gc-toolbar-label>Full screen</span></button><button id="help-button" aria-haspopup="dialog" data-gc-action="help"><span data-gc-toolbar-icon aria-hidden="true" translate="no">?</span><span data-gc-toolbar-label>Jak grać?</span></button><button id="settings-button" class="shared-settings-button" type="button" aria-label="Ustawienia" aria-haspopup="dialog" data-gc-action="settings"><span data-gc-toolbar-label>Ustawienia</span></button></div></div><div class="match-rail" data-gc-history-host hidden></div><section class="card game" data-gc-game-panel><div class="scoreboard gc-theme-panel" data-gc-toolbar-anchor><div><span id="you-label"></span><strong id="you-score">0</strong><span id="declaration-errors" role="status" hidden></span></div><div class="target"><span id="round"></span><small id="target"></small><span id="match-total" aria-live="polite"></span><span id="match-total-compact" aria-live="polite"></span></div><div><span id="computer-label"></span><strong id="computer-score">0</strong></div></div>
 <div class="opponent"><span id="opponent-count"></span><p id="computer-draw" role="status" hidden></p><div id="opponent-hand" class="hand hidden-hand" aria-hidden="true"></div></div>
 <div class="board-frame"><div class="table gc-theme-table gc-theme-scene-table" id="table" data-gc-game-panel="block-start" tabindex="0" role="group"><div id="board"></div><div id="placement-targets"></div></div><div class="board-toolbar"><div class="status-bar" data-gc-game-panel="block-end"><p id="status" role="status" aria-live="polite"></p></div><div class="board-zoom-controls" data-gc-game-panel="block-end" role="group" aria-label="Zoom" data-gc-button-frames><button id="zoom-out" type="button">−</button><button id="zoom-in" type="button">+</button></div></div></div>
-<div class="pool-tray"><div id="pool-tiles" class="pool-tiles" role="img" tabindex="0"></div></div>
+<div class="pool-tray"><button type="button" id="pool-tiles" class="pool-tiles" disabled></button></div>
 <div class="move-feedback"><p id="last-move" class="last-move" aria-live="polite" hidden></p><p id="declaration-feedback" class="last-move" role="status" hidden></p></div><div class="play-dock"><div id="choices" class="choices"></div>
-<div class="player-area"><div class="hand-title"><strong id="hand-label"></strong><div class="turn-actions" data-gc-button-frames><button id="optional-pass" hidden></button><button id="draw"></button></div></div><div id="hand" class="hand"></div></div>
+<div class="player-area"><div class="hand-title"><strong id="hand-label"></strong><div class="turn-actions" data-gc-button-frames><button type="button" id="pass" hidden></button></div></div><div id="hand" class="hand"></div></div>
 <div class="round-actions" data-gc-button-frames><button id="continue" class="primary" hidden></button></div></div></section>
 <div id="game-history" data-gc-history-joined class="gc-history-panel" data-gc-history-side="left" translate="no">
   <div class="gc-history-panel__triggers">
@@ -84,7 +84,7 @@
   </section>
   <div class="footer-details">
     <a id="credits-link" href="credits.html" data-footer-copy="credits" translate="no">Autorzy i licencje</a>
-    <span id="footer-version" translate="no">v1.33.1</span>
+    <span id="footer-version" translate="no">v1.34.0</span>
     <span id="save-note" role="status" translate="no"></span>
   </div>
 </footer>
@@ -155,12 +155,12 @@
   </div>
 </dialog>
 <dialog id="theme-gallery"></dialog>
-<script src="locales.js?v=1.33.1"></script><script src="i18n.js?v=1.23.1"></script><script src="engine.js?v=1.3.20"></script><script src="undo.js?v=1.8.0"></script><script src="results.js?v=1.23.0"></script><script src="game.js?v=1.8.0"></script><script src="board-view.js?v=1.30.11"></script><script src="history.js?v=1.29.3"></script><script src="help.js?v=1.33.1"></script><script src="vendor/games-chest-ui/shared-victory.js?v=1.18.0-3e01e762e8a9"></script>
+<script src="locales.js?v=1.34.0"></script><script src="i18n.js?v=1.23.1"></script><script src="engine.js?v=1.3.20"></script><script src="undo.js?v=1.8.0"></script><script src="results.js?v=1.23.0"></script><script src="game.js?v=1.8.0"></script><script src="board-view.js?v=1.30.11"></script><script src="history.js?v=1.29.3"></script><script src="help.js?v=1.33.1"></script><script src="vendor/games-chest-ui/shared-victory.js?v=1.18.0-3e01e762e8a9"></script>
 <script src="settings-strings.js?v=1.9.0"></script><script src="vendor/games-chest-ui/shared-preferences.js?v=1.18.0-3e01e762e8a9"></script><script src="vendor/games-chest-ui/shared-progress-backup.js?v=1.18.0-3e01e762e8a9"></script><script src="progress-backup.js?v=1.18.0"></script><script src="preferences-strings.js?v=1.10.0"></script><script src="vendor/games-chest-ui/statistics-reset.js?v=1.18.0-3e01e762e8a9"></script><script src="vendor/games-chest-ui/new-game-button.js?v=1.18.0-3e01e762e8a9"></script>
 <script src="vendor/games-chest-ui/game-toolbar.js?v=1.18.0-3e01e762e8a9"></script>
 <script src="vendor/games-chest-ui/new-game-dialog.js?v=1.18.0-3e01e762e8a9"></script>
 <script src="vendor/games-chest-ui/level-slider.js?v=1.18.0-3e01e762e8a9"></script>
-<script type="module" src="app.js?v=1.33.1"></script>
+<script type="module" src="app.js?v=1.34.0"></script>
 <script>
   if (window === window.top && "serviceWorker" in navigator) {
     navigator.serviceWorker.register("./sw.js").catch(error => console.warn("Offline setup failed", error));

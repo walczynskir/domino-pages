@@ -1901,6 +1901,8 @@
       "Penalità",
       "Штраф"
     ],
+    "Tap the pool to draw": ["Stuknij pulę, by dobrać", "Tap the pool to draw", "Toca la reserva para robar", "Zum Ziehen Vorrat antippen", "点击牌池摸牌", "खींचने के लिए पूल पर टैप करें", "Touchez la réserve pour piocher", "اضغط على المخزون للسحب", "Tocca la riserva per pescare", "Торкнися запасу, щоб добрати"],
+    "Tap the pool or pass": ["Stuknij pulę lub spasuj", "Tap the pool or pass", "Toca la reserva o pasa", "Vorrat antippen oder passen", "点击牌池或跳过", "पूल पर टैप करें या पास करें", "Touchez la réserve ou passez", "اضغط على المخزون أو مرّر", "Tocca la riserva o passa", "Торкнися запасу або пропусти"],
     "Draw tile": [
       "Dobierz kość",
       "Draw tile",

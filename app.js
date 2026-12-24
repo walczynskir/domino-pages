@@ -121,7 +121,7 @@ import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=1.18.0-3e
     if (Object.hasOwn(DominoProgressBackup.themeGoals, prefs.theme)) root.dataset.scenicReward = scenicId(prefs.theme);
     else delete root.dataset.scenicReward;
     document.body.classList.toggle('large', prefs.large);
-    const map = { 'language-label':'language','theme-label':'theme','you-label':'you','computer-label':'computer',target:'target','hand-label':'hand',draw:'draw','wins-label':'wins','matches-label':'matches','match-points-label':'matchPoints','local-note':'local','settings-title':'settings','starter-label':'starter','alternate-option':'alternate','winner-option':'winner','tie-note':'tie','large-label':'large','progress-toggle-label':'progressToggle','setting-note':'settingNote','confirm-title':'new',cancel:'cancel','confirm-new':'new' };
+    const map = { 'language-label':'language','theme-label':'theme','you-label':'you','computer-label':'computer',target:'target','hand-label':'hand','wins-label':'wins','matches-label':'matches','match-points-label':'matchPoints','local-note':'local','settings-title':'settings','starter-label':'starter','alternate-option':'alternate','winner-option':'winner','tie-note':'tie','large-label':'large','progress-toggle-label':'progressToggle','setting-note':'settingNote','confirm-title':'new',cancel:'cancel','confirm-new':'new' };
     for (const [id, name] of Object.entries(map)) $(id).textContent = tr(name);
     document.querySelector('.board-zoom-controls').setAttribute('aria-label',prefs.language==='pl'?'Powiększenie planszy':'Board zoom');
     $('table').setAttribute('aria-label',prefs.language==='pl'?'Plansza domino':'Domino board');
@@ -602,16 +602,21 @@ import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=1.18.0-3e
     }));
     balanceHand('opponent-hand');
     const available = Math.max(0,state.pool.length-2);
+    const moves = G.legal(state), active = state.turn === 0 && !state.roundResult && state.matchWinner === null;
+    const needsTile = active && !moves.length;
+    const pool = $('pool-tiles');
+    pool.disabled = !needsTile || !available;
     $('pool-tiles').style.setProperty('--pool-columns', 'repeat(14, minmax(0, 26px)) 52px');
     $('pool-tiles').style.setProperty('--pool-start',String(15-available));
-    $('pool-tiles').setAttribute('aria-label', prefs.language === 'pl' ? `${available} kości do dobrania, 2 niedostępne` : `${available} drawable tiles, 2 unavailable`);
+    const drawLabel = prefs.language === 'pl' ? 'Dobierz kość' : DominoI18n.text('Draw tile', prefs.language);
+    const poolCount = prefs.language === 'pl' ? `${available} kości do dobrania, 2 niedostępne` : `${available} drawable tiles, 2 unavailable`;
+    pool.setAttribute('aria-label', pool.disabled ? poolCount : `${drawLabel} · ${poolCount}`);
     const poolBacks = state.pool.map((_,index)=>{const back=document.createElement('span');back.className='back pool-back'+(index>=available?' reserved':'');back.setAttribute('aria-hidden','true');return back;});
     const reservedStack = document.createElement('span');
     reservedStack.className = 'reserved-stack';
     reservedStack.setAttribute('aria-hidden','true');
     reservedStack.replaceChildren(...poolBacks.slice(available));
     $('pool-tiles').replaceChildren(...poolBacks.slice(0,available), reservedStack);
-    const moves = G.legal(state), active = state.turn === 0 && !state.roundResult && state.matchWinner === null;
     $('hand').replaceChildren(...state.hands[0].map(tile => {
       const node = tileNode(tile,true,false), playable = active && moves.some(m => m.id === tile.id);
       node.disabled = !playable; node.classList.toggle('playable',playable); node.classList.toggle('selected',selected === tile.id || (!selected && state.lastDrawn?.[0] === tile.id)); node.setAttribute('aria-pressed',String(selected === tile.id));
@@ -637,7 +642,6 @@ import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=1.18.0-3e
     GameVictory(state.matchWinner === 0, tr('matchWon'), document.getElementById('table'));
     balanceHand('hand');
     renderChoices();
-    const drawLabel = prefs.language === 'pl' ? 'Dobierz kość' : 'Draw tile';
     let message;
     if (state.matchWinner !== null) {
       const points = E.matchPoints(state.scores[1 - state.matchWinner]);
@@ -652,8 +656,7 @@ import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=1.18.0-3e
     } else if (state.turn === 1) message = tr('thinking');
     else if (!moves.length) {
       if (state.pool.length <= 2) message = prefs.language === 'pl' ? 'Pas' : 'Pass.';
-      else if (!state.settings.mustDraw) message = prefs.language === 'pl' ? 'Dobierz lub spasuj' : 'Draw or pass';
-      else message = drawLabel;
+      else message = DominoI18n.text(state.settings.mustDraw ? 'Tap the pool to draw' : 'Tap the pool or pass', prefs.language);
     } else if (state.settings.requireDeclaration) {
       message = prefs.language === 'pl' ? 'Zagraj i zamelduj' : 'Declare and place';
     } else message = prefs.language === 'pl' ? 'Dołóż kość' : 'Place a tile';
@@ -681,10 +684,9 @@ import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=1.18.0-3e
     $('declaration-feedback').title = $('declaration-feedback').textContent;
     $('status').textContent = message;
     $('status').title = message;
-    $('draw').disabled = !active || moves.length > 0;
-    $('draw').textContent = state.pool.length > 2 ? drawLabel : (prefs.language === 'pl' ? 'Pas' : 'Pass');
-    $('optional-pass').hidden = !active || moves.length > 0 || state.pool.length <= 2 || state.settings.mustDraw !== false;
-    $('optional-pass').textContent = prefs.language === 'pl' ? 'Pas bez dobierania' : 'Pass without drawing';
+    $('pass').hidden = !needsTile || (available > 0 && state.settings.mustDraw !== false);
+    $('pass').textContent = available ? DominoI18n.text('Pass without drawing', prefs.language) :
+      (prefs.language === 'pl' ? 'Pas' : DominoI18n.text('Pass', prefs.language));
 
     $('continue').hidden = !state.roundResult && state.matchWinner === null;
     $('continue').textContent = state.matchWinner === null ? tr('continue')
@@ -888,16 +890,16 @@ import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=1.18.0-3e
       render(); schedule();
     },state.events.at(-1)?.player === 1 && state.events.at(-1)?.drawn > 0 ? 1300 : 700);
   }
-  $('draw').onclick = event => {
+  $('pool-tiles').onclick = event => {
+    if ($('pool-tiles').disabled || event.target.closest('.reserved-stack')) return;
     selected = null;
     declaredMove = null;
-    if (state.pool.length > 2) selected = DominoUndo.action(state, undoHistory, prefs.undoEnabled, () => G.draw(state)).mustPlay || null;
-    else DominoUndo.action(state, undoHistory, prefs.undoEnabled, () => G.pass(state));
+    selected = DominoUndo.action(state, undoHistory, prefs.undoEnabled, () => G.draw(state)).mustPlay || null;
     render();
     if (selected && event.detail === 0) $('choices').querySelector('button')?.focus();
     schedule();
   };
-  $('optional-pass').onclick=()=>{DominoUndo.action(state, undoHistory, prefs.undoEnabled, () => G.pass(state));selected=null;declaredMove=null;render();schedule();};
+  $('pass').onclick=()=>{DominoUndo.action(state, undoHistory, prefs.undoEnabled, () => G.pass(state));selected=null;declaredMove=null;render();schedule();};
   $('undo-enabled').onchange = event => {
     prefs.undoEnabled = event.target.checked;
     undoHistory = DominoUndo.create(state);

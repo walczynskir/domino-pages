@@ -231,6 +231,20 @@ html[dir="rtl"] .eyebrow{letter-spacing:normal}
 .game #opponent-hand{gap:6px;padding:5px 2px;}
 .game .pool-tray{align-items:center}
 .game .pool-tiles{overflow-x:auto;gap:1px;padding:2px 0;min-height:68px;flex-wrap:nowrap}
+.game button.pool-tiles {
+  border: 0;
+  background: transparent;
+  border-radius: 0;
+  opacity: 1;
+}
+.game .pool-tiles:enabled {
+  cursor: pointer;
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.game .pool-tiles:focus-visible { outline: 3px solid var(--ink); }
+.game .pool-tiles .reserved-stack { cursor: default; }
+.turn-actions:has(#pass[hidden]) { display: none; }
 .game .pool-back{width:34px;height:64px;min-width:34px;flex:0 0 34px;border-radius:6px}
 .game .reserved-stack{flex:0 0 64px;gap:1px}
 .game .pool-back.reserved{width:64px;height:34px;min-width:64px;flex:0 0 34px}
@@ -967,9 +981,6 @@ html[dir="rtl"] .eyebrow{letter-spacing:normal}
   }
   .table-only .game .play-dock .player-area {
     width: 100%;
-  }
-  .table-only .play-dock:has(#choices:not(:empty)) .turn-actions:has(#draw:disabled) {
-    display: none;
   }
   .table-only .game .play-dock .round-actions:has(#continue[hidden]) {
     display: none;

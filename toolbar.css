@@ -235,7 +235,7 @@ body.table-only.portrait-controls .game .pool-back.reserved {
 body.table-only.portrait-controls .game #hand { padding-block: 12px 4px; }
 body.table-only.portrait-controls .game:has(#continue:not([hidden])) :is(.pool-tray, .turn-actions),
 body.table-only.portrait-controls .play-dock:has(#continue:not([hidden])) .player-area:has(#hand:empty),
-body.table-only.portrait-controls .play-dock:has(#choices:not(:empty)) .hand-title:has(#draw:disabled) {
+body.table-only.portrait-controls .play-dock .hand-title:has(#pass[hidden]) {
   display: none;
 }
 body.table-only.portrait-controls :is(#hand, #opponent-hand) {
@@ -243,8 +243,10 @@ body.table-only.portrait-controls :is(#hand, #opponent-hand) {
   overflow-x: auto;
 }
 body.table-only.portrait-controls :is(.player-row, .opponent-row) { justify-content: safe center; }
+body.table-only.portrait-controls .play-dock { --turn-action-height: 34px; }
+body.table-only.portrait-controls.large .play-dock { --turn-action-height: 38px; }
 body.table-only.portrait-controls .game :is(.turn-actions, #choices) > button {
-  min-height: max(34px, calc(1lh + 10px));
+  min-height: var(--turn-action-height);
   padding-block: 0;
   white-space: nowrap;
 }
@@ -270,6 +272,8 @@ body.table-only.landscape-controls .game .play-dock .hand-title {
 }
 
 @media (orientation: landscape) and (max-height: 560px) {
+  body.table-only .play-dock { --turn-action-height: 30px; }
+  body.table-only.large .play-dock { --turn-action-height: 34px; }
   body.table-only .game .play-dock:has(#continue[hidden]) {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -282,7 +286,7 @@ body.table-only.landscape-controls .game .play-dock .hand-title {
   body.table-only .game .play-dock .hand-title {
     padding-block: 0;
   }
-  body.table-only .game .play-dock:has(#choices:not(:empty)) .hand-title:has(#draw:disabled),
+  body.table-only .game .play-dock .hand-title:has(#pass[hidden]),
   body.table-only .game .play-dock .round-actions:has(#continue[hidden]) {
     display: none;
   }
@@ -294,7 +298,7 @@ body.table-only.landscape-controls .game .play-dock .hand-title {
   }
   body.table-only .game .play-dock :is(.turn-actions, #choices) > button {
     flex: none;
-    min-height: max(30px, calc(1lh + 8px));
+    min-height: var(--turn-action-height);
     padding-block: 0;
     white-space: nowrap;
   }
@@ -303,6 +307,10 @@ body.table-only.landscape-controls .game .play-dock .hand-title {
 #choices .place-direction { display: none; }
 
 @media (orientation: portrait) and (max-width: 640px), (orientation: landscape) and (max-height: 560px) {
+  body.table-only .play-dock:has(#hand .playable) #choices:empty {
+    display: flex;
+    min-height: var(--turn-action-height, 34px);
+  }
   body.table-only .game #choices:not(:empty) {
     flex-wrap: nowrap;
     justify-content: center;
