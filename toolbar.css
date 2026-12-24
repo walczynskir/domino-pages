@@ -1,19 +1,11 @@
-body .game-toolbar > .game-tools > button {
-  color: var(--ink);
-  background: var(--paper);
-  border-color: var(--line);
-}
 body.table-only .game-column > .game-toolbar {
   display: flex;
   align-items: center;
   flex-wrap: nowrap;
   width: 100%;
   align-self: stretch;
-  background: var(--paper);
-  padding: 8px 0;
+  padding-inline: 0;
   margin: 0 0 4px;
-  border: 0;
-  border-radius: var(--radius);
   overflow-y: visible;
 }
 body.table-only .game .scoreboard {

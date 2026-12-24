@@ -156,7 +156,7 @@ header .gc-preference-fields{grid-column:1/-1;grid-row:2}
 #opponent-hand.revealed .tile{padding:2px}
 #opponent-hand.revealed .half{width:21px;height:21px;padding:2px;gap:1px}
 /* Native dropdown options should follow the active palette rather than the OS accent. */
-select{color-scheme:light;accent-color:var(--accent)}
+select:where(:not(.gc-game-header *, .shared-settings *)){color-scheme:light;accent-color:var(--accent)}
 select option{background:var(--paper);color:var(--ink)}
 select option:checked{background:var(--accent);color:#fff}
 :root[data-theme="contrast"] select option:checked{background:#111;color:#fff}
@@ -413,10 +413,6 @@ html[dir="rtl"] .eyebrow{letter-spacing:normal}
   font-size: 20px;
   line-height: 1;
 }
-#fullscreen[aria-pressed="true"] {
-  border-color: var(--accent);
-  background: var(--wash);
-}
 .table-only .layout {
   display: block;
 }
@@ -562,10 +558,6 @@ html[dir="rtl"] .eyebrow{letter-spacing:normal}
   .table-only .turn-actions {
     justify-content: center;
   }
-}
-
-:is([data-theme="ink"], [data-theme="porcelain"]) :is(header, .game-toolbar) :is(button:not(.primary), select):not(:disabled) {
-  border-color: var(--palette-control-line);
 }
 
 /* Keep the stone face and pips on the same palette as the table. */
@@ -815,8 +807,8 @@ html[dir="rtl"] .eyebrow{letter-spacing:normal}
   .table-only .game { display: contents; }
   .table-only:where(:not([data-gc-toolbar-floating])) .game-toolbar {
     grid-area: 1 / 1 / -1 / 2;
-    background: var(--paper);
-    border-inline-end: 1px solid var(--line);
+    background: var(--gc-toolbar-paper);
+    border-inline-end: 1px solid var(--gc-toolbar-line);
     padding-inline: 4px;
     flex-wrap: wrap;
     justify-content: center;
