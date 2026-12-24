@@ -1,7 +1,7 @@
-import { bindGamePageFullscreen } from './vendor/games-chest-ui/game-page.js?v=1.15.0-85c30b876e3b';
-import { bindSettingsInfo, mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?v=1.15.0-85c30b876e3b';
-import { mountHistoryPanel } from './vendor/games-chest-ui/history-panel.js?v=1.15.0-85c30b876e3b';
-import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=1.15.0-85c30b876e3b';
+import { bindGamePageFullscreen } from './vendor/games-chest-ui/game-page.js?v=1.18.0-3e01e762e8a9';
+import { bindSettingsInfo, mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?v=1.18.0-3e01e762e8a9';
+import { mountHistoryPanel } from './vendor/games-chest-ui/history-panel.js?v=1.18.0-3e01e762e8a9';
+import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=1.18.0-3e01e762e8a9';
 (() => {
   'use strict';
   const G = DominoGame, E = DominoEngine, $ = id => document.getElementById(id);
@@ -847,20 +847,24 @@ import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=1.15.0-85
     const tools = toolbar.querySelector('.game-tools');
     const picker = $('game-picker-button');
     const feedback = document.querySelector('.move-feedback');
+    const rail = document.querySelector('.match-rail');
+    const floating = document.body.hasAttribute('data-gc-toolbar-floating');
+    const host = floating ? rail : toolbar;
+    rail.hidden = !sidebar || !floating;
     if (sidebar) {
       if ($('redo').nextElementSibling !== picker) $('redo').after(picker);
-      if (scoreboard.parentElement !== toolbar) toolbar.prepend(scoreboard);
+      if (scoreboard.parentElement !== host) host.prepend(scoreboard);
       const statusBar = $('status').parentElement;
       if (feedback.parentElement !== statusBar) statusBar.append(feedback);
     } else {
       if (tools.firstElementChild !== picker) tools.prepend(picker);
-      if (scoreboard.parentElement === toolbar) document.querySelector('.game').prepend(scoreboard);
+      if (scoreboard.parentElement !== document.querySelector('.game')) document.querySelector('.game').prepend(scoreboard);
       if (feedback.parentElement === $('status').parentElement) {
         document.querySelector('.play-dock').before(feedback);
       }
     }
     historyShelf.toggleAttribute('data-gc-history-rail', sidebar);
-    historyPanel.placeIn(sidebar ? toolbar : gameColumn);
+    historyPanel.placeIn(sidebar ? host : gameColumn);
     if (portraitChanged) {
       placePoolTray();
     }
@@ -870,6 +874,7 @@ import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=1.15.0-85
     }
     refreshToolbar();
   }
+  toolbar.addEventListener('gc-toolbar-layout', fitToolbar);
   window.addEventListener('resize', fitToolbar);
 
   document.addEventListener('gc-welcome-open', () => clearTimeout(timer));

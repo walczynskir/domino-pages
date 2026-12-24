@@ -61,7 +61,7 @@ body.table-only.landscape-controls .game-column {
   block-size: calc(100dvh - max(4px, env(safe-area-inset-top)) - max(4px, env(safe-area-inset-bottom)));
   grid-template-rows: auto auto minmax(0, 1fr);
 }
-body.table-only.landscape-controls .game-toolbar .scoreboard {
+body.table-only.landscape-controls:not([data-gc-toolbar-floating]) .game-toolbar .scoreboard {
   display: flex;
   align-items: stretch;
   flex: none;
@@ -72,46 +72,46 @@ body.table-only.landscape-controls .game-toolbar .scoreboard {
   line-height: 1.3;
   border-bottom: 1px solid var(--line);
 }
-body.table-only.landscape-controls .game-toolbar .scoreboard > div:not(.target) {
+body.table-only.landscape-controls:not([data-gc-toolbar-floating]) .game-toolbar .scoreboard > div:not(.target) {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   text-align: start;
   align-items: baseline;
   overflow-wrap: anywhere;
 }
-body.table-only.landscape-controls .game-toolbar .scoreboard strong { font-size: 19px; }
-body.table-only.landscape-controls .game-toolbar .scoreboard span { font-size: 10px; }
-body.table-only.landscape-controls .game-toolbar .scoreboard .target {
+body.table-only.landscape-controls:not([data-gc-toolbar-floating]) .game-toolbar .scoreboard strong { font-size: 19px; }
+body.table-only.landscape-controls:not([data-gc-toolbar-floating]) .game-toolbar .scoreboard span { font-size: 10px; }
+body.table-only.landscape-controls:not([data-gc-toolbar-floating]) .game-toolbar .scoreboard .target {
   order: 1;
   align-items: flex-start;
   text-align: start;
 }
-body.table-only.landscape-controls .game-toolbar #match-total { display: none; }
-body.table-only.landscape-controls .game-toolbar #match-total-compact { display: inline; }
-body.table-only.landscape-controls .game-toolbar #declaration-errors {
+body.table-only.landscape-controls:not([data-gc-toolbar-floating]) .game-toolbar #match-total { display: none; }
+body.table-only.landscape-controls:not([data-gc-toolbar-floating]) .game-toolbar #match-total-compact { display: inline; }
+body.table-only.landscape-controls:not([data-gc-toolbar-floating]) .game-toolbar #declaration-errors {
   grid-column: 1 / -1;
   justify-self: start;
 }
-body.table-only.landscape-controls .game-toolbar .gc-new-game__label {
+body.table-only.landscape-controls:not([data-gc-toolbar-floating]) .game-toolbar .gc-new-game__label {
   display: inline;
   overflow-wrap: anywhere;
 }
-body.table-only.landscape-controls .game-toolbar .gc-new-game__plus { display: none; }
-body.table-only.landscape-controls .game-toolbar #new-game {
+body.table-only.landscape-controls:not([data-gc-toolbar-floating]) .game-toolbar .gc-new-game__plus { display: none; }
+body.table-only.landscape-controls:not([data-gc-toolbar-floating]) .game-toolbar #new-game {
   flex: 1;
   min-height: 44px;
   padding: 4px;
   white-space: normal;
   font-size: 12px;
 }
-body.table-only.landscape-controls .game-toolbar .game-tools {
+body.table-only.landscape-controls:not([data-gc-toolbar-floating]) .game-toolbar .game-tools {
   display: grid;
   grid-template-columns: repeat(2, minmax(44px, 1fr));
   gap: 4px;
   margin: 0;
   width: 100%;
 }
-body.table-only.landscape-controls .game-toolbar .game-tools > button {
+body.table-only.landscape-controls:not([data-gc-toolbar-floating]) .game-toolbar .game-tools > button {
   width: 44px;
   height: 44px;
   min-height: 44px;
@@ -372,12 +372,51 @@ body.table-only.landscape-controls .round-actions #continue {
     gap: 2px;
     padding-block: 2px;
   }
-  body.table-only.landscape-controls .game-toolbar .scoreboard {
+  body.table-only.landscape-controls:not([data-gc-toolbar-floating]) .game-toolbar .scoreboard {
     gap: 0;
     padding-block: 0;
     line-height: 1.15;
   }
-  body.table-only.landscape-controls .game-toolbar .game-tools {
+  body.table-only.landscape-controls:not([data-gc-toolbar-floating]) .game-toolbar .game-tools {
     gap: 2px 4px;
   }
 }
+
+/* Keep match information and the two drawers beside the board. */
+body.landscape-controls[data-gc-toolbar-floating] .game-column {
+  --gc-page-rail-width: 82px;
+}
+.match-rail:not([hidden]) {
+  grid-area: 1 / 1 / -1 / 2;
+  min-block-size: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 4px;
+  background: var(--paper);
+  border-radius: var(--radius);
+}
+body.landscape-controls[data-gc-toolbar-floating] .match-rail .scoreboard {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  min-block-size: 0;
+  overflow-y: auto;
+  padding: 50px 3px 4px;
+  gap: 4px;
+  line-height: 1.15;
+  margin: 0;
+}
+.match-rail .scoreboard .gc-toolbar-toggle {
+  inset-block-start: 3px;
+  inset-inline-start: calc(50% - 22px);
+}
+.match-rail .scoreboard > div { text-align: center; overflow-wrap: anywhere; }
+.match-rail .scoreboard strong { font-size: 1.1rem; }
+.match-rail .scoreboard :is(span, small) { font-size: .75rem; }
+.match-rail .scoreboard .target { order: 1; align-items: center; }
+.match-rail #match-total { display: none; }
+.match-rail #match-total-compact { display: inline; }
+.match-rail .gc-history-panel__triggers { grid-template-columns: minmax(0, 1fr); }
+.match-rail .gc-history-panel { flex: none; }
+:root[dir="rtl"] .match-rail { direction: rtl; }
