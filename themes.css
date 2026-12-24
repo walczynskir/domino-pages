@@ -807,8 +807,6 @@ html[dir="rtl"] .eyebrow{letter-spacing:normal}
   .table-only .game { display: contents; }
   .table-only:where(:not([data-gc-toolbar-floating])) .game-toolbar {
     grid-area: 1 / 1 / -1 / 2;
-    background: var(--gc-toolbar-paper);
-    border-inline-end: 1px solid var(--gc-toolbar-line);
     padding-inline: 4px;
     flex-wrap: wrap;
     justify-content: center;
