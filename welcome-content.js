@@ -1,6 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
   const introduction = {
-    pl: "Naciśnij „+”, aby zacząć grę. Wybierz kostkę i dołóż ją do końca z taką samą liczbą oczek. Gdy nie masz pasującej kostki, dobierz ją. Staraj się opróżnić rękę.",
+    pl: "Naciśnij „+”, aby zacząć grę. Dołóż kość do końca z taką samą liczbą oczek. Gdy żadna kość nie pasuje, dobierz kolejną. Zdobądź 150 punktów przed komputerem.",
     en: "Press “+” to start. Choose a tile and match its pips to an open end. Draw when no tile fits. Try to empty your hand.",
     de: "Starte mit „+“. Wähle einen Stein und lege ihn an ein offenes Ende mit derselben Augenzahl. Ziehe einen Stein, wenn keiner passt. Versuche, alle deine Steine abzulegen.",
     es: "Pulsa «+» para empezar. Elige una ficha y colócala en un extremo con el mismo número de puntos. Roba si no tienes ninguna ficha que encaje. Intenta quedarte sin fichas.",

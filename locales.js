@@ -121,7 +121,7 @@
       "Комп’ютер добрав кісточки"
     ],
     "Advanced": [
-      "Advanced",
+      "Zaawansowany",
       "Advanced",
       "Avanzado",
       "Fortgeschritten",
@@ -672,17 +672,17 @@
       "Vincitore della mano",
       "Переможець раунду"
     ],
-    "Tied block: no remainder points. An alternative rule will be defined later.": [
-      "Remisowa blokada: bez punktów za resztę. Wariant alternatywny ustalimy później.",
-      "Tied block: no remainder points. An alternative rule will be defined later.",
-      "Bloqueo empatado: sin puntos por resto. La alternativa se definirá más adelante.",
-      "Blockade bei Gleichstand: keine Restpunkte. Eine Alternative folgt später.",
-      "封局平手不计余牌分，其他规则稍后确定。",
-      "अवरुद्ध खेल में बराबरी: शेष अंक नहीं। वैकल्पिक नियम बाद में तय होगा।",
-      "Blocage à égalité : aucun point de reste. Une autre règle sera définie plus tard.",
-      "تعادل الانسداد: لا نقاط للباقي. ستُحدّد قاعدة بديلة لاحقًا.",
-      "Blocco in parità: nessun punto resto. Una regola alternativa sarà definita in seguito.",
-      "Нічия при блокуванні: без очок за залишок. Альтернативне правило визначимо пізніше."
+    "If a blocked round ends in a tie, neither player scores for the remaining tiles.": [
+      "Jeśli runda kończy się blokadą i remisem, nikt nie dostaje punktów za pozostałe kości.",
+      "If a blocked round ends in a tie, neither player scores for the remaining tiles.",
+      "Si el bloqueo acaba en empate, nadie puntúa por las fichas restantes.",
+      "Bei einem Unentschieden nach einer Blockade erhält niemand Restpunkte.",
+      "封局时若双方平局，均不计余牌分。",
+      "अगर खेल रुकने पर दोनों के अंक बराबर हैं, तो बची हुई गोटियों के अंक किसी को नहीं मिलते।",
+      "En cas d’égalité après un blocage, personne ne marque de points pour les dominos restants.",
+      "إذا انتهت الجولة بالتعادل عند انسداد اللعب، فلا يحصل أي لاعب على نقاط القطع المتبقية.",
+      "In caso di parità dopo un blocco, nessuno riceve punti per le tessere rimaste.",
+      "Якщо раунд завершується блокуванням і нічиєю, ніхто не отримує очок за решту кісточок."
     ],
     "Show progress": [
       "Pokazuj postępy",
@@ -793,7 +793,7 @@
       "Комп’ютер обирає хід…"
     ],
     "Choose a tile, declare if needed, then click a highlighted end. You can also drag the tile.": [
-      "Wybierz kość, zamelduj jeśli trzeba i kliknij podświetlony koniec. Możesz też przeciągnąć kość.",
+      "Wybierz kość, w razie potrzeby zamelduj punkty i kliknij podświetlony koniec. Możesz też przeciągnąć kość.",
       "Choose a tile, declare if needed, then click a highlighted end. You can also drag the tile.",
       "Elige una ficha, anuncia si procede y pulsa un extremo resaltado. También puedes arrastrarla.",
       "Wähle einen Stein, melde bei Bedarf und klicke auf ein markiertes Ende. Du kannst den Stein auch ziehen.",
@@ -961,7 +961,7 @@
       "Униз"
     ],
     "left arm": [
-      "left arm",
+      "lewe ramię",
       "left arm",
       "rama izquierda",
       "linker Arm",
@@ -973,7 +973,7 @@
       "ліва гілка"
     ],
     "right arm": [
-      "right arm",
+      "prawe ramię",
       "right arm",
       "rama derecha",
       "rechter Arm",
@@ -985,7 +985,7 @@
       "права гілка"
     ],
     "upper arm": [
-      "upper arm",
+      "górne ramię",
       "upper arm",
       "rama superior",
       "oberer Arm",
@@ -997,7 +997,7 @@
       "верхня гілка"
     ],
     "top arm": [
-      "top arm",
+      "górne ramię",
       "top arm",
       "rama superior",
       "oberer Arm",
@@ -1009,7 +1009,7 @@
       "верхня гілка"
     ],
     "bottom arm": [
-      "bottom arm",
+      "dolne ramię",
       "bottom arm",
       "rama inferior",
       "unterer Arm",
@@ -1249,7 +1249,7 @@
       "Високий контраст"
     ],
     "Version": [
-      "Version",
+      "Wersja",
       "Version",
       "Versión",
       "Version",
@@ -1261,7 +1261,7 @@
       "Версія"
     ],
     "first preview": [
-      "first preview",
+      "pierwszy podgląd",
       "first preview",
       "vista previa",
       "erste Vorschau",
@@ -1273,7 +1273,7 @@
       "перший перегляд"
     ],
     "Games": [
-      "Games",
+      "Gry",
       "Games",
       "Partidas",
       "Spiele",
@@ -1285,7 +1285,7 @@
       "Партії"
     ],
     "last tile played": [
-      "last tile played",
+      "ostatnio wyłożona kość",
       "last tile played",
       "última ficha colocada",
       "zuletzt gelegter Stein",
@@ -1297,7 +1297,7 @@
       "остання викладена кісточка"
     ],
     "Last tile played": [
-      "Last tile played",
+      "Ostatnie dołożenie",
       "Last tile played",
       "Última ficha colocada",
       "Letzter Stein",
@@ -1309,7 +1309,7 @@
       "Останнє доєднання"
     ],
     "Board zoom": [
-      "Board zoom",
+      "Powiększenie planszy",
       "Board zoom",
       "Ampliación del tablero",
       "Brett vergrößern",
@@ -1321,7 +1321,7 @@
       "Масштаб поля"
     ],
     "Domino board": [
-      "Domino board",
+      "Plansza domino",
       "Domino board",
       "Tablero de dominó",
       "Dominobrett",
@@ -1333,7 +1333,7 @@
       "Поле доміно"
     ],
     "Zoom out by 10%": [
-      "Zoom out by 10%",
+      "Pomniejsz planszę o 10%",
       "Zoom out by 10%",
       "Reducir un 10%",
       "Um 10% verkleinern",
@@ -1345,7 +1345,7 @@
       "Зменшити на 10%"
     ],
     "Zoom in by 10%": [
-      "Zoom in by 10%",
+      "Powiększ planszę o 10%",
       "Zoom in by 10%",
       "Ampliar un 10%",
       "Um 10% vergrößern",
@@ -1357,7 +1357,7 @@
       "Збільшити на 10%"
     ],
     "How do you want to place the tile?": [
-      "How do you want to place the tile?",
+      "Jak dołożyć kość?",
       "How do you want to place the tile?",
       "¿Cómo quieres colocar la ficha?",
       "Wie möchtest du den Stein anlegen?",
@@ -1369,7 +1369,7 @@
       "Як хочеш докласти кісточку?"
     ],
     "Choose your declaration before confirming the move. The tile has not been placed yet.": [
-      "Choose your declaration before confirming the move. The tile has not been placed yet.",
+      "Przed zatwierdzeniem ruchu zdecyduj, czy chcesz zameldować punkty. Kość nie została jeszcze dołożona.",
       "Choose your declaration before confirming the move. The tile has not been placed yet.",
       "Elige el anuncio antes de confirmar. La ficha aún no se ha colocado.",
       "Wähle die Ansage vor dem Bestätigen. Der Stein wurde noch nicht gelegt.",
@@ -1381,7 +1381,7 @@
       "Обери оголошення перед підтвердженням. Кісточку ще не викладено."
     ],
     "Place without declaring": [
-      "Place without declaring",
+      "Dołóż bez meldunku",
       "Place without declaring",
       "Colocar sin anunciar",
       "Ohne Ansage anlegen",
@@ -1393,7 +1393,7 @@
       "Докласти без оголошення"
     ],
     "Declare and place": [
-      "Declare and place",
+      "Melduję i dokładam",
       "Declare and place",
       "Anunciar y colocar",
       "Ansagen und anlegen",
@@ -1405,7 +1405,7 @@
       "Оголосити й докласти"
     ],
     "How to play": [
-      "How to play",
+      "Jak grać?",
       "How to play",
       "Cómo jugar",
       "Spielanleitung",
@@ -1417,7 +1417,7 @@
       "Як грати"
     ],
     "No move? Draw up to 2 tiles or pass. A matching drawn tile must be played.": [
-      "No move? Draw up to 2 tiles or pass. A matching drawn tile must be played.",
+      "Nie masz ruchu? Dobierz najwyżej dwie kości lub spasuj. Jeśli dobrana kość pasuje, musisz ją zagrać.",
       "No move? Draw up to 2 tiles or pass. A matching drawn tile must be played.",
       "¿Sin jugada? Roba hasta 2 fichas o pasa. Debes jugar una ficha compatible robada.",
       "Kein Zug? Ziehe bis zu 2 Steine oder passe. Ein passender gezogener Stein muss gespielt werden.",
@@ -1428,8 +1428,9 @@
       "Nessuna mossa? Pesca fino a 2 tessere o passa. Una tessera pescata compatibile va giocata.",
       "Немає ходу? Добери до 2 кісточок або пасуй. Відповідну добрану кісточку треба зіграти."
     ],
+    "Contrast": ["Kontrast", "Contrast", "Contraste", "Kontrast", "对比度", "कंट्रास्ट", "Contraste", "التباين", "Contrasto", "Контраст"],
     "◐ Contrast": [
-      "◐ Contrast",
+      "◐ Kontrast",
       "◐ Contrast",
       "◐ Contraste",
       "◐ Kontrast",
@@ -1441,7 +1442,7 @@
       "◐ Контраст"
     ],
     "Computer skill": [
-      "Computer skill",
+      "Poziom komputera",
       "Computer skill",
       "Nivel del ordenador",
       "Spielstärke des Computers",
@@ -1453,7 +1454,7 @@
       "Рівень комп’ютера"
     ],
     "Beginner": [
-      "Beginner",
+      "Początkujący",
       "Beginner",
       "Principiante",
       "Anfänger",
@@ -1465,7 +1466,7 @@
       "Початківець"
     ],
     "Intermediate": [
-      "Intermediate",
+      "Średni",
       "Intermediate",
       "Intermedio",
       "Mittel",
@@ -1477,7 +1478,7 @@
       "Середній"
     ],
     "Beginner plays more casually, intermediate sometimes misses a better move, advanced prioritizes scoring most strongly. Applies to the next computer move.": [
-      "Beginner plays more casually, intermediate sometimes misses a better move, advanced prioritizes scoring most strongly. Applies to the next computer move.",
+      "Początkujący gra swobodniej, średni czasem pomija lepszy ruch, a zaawansowany przede wszystkim szuka punktów. Zmiana obowiązuje od następnego ruchu komputera.",
       "Beginner plays more casually, intermediate sometimes misses a better move, advanced prioritizes scoring most strongly. Applies to the next computer move.",
       "El principiante juega con más libertad, el intermedio puede pasar por alto mejores jugadas y el avanzado prioriza los puntos. Se aplica a la próxima jugada del ordenador.",
       "Anfänger spielt lockerer, Mittel übersieht manchmal bessere Züge, Fortgeschritten sucht am stärksten nach Punkten. Gilt ab dem nächsten Computerzug.",
@@ -1489,7 +1490,7 @@
       "Початківець грає вільніше, середній іноді пропускає кращі ходи, досвідчений найактивніше шукає очки. Діє з наступного ходу комп’ютера."
     ],
     "Automatic declarations": [
-      "Automatic declarations",
+      "Automatyczne meldowanie",
       "Automatic declarations",
       "Anuncios automáticos",
       "Automatische Ansagen",
@@ -1501,7 +1502,7 @@
       "Автоматичне оголошення"
     ],
     "Off: declare before placing a tile. A reminder after the move shows any points lost. False declarations count after placement; the counter resets in a new game.": [
-      "Off: declare before placing a tile. A reminder after the move shows any points lost. False declarations count after placement; the counter resets in a new game.",
+      "Gdy ta opcja jest wyłączona, zamelduj punkty przed dołożeniem kości. Po ruchu zobaczysz, ile punktów przepadło z powodu braku meldunku. Błędne meldunki liczą się od chwili dołożenia kości. Licznik zeruje się na początku partii.",
       "Off: declare before placing a tile. A reminder after the move shows any points lost. False declarations count after placement; the counter resets in a new game.",
       "Desactivado: anuncia antes de colocar. Después se muestran los puntos perdidos. Los anuncios erróneos cuentan al colocar; el contador se reinicia en cada partida.",
       "Aus: Vor dem Anlegen ansagen. Nach dem Zug werden entgangene Punkte angezeigt. Falsche Ansagen zählen erst nach dem Anlegen; der Zähler wird bei einem neuen Spiel zurückgesetzt.",
@@ -1513,7 +1514,7 @@
       "Вимкнено: оголошуй перед доєднанням. Після ходу буде повідомлення про втрачені очки. Помилки рахуються після викладання; лічильник обнуляється в новій партії."
     ],
     "On: points are awarded automatically, with no declarations or false declaration penalties. A good choice for beginners.": [
-      "On: points are awarded automatically, with no declarations or false declaration penalties. A good choice for beginners.",
+      "Gdy ta opcja jest włączona, punkty naliczają się automatycznie. Nie musisz ich meldować i nie grożą Ci kary za błędne meldunki. To dobre rozwiązanie na początek.",
       "On: points are awarded automatically, with no declarations or false declaration penalties. A good choice for beginners.",
       "Activado: los puntos se suman automáticamente, sin anuncios ni penalizaciones por errores. Recomendado para principiantes.",
       "An: Punkte werden automatisch vergeben, ohne Ansagen oder Ansagestrafen. Gut für Anfänger.",
@@ -1525,7 +1526,7 @@
       "Увімкнено: очки нараховуються автоматично, без оголошень і штрафів за них. Добре для початківців."
     ],
     "False declaration penalty": [
-      "False declaration penalty",
+      "Kara za błędny meldunek",
       "False declaration penalty",
       "Penalización por anuncio erróneo",
       "Strafe für falsche Ansage",
@@ -1537,7 +1538,7 @@
       "Штраф за хибне оголошення"
     ],
     "No penalty": [
-      "No penalty",
+      "Bez kary",
       "No penalty",
       "Sin penalización",
       "Keine Strafe",
@@ -1549,7 +1550,7 @@
       "Без штрафу"
     ],
     "−5 points (minimum 0)": [
-      "−5 points (minimum 0)",
+      "−5 punktów (nie mniej niż 0)",
       "−5 points (minimum 0)",
       "−5 puntos (mínimo 0)",
       "−5 Punkte (mindestens 0)",
@@ -1561,7 +1562,7 @@
       "−5 очок (мінімум 0)"
     ],
     "3 errors = game lost": [
-      "3 errors = game lost",
+      "3 błędy = przegrana partia",
       "3 errors = game lost",
       "3 errores = partida perdida",
       "3 Fehler = Spiel verloren",
@@ -1573,7 +1574,7 @@
       "3 помилки = програна партія"
     ],
     "False declarations": [
-      "False declarations",
+      "Błędne meldunki",
       "False declarations",
       "Anuncios erróneos",
       "Falsche Ansagen",
@@ -1585,7 +1586,7 @@
       "Хибні оголошення"
     ],
     "Next error loses the game!": [
-      "Next error loses the game!",
+      "Następny błąd oznacza przegraną!",
       "Next error loses the game!",
       "¡El próximo error supone perder la partida!",
       "Der nächste Fehler verliert das Spiel!",
@@ -1597,7 +1598,7 @@
       "Наступна помилка означає поразку!"
     ],
     "Mandatory drawing": [
-      "Mandatory drawing",
+      "Obowiązkowe dobieranie",
       "Mandatory drawing",
       "Robo obligatorio",
       "Ziehen ist Pflicht",
@@ -1609,7 +1610,7 @@
       "Обов’язковий добір"
     ],
     "Without a move, draw up to 2 tiles. Turn off to allow passing without drawing.": [
-      "Without a move, draw up to 2 tiles. Turn off to allow passing without drawing.",
+      "Gdy nie możesz wykonać ruchu, dobierz najwyżej dwie kości. Wyłącz tę opcję, aby móc spasować bez dobierania.",
       "Without a move, draw up to 2 tiles. Turn off to allow passing without drawing.",
       "Sin jugada, roba hasta 2 fichas. Desactiva para poder pasar sin robar.",
       "Ohne Zug bis zu 2 Steine ziehen. Ausschalten erlaubt Passen ohne Ziehen.",
@@ -1621,7 +1622,7 @@
       "Без ходу добери до 2 кісточок. Вимкнення дозволяє пас без добору."
     ],
     "Opening scores only with a double (5–5)": [
-      "Opening scores only with a double (5–5)",
+      "Na otwarcie punktuje tylko dublet 5–5",
       "Opening scores only with a double (5–5)",
       "La apertura solo puntúa con doble (5–5)",
       "Eröffnung punktet nur mit Doppelstein (5–5)",
@@ -1633,7 +1634,7 @@
       "Відкриття дає очки лише дублем (5–5)"
     ],
     "Draw pool": [
-      "Draw pool",
+      "Pula kości",
       "Draw pool",
       "Para robar",
       "Zum Ziehen",
@@ -1685,7 +1686,7 @@
       "Історія гри"
     ],
     "Public moves and draw counts. Latest events first.": [
-      "Public moves and draw counts. Latest events first.",
+      "Historia pokazuje ruchy obu graczy i liczbę dobranych kości. Najnowsze zdarzenia są na górze.",
       "Public moves and draw counts. Latest events first.",
       "Jugadas públicas y cantidad de fichas robadas. Lo más reciente primero.",
       "Öffentliche Züge und Anzahl gezogener Steine. Neueste Ereignisse zuerst.",
@@ -1697,7 +1698,7 @@
       "Відкриті ходи й кількість добору. Найновіші події вгорі."
     ],
     "Declared": [
-      "Declared",
+      "Zameldowano",
       "Declared",
       "Anunciado",
       "Angesagt",
@@ -1709,7 +1710,7 @@
       "Оголошено"
     ],
     "Declare": [
-      "Declare",
+      "Melduję",
       "Declare",
       "Anunciar",
       "Ansagen",
@@ -1721,7 +1722,7 @@
       "Оголосити"
     ],
     "Declared.": [
-      "Declared.",
+      "Meldunek.",
       "Declared.",
       "Anunciado.",
       "Angesagt.",
@@ -1733,7 +1734,7 @@
       "Оголошено."
     ],
     "your remainder bonus": [
-      "your remainder bonus",
+      "reszta dla Ciebie",
       "your remainder bonus",
       "tu bonificación por resto",
       "deine Restpunkte",
@@ -1745,7 +1746,7 @@
       "твоя премія за залишок"
     ],
     "No matching tile. No available tiles — pass.": [
-      "No matching tile. No available tiles — pass.",
+      "Nie masz pasującej kości. Pula jest wyczerpana, więc spasuj.",
       "No matching tile. No available tiles — pass.",
       "Sin ficha compatible ni disponibles: pasa.",
       "Kein passender Stein. Vorrat leer — passen.",
@@ -1757,7 +1758,7 @@
       "Немає відповідної чи доступної кісточки — пас."
     ],
     "The first drawn tile does not fit. Draw a second tile.": [
-      "The first drawn tile does not fit. Draw a second tile.",
+      "Pierwsza dobrana kość nie pasuje. Dobierz drugą.",
       "The first drawn tile does not fit. Draw a second tile.",
       "La primera ficha robada no encaja. Roba la segunda.",
       "Der erste gezogene Stein passt nicht. Ziehe den zweiten.",
@@ -1769,7 +1770,7 @@
       "Перша добрана кісточка не підходить. Добери другу."
     ],
     "No matching tile. Draw one tile.": [
-      "No matching tile. Draw one tile.",
+      "Nie masz pasującej kości. Dobierz jedną.",
       "No matching tile. Draw one tile.",
       "No hay ficha compatible. Roba una.",
       "Kein passender Stein. Ziehe einen Stein.",
@@ -1781,7 +1782,7 @@
       "Немає відповідної кісточки. Добери одну."
     ],
     "No matching tile. Draw tiles or pass.": [
-      "No matching tile. Draw tiles or pass.",
+      "Nie masz pasującej kości. Dobierz lub spasuj.",
       "No matching tile. Draw tiles or pass.",
       "Sin ficha compatible. Roba o pasa.",
       "Kein passender Stein. Ziehen oder passen.",
@@ -1793,7 +1794,7 @@
       "Немає відповідної кісточки. Добери або пасуй."
     ],
     "no points": [
-      "no points",
+      "bez punktów",
       "no points",
       "sin puntos",
       "keine Punkte",
@@ -1805,7 +1806,7 @@
       "без очок"
     ],
     "No points.": [
-      "No points.",
+      "Bez punktów.",
       "No points.",
       "Sin puntos.",
       "Keine Punkte.",
@@ -1817,7 +1818,7 @@
       "Без очок."
     ],
     "not declared": [
-      "not declared",
+      "bez meldunku",
       "not declared",
       "sin anunciar",
       "nicht angesagt",
@@ -1829,7 +1830,7 @@
       "без оголошення"
     ],
     "Not declared": [
-      "Not declared",
+      "Brak meldunku",
       "Not declared",
       "Sin anunciar",
       "Nicht angesagt",
@@ -1841,7 +1842,7 @@
       "Не оголошено"
     ],
     "points lost": [
-      "points lost",
+      "utraconych punktów",
       "points lost",
       "puntos perdidos",
       "Punkte verloren",
@@ -1853,7 +1854,7 @@
       "очок втрачено"
     ],
     "You forgot to declare": [
-      "You forgot to declare",
+      "Brak meldunku",
       "You forgot to declare",
       "Olvidaste anunciar",
       "Du hast die Ansage vergessen",
@@ -1865,7 +1866,7 @@
       "Ти забув оголосити"
     ],
     "Forfeit after three false declarations.": [
-      "Forfeit after three false declarations.",
+      "Przegrana za trzy błędne meldunki.",
       "Forfeit after three false declarations.",
       "Derrota por tres anuncios erróneos.",
       "Verloren durch drei falsche Ansagen.",
@@ -1877,7 +1878,7 @@
       "Поразка за три хибні оголошення."
     ],
     "False declaration — this move scores no points.": [
-      "False declaration — this move scores no points.",
+      "Błędny meldunek. Ten ruch nie daje punktów.",
       "False declaration — this move scores no points.",
       "Anuncio erróneo: esta jugada no puntúa.",
       "Falsche Ansage — dieser Zug bringt keine Punkte.",
@@ -1889,7 +1890,7 @@
       "Хибне оголошення — цей хід не дає очок."
     ],
     "Penalty": [
-      "Penalty",
+      "Kara",
       "Penalty",
       "Penalización",
       "Strafe",
@@ -1901,7 +1902,7 @@
       "Штраф"
     ],
     "Draw tile": [
-      "Draw tile",
+      "Dobierz kość",
       "Draw tile",
       "Robar ficha",
       "Stein ziehen",
@@ -1913,7 +1914,7 @@
       "Добрати кісточку"
     ],
     "Pass": [
-      "Pass",
+      "Pas",
       "Pass",
       "Pasar",
       "Passen",
@@ -1925,7 +1926,7 @@
       "Пас"
     ],
     "Pass without drawing": [
-      "Pass without drawing",
+      "Pas bez dobierania",
       "Pass without drawing",
       "Pasar sin robar",
       "Ohne Ziehen passen",
@@ -1937,7 +1938,7 @@
       "Пас без добору"
     ],
     "played": [
-      "played",
+      "dołożenie",
       "played",
       "colocó",
       "gelegt",
@@ -1949,7 +1950,7 @@
       "доклав"
     ],
     "Drew": [
-      "Drew",
+      "Dobór",
       "Drew",
       "Robó",
       "Gezogen",
@@ -1961,7 +1962,7 @@
       "Добрано"
     ],
     "drew": [
-      "drew",
+      "dobór",
       "drew",
       "robó",
       "gezogen",
@@ -1973,7 +1974,7 @@
       "добрано"
     ],
     "tile": [
-      "tile",
+      "kość",
       "tile",
       "ficha",
       "Stein",
@@ -1985,7 +1986,7 @@
       "кісточка"
     ],
     "tiles": [
-      "tiles",
+      "kości",
       "tiles",
       "fichas",
       "Steine",
@@ -2009,7 +2010,7 @@
       "Хибне оголошення."
     ],
     "Game forfeited after three errors.": [
-      "Game forfeited after three errors.",
+      "Przegrana partia za trzy błędy.",
       "Game forfeited after three errors.",
       "Partida perdida por tres errores.",
       "Spiel durch drei Fehler verloren.",
@@ -2021,7 +2022,7 @@
       "Партію програно за три помилки."
     ],
     "All tiles played.": [
-      "All tiles played.",
+      "Wyłożono wszystkie kości.",
       "All tiles played.",
       "Todas las fichas jugadas.",
       "Alle Steine gespielt.",
@@ -2033,7 +2034,7 @@
       "Усі кісточки викладено."
     ],
     "Blocked round.": [
-      "Blocked round.",
+      "Blokada.",
       "Blocked round.",
       "Ronda bloqueada.",
       "Blockierte Runde.",
@@ -2045,7 +2046,7 @@
       "Раунд заблоковано."
     ],
     "Tied block — no remainder points.": [
-      "Tied block — no remainder points.",
+      "Remisowa blokada — bez punktów za resztę.",
       "Tied block — no remainder points.",
       "Bloqueo empatado: sin puntos por resto.",
       "Blockade mit Gleichstand — keine Restpunkte.",
@@ -2057,7 +2058,7 @@
       "Нічия при блокуванні — без очок за залишок."
     ],
     "starts": [
-      "starts",
+      "rozpoczyna",
       "starts",
       "empieza",
       "beginnt",
@@ -2069,7 +2070,7 @@
       "починає"
     ],
     "Starts": [
-      "Starts",
+      "Rozpoczyna",
       "Starts",
       "Empieza",
       "Beginn",
@@ -2081,7 +2082,7 @@
       "Починає"
     ],
     "Starts:": [
-      "Starts:",
+      "Rozpoczyna:",
       "Starts:",
       "Empieza:",
       "Beginnt:",
@@ -2093,7 +2094,7 @@
       "Починає:"
     ],
     "drawing.": [
-      "drawing.",
+      "dobieranie.",
       "drawing.",
       "robando.",
       "Ziehen.",
@@ -2105,7 +2106,7 @@
       "добір."
     ],
     "drawable tiles, 2 unavailable": [
-      "drawable tiles, 2 unavailable",
+      "kości do dobrania, 2 niedostępne",
       "drawable tiles, 2 unavailable",
       "fichas para robar, 2 no disponibles",
       "ziehbare Steine, 2 gesperrt",
@@ -2357,7 +2358,7 @@
       "Доклади на полі"
     ],
     "Click a highlighted end tile or arrow. You can also drag the tile. After dropping, choose “Declare and place” or “Place without declaring”. Dropping elsewhere cancels the move.": [
-      "Kliknij podświetlony końcową kość lub strzałkę. Możesz też przeciągnąć kość. Po upuszczeniu wybierz „Melduję i dokładam” albo „Dołóż bez meldunku”. Poza końcem ruch jest anulowany.",
+      "Kliknij podświetloną kość na końcu układu lub strzałkę. Możesz też przeciągnąć kość. Po upuszczeniu wybierz „Melduję i dokładam” albo „Dołóż bez meldunku”. Poza końcem ruch jest anulowany.",
       "Click a highlighted end tile or arrow. You can also drag the tile. After dropping, choose “Declare and place” or “Place without declaring”. Dropping elsewhere cancels the move.",
       "Pulsa una ficha final resaltada o una flecha. También puedes arrastrar. Al soltar, elige «Anunciar y colocar» o «Colocar sin anunciar». Soltar fuera cancela la jugada.",
       "Klicke einen markierten Endstein oder Pfeil an. Du kannst den Stein auch ziehen. Wähle danach „Ansagen und anlegen“ oder „Ohne Ansage anlegen“. Loslassen woanders bricht ab.",
@@ -2525,7 +2526,7 @@
       "У ручному режимі неоголошені очки втрачаються. За замовчуванням три хибні оголошення означають поразку."
     ],
     "points": [
-      "points",
+      "punktów",
       "points",
       "puntos",
       "Punkte",
@@ -2537,7 +2538,7 @@
       "очки"
     ],
     "game points": [
-      "game points",
+      "punktów za partie",
       "game points",
       "puntos de partida",
       "Spielpunkte",
@@ -2549,7 +2550,7 @@
       "очки за партії"
     ],
     "Pass.": [
-      "Pass.",
+      "Pas.",
       "Pass.",
       "Paso.",
       "Passen.",
