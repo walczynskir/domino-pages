@@ -48,10 +48,10 @@ header #contrast { min-height: 44px; }
 }
 body .game-toolbar button:disabled { opacity: .45; }
 
-/* Game content around the shared side toolbar on low landscape screens. */
+/* The opponent and pool share one row, even when either is empty. */
 body.table-only.landscape-controls .game-column {
   block-size: calc(100dvh - max(4px, env(safe-area-inset-top)) - max(4px, env(safe-area-inset-bottom)));
-  grid-template-rows: auto auto minmax(0, 1fr);
+  grid-template-rows: 30px auto minmax(0, 1fr);
 }
 body.table-only.landscape-controls:not([data-gc-toolbar-floating]) .game-toolbar .scoreboard {
   display: flex;
@@ -112,6 +112,13 @@ body.table-only.landscape-controls:not([data-gc-toolbar-floating]) .game-toolbar
   justify-self: center;
 }
 body.table-only.landscape-controls .game .opponent { grid-area: 1 / 2 / 2 / -1; }
+body.table-only.landscape-controls .game #opponent-hand {
+  overflow-x: auto;
+  padding-block: 2px;
+  scrollbar-width: thin;
+}
+body.table-only.landscape-controls .opponent-row { justify-content: safe center; }
+body.table-only.landscape-controls .game #computer-draw { margin-block: 0; }
 body.table-only.landscape-controls .game .board-frame { grid-area: 2 / 2 / 3 / -1; }
 body.table-only.landscape-controls .status-bar:has(.last-move:not([hidden])) {
   display: grid;
@@ -330,7 +337,10 @@ body.table-only.landscape-controls #hand {
 }
 body.table-only.landscape-controls #hand .player-row { justify-content: safe center; }
 body.table-only.landscape-controls .game .pool-tray { grid-area: 3 / 3; }
-body.table-only.landscape-controls .game-column:has(.pool-above) .pool-tray { grid-row: 1; }
+body.table-only.landscape-controls .game .pool-tray.pool-above {
+  grid-row: 1;
+  margin-block: 0;
+}
 
 /* The next round or match replaces the draw pool. */
 body.table-only.landscape-controls .game:has(#continue:not([hidden])) .pool-tray {

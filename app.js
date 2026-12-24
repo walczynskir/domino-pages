@@ -517,11 +517,9 @@ import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=1.18.4-7a
     const hand=$(id), tiles=[...hand.querySelectorAll('.back,.tile')];
     if(!tiles.length){hand.replaceChildren();return;}
     const size=parseFloat(getComputedStyle(tiles[0]).width);
-    const portrait = document.body.classList.contains('portrait-controls');
+    const compact = document.body.matches('.portrait-controls, .landscape-controls');
     let minCapacity = 1;
-    if (id === 'hand' && (portrait || document.body.classList.contains('landscape-controls'))) {
-      minCapacity = Math.ceil(tiles.length / 2);
-    } else if (id === 'opponent-hand' && portrait) minCapacity = tiles.length;
+    if (compact) minCapacity = id === 'hand' ? Math.ceil(tiles.length / 2) : tiles.length;
     const capacity=Math.max(minCapacity,Math.floor((hand.clientWidth-4+6)/(size+6)));
     const rows=Math.ceil(tiles.length/capacity), base=Math.floor(tiles.length/rows), extra=tiles.length%rows;
     const fragment=document.createDocumentFragment();let offset=0;
