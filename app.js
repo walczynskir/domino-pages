@@ -29,6 +29,7 @@ import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=1.18.4-7a
   let series = DominoResults.startSeries(0);
   let boardZoom=1, pendingDrop=null;
   let boardLayout = null, boardTableWidth = 0, boardTableHeight = 0;
+  let previousPoolCorner = 0, poolFitFrame = null;
   const placementTargetSize = 44;
   let viewZoom = null, drag = null, boardKey = null, draggedTile = null, tileDrag = null, suppressTileClickUntil = 0;
   const gameNames = {"pl": "Domino", "en": "Domino", "de": "Domino", "es": "Dominó", "fr": "Domino", "it": "Domino", "uk": "Доміно", "ar": "دومينو", "hi": "डोमिनो", "zh-Hans": "多米诺"};
@@ -351,6 +352,10 @@ import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=1.18.4-7a
     DominoResults.recordSeries(series, state, stats);
   }
   function fitBoard() {
+    fitBoardAndTargets();
+    schedulePoolFit();
+  }
+  function fitBoardAndTargets() {
     const board = $('board'), table = $('table');
     if (table.clientWidth !== boardTableWidth || table.clientHeight !== boardTableHeight) {
       drawBoard();
@@ -517,10 +522,12 @@ import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=1.18.4-7a
     const hand=$(id), tiles=[...hand.querySelectorAll('.back,.tile')];
     if(!tiles.length){hand.replaceChildren();return;}
     const size=parseFloat(getComputedStyle(tiles[0]).width);
-    const compact = document.body.matches('.portrait-controls, .landscape-controls');
+    const portrait = document.body.classList.contains('portrait-controls');
+    const landscape = document.body.classList.contains('landscape-controls');
     let minCapacity = 1;
-    if (compact) minCapacity = id === 'hand' ? Math.ceil(tiles.length / 2) : tiles.length;
-    const capacity=Math.max(minCapacity,Math.floor((hand.clientWidth-4+6)/(size+6)));
+    if (portrait) minCapacity = id === 'hand' ? Math.ceil(tiles.length / 2) : tiles.length;
+    const capacity = landscape ? (id === 'hand' && hand.clientWidth >= 2 * size + 8 ? 2 : 1)
+      : Math.max(minCapacity, Math.floor((hand.clientWidth - 4 + 6) / (size + 6)));
     const rows=Math.ceil(tiles.length/capacity), base=Math.floor(tiles.length/rows), extra=tiles.length%rows;
     const fragment=document.createDocumentFragment();let offset=0;
     for(let i=0;i<rows;i++){const row=document.createElement('div');row.className=id==='opponent-hand'?'opponent-row':'player-row';const count=base+(i<extra?1:0);row.append(...tiles.slice(offset,offset+count));offset+=count;fragment.append(row);}
@@ -569,12 +576,71 @@ import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=1.18.4-7a
 
 
   function placePoolTray() {
-    const poolTray = document.querySelector('.pool-tray');
+    const tray = $('pool-tray');
+    const landscape = document.body.classList.contains('landscape-controls');
+    tray.hidden = landscape && Boolean(state.roundResult || state.matchWinner !== null);
+    if (landscape) {
+      tray.classList.remove('pool-above');
+      if (!tray.parentElement.matches('#table, #pool-fallback')) $('table').append(tray);
+      schedulePoolFit();
+      return;
+    }
+    previousPoolCorner = 0;
+    delete tray.dataset.corner;
+    tray.style.removeProperty('left');
+    tray.style.removeProperty('right');
+    tray.style.removeProperty('top');
     const computerSide = state.roundStarter === 0 && !document.body.classList.contains('portrait-controls');
     const boardFrame = document.querySelector('.board-frame');
     const poolAnchor = computerSide ? boardFrame : boardFrame.nextSibling;
-    if (poolAnchor !== poolTray) boardFrame.parentNode.insertBefore(poolTray,poolAnchor);
-    poolTray.classList.toggle('pool-above',computerSide);
+    if (poolAnchor !== tray) boardFrame.parentNode.insertBefore(tray, poolAnchor);
+    tray.classList.toggle('pool-above', computerSide);
+  }
+
+  function schedulePoolFit() {
+    if (poolFitFrame !== null || !document.body.classList.contains('landscape-controls')) return;
+    poolFitFrame = requestAnimationFrame(() => {
+      poolFitFrame = null;
+      const tray = $('pool-tray'), table = $('table'), pool = $('pool-tiles');
+      if (tray.hidden || !document.body.classList.contains('landscape-controls')) return;
+      const bounds = table.getBoundingClientRect();
+      const obstacles = [...table.querySelectorAll('#board .tile, .empty-table, .placement-target')].map(node => {
+        const rect = node.getBoundingClientRect();
+        return {
+          x: rect.left - bounds.left - table.clientLeft,
+          y: rect.top - bounds.top - table.clientTop,
+          width: rect.width,
+          height: rect.height
+        };
+      });
+      const corner = DominoBoardView.poolCorner(previousPoolCorner,
+        { width: table.clientWidth, height: table.clientHeight },
+        { width: pool.offsetWidth, height: pool.offsetHeight }, obstacles);
+      const host = corner ? table : $('pool-fallback');
+      if (corner) {
+        previousPoolCorner = corner.index;
+        tray.dataset.corner = String(corner.index);
+        tray.style.left = `${corner.x}px`;
+        tray.style.right = 'auto';
+        tray.style.top = `${corner.y}px`;
+      } else {
+        delete tray.dataset.corner;
+      }
+      if (tray.parentElement !== host) {
+        const focused = document.activeElement === pool;
+        host.append(tray);
+        if (focused) pool.focus({ preventScroll: true });
+      }
+    });
+  }
+
+  function renderOpponentCount() {
+    const count = $('opponent-count');
+    const remainder = state.roundResult?.winner === 0 && state.roundResult.points > 0;
+    const bonus = remainder ? (prefs.language === 'pl' ? ' · reszta dla Ciebie' : ' · your remainder bonus') : '';
+    count.title = `${tr('opponent')}: ${state.hands[1].length}${bonus}`;
+    count.textContent = document.body.classList.contains('landscape-controls')
+      ? `${DominoI18n.text(tr('computer'), prefs.language)} · ${state.hands[1].length}` : count.title;
   }
 
   function render() {
@@ -582,7 +648,6 @@ import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=1.18.4-7a
     recordResult(); labels(); renderHistory(); drawBoard(); enableBoardInteraction();
     $('round').textContent = `${tr('round')} ${state.round}`;
     $('you-score').textContent = state.scores[0]; $('computer-score').textContent = state.scores[1];
-    $('opponent-count').textContent = `${tr('opponent')}: ${state.hands[1].length}`;
     // Summarize only the latest computer turn, without revealing drawn tile values.
     let computerDraws = 0;
     const lastComputer = state.events.findLastIndex(event => event.player === 1);
@@ -595,8 +660,7 @@ import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=1.18.4-7a
     const revealOpponentHand = state.roundResult?.reason === 'blocked' || humanRemainder;
     $('opponent-hand').setAttribute('aria-hidden', String(!revealOpponentHand));
     $('opponent-hand').classList.toggle('revealed', revealOpponentHand);
-    if (humanRemainder) $('opponent-count').textContent += prefs.language === 'pl' ? ' · reszta dla Ciebie' : ' · your remainder bonus';
-    $('opponent-count').title = $('opponent-count').textContent;
+    renderOpponentCount();
     $('computer-draw').title = $('computer-draw').textContent;
     $('opponent-hand').replaceChildren(...state.hands[1].map((tile, index) => {
       if (revealOpponentHand) return tileNode(tile, false, false);
@@ -619,7 +683,11 @@ import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=1.18.4-7a
     reservedStack.className = 'reserved-stack';
     reservedStack.setAttribute('aria-hidden','true');
     reservedStack.replaceChildren(...poolBacks.slice(available));
-    $('pool-tiles').replaceChildren(...poolBacks.slice(0,available), reservedStack);
+    const poolLabel = document.createElement('span');
+    poolLabel.className = 'pool-count';
+    poolLabel.setAttribute('aria-hidden', 'true');
+    poolLabel.textContent = `${DominoI18n.text('Pool', prefs.language)} · ${available}`;
+    pool.replaceChildren(poolLabel, ...poolBacks.slice(0, available), reservedStack);
     $('hand').replaceChildren(...state.hands[0].map(tile => {
       const node = tileNode(tile,true,false), playable = active && moves.some(m => m.id === tile.id);
       node.disabled = !playable; node.classList.toggle('playable',playable); node.classList.toggle('selected',selected === tile.id || (!selected && state.lastDrawn?.[0] === tile.id)); node.setAttribute('aria-pressed',String(selected === tile.id));
@@ -838,42 +906,41 @@ import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=1.18.4-7a
     fitToolbar();
   }
   function fitToolbar() {
-    const sidebar = document.body.classList.contains('table-only') &&
-      matchMedia('(orientation: landscape) and (min-width: 568px) and (max-height: 560px)').matches;
+    const landscape = document.body.classList.contains('table-only') &&
+      matchMedia('(orientation: landscape)').matches;
     const portrait = document.body.classList.contains('table-only') &&
       matchMedia('(orientation: portrait)').matches;
     const portraitChanged = document.body.classList.contains('portrait-controls') !== portrait;
-    const landscapeChanged = document.body.classList.contains('landscape-controls') !== sidebar;
-    document.body.classList.toggle('landscape-controls', sidebar);
-    if (sidebar) document.body.dataset.gcPageToolbar = 'rail';
-    else delete document.body.dataset.gcPageToolbar;
+    const landscapeChanged = document.body.classList.contains('landscape-controls') !== landscape;
+    document.body.classList.toggle('landscape-controls', landscape);
     document.body.classList.toggle('portrait-controls', portrait);
     const scoreboard = document.querySelector('.scoreboard');
     const tools = toolbar.querySelector('.game-tools');
     const picker = $('game-picker-button');
     const feedback = document.querySelector('.move-feedback');
     const rail = document.querySelector('.match-rail');
-    const floating = document.body.hasAttribute('data-gc-toolbar-floating');
-    const host = floating ? rail : toolbar;
-    rail.hidden = !sidebar || !floating;
-    if (sidebar) {
+    const game = document.querySelector('.game');
+    rail.hidden = !landscape;
+    if (landscape) {
+      if (rail.parentElement !== game) game.prepend(rail);
       if ($('redo').nextElementSibling !== picker) $('redo').after(picker);
-      if (scoreboard.parentElement !== host) host.prepend(scoreboard);
+      if (scoreboard.parentElement !== rail) rail.prepend(scoreboard);
       const statusBar = $('status').parentElement;
       if (feedback.parentElement !== statusBar) statusBar.append(feedback);
     } else {
       if (tools.firstElementChild !== picker) tools.prepend(picker);
-      if (scoreboard.parentElement !== document.querySelector('.game')) document.querySelector('.game').prepend(scoreboard);
+      if (scoreboard.parentElement !== game) game.prepend(scoreboard);
+      if (rail.parentElement === game) game.before(rail);
       if (feedback.parentElement === $('status').parentElement) {
         document.querySelector('.play-dock').before(feedback);
       }
     }
-    historyShelf.toggleAttribute('data-gc-history-rail', sidebar);
-    historyPanel.placeIn(sidebar ? host : gameColumn);
-    if (portraitChanged) {
-      placePoolTray();
-    }
+    historyShelf.toggleAttribute('data-gc-history-rail', landscape);
+    historyShelf.toggleAttribute('data-gc-history-joined', !landscape);
+    historyPanel.placeIn(landscape ? rail : gameColumn);
     if (portraitChanged || landscapeChanged) {
+      placePoolTray();
+      renderOpponentCount();
       balanceHand('opponent-hand');
       balanceHand('hand');
     }
@@ -1294,7 +1361,7 @@ import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=1.18.4-7a
   window.addEventListener('blur',cancelTileDrag);
   document.addEventListener('keydown',event=>{if(event.defaultPrevented||event.key!=='Escape')return;if(tileDrag){event.preventDefault();cancelTileDrag();}else if(selected&&!document.querySelector('dialog[open]')){event.preventDefault();const id=selected;selected=null;declaredMove=null;render();document.querySelector(`[data-hand-tile="${id}"]`)?.focus();}});
   $('table').onpointerdown = event => {
-    if (event.target.closest('[data-place-arm],.board-zoom-controls') || boardZoom<=1 || draggedTile || !state.board || !event.isPrimary || event.button !== 0) return;
+    if (event.target.closest('[data-place-arm],.board-zoom-controls,.pool-tray') || boardZoom<=1 || draggedTile || !state.board || !event.isPrimary || event.button !== 0) return;
     event.preventDefault();
     fitBoard();
     $('table').setPointerCapture(event.pointerId);
@@ -1318,7 +1385,7 @@ import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=1.18.4-7a
   $('table').onlostpointercapture=()=>{if(drag)releaseBoardPan();};
   window.addEventListener('blur',releaseBoardPan);
   $('table').onkeydown=event=>{
-    if (!viewZoom) return;
+    if (!viewZoom || event.target.closest('.pool-tray')) return;
     if (event.key==='Escape') { event.preventDefault();releaseBoardPan(); }
     const offsets={ArrowLeft:[40,0],ArrowRight:[-40,0],ArrowUp:[0,40],ArrowDown:[0,-40]};
     if (offsets[event.key]) { event.preventDefault();viewZoom.x+=offsets[event.key][0];viewZoom.y+=offsets[event.key][1];fitBoard(); }

@@ -109,7 +109,29 @@
     }
     return best;
   }
-  const api = { armTiles, isVertical, layout, layoutForTable, fitScale, markerPosition };
+  function poolCorner(current, viewport, pool, obstacles) {
+    const inset = 8, clearance = 4;
+    const right = viewport.width - pool.width - inset;
+    const bottom = viewport.height - pool.height - inset;
+    if (right < inset || bottom < inset) return null;
+    const corners = [
+      { x: right, y: inset }, { x: inset, y: inset },
+      { x: right, y: bottom }, { x: inset, y: bottom }
+    ];
+    const origin = corners[current] ?? corners[0];
+    const distance = point => (point.x - origin.x) ** 2 + (point.y - origin.y) ** 2;
+    const free = [];
+    for (const [index, corner] of corners.entries()) {
+      if (obstacles.every(rect =>
+        corner.x + pool.width + clearance <= rect.x ||
+        corner.x >= rect.x + rect.width + clearance ||
+        corner.y + pool.height + clearance <= rect.y ||
+        corner.y >= rect.y + rect.height + clearance
+      )) free.push({ ...corner, index });
+    }
+    return free.sort((a, b) => distance(a) - distance(b))[0] ?? null;
+  }
+  const api = { armTiles, isVertical, layout, layoutForTable, fitScale, markerPosition, poolCorner };
   if (typeof module !== 'undefined') module.exports = api;
   root.DominoBoardView = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
