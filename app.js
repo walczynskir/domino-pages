@@ -154,6 +154,7 @@ import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=1.18.4-7a
     $('declaration-errors').title = $('declaration-errors').textContent;
     $('declaration-errors').setAttribute('aria-label',$('declaration-errors').textContent);
     $('declaration-errors').textContent = '⚠ ' + errors + (state.settings.declarationPenalty === 'three' ? '/3' : '');
+    $('declaration-errors').classList.toggle('has-warning', errors > 0);
     $('declaration-errors').classList.toggle('penalty-warning',errors >= 2);
     $('history-toggle').checked = prefs.history === true;
     $('history-toggle-label').textContent = DominoI18n.text('Move history', prefs.language);

@@ -260,19 +260,20 @@ body.table-only.landscape-controls .match-rail .scoreboard {
   border: 0;
   line-height: 1.08;
 }
+.score-separator { display: none; }
 body.table-only.landscape-controls .match-rail .scoreboard > div:not(.target) {
   display: grid;
-  grid-template-areas: "name ." "score warning";
-  grid-template-columns: auto minmax(0, auto);
-  justify-items: start;
-  align-items: baseline;
-  column-gap: 4px;
-  row-gap: 2px;
+  flex: 0 1 clamp(76px, 10vw, 84px);
+  grid-template: "name" 14px "score" 22px / minmax(0, 1fr);
+  place-items: center;
+  row-gap: 1px;
   min-inline-size: 0;
 }
-body.table-only.landscape-controls .match-rail .scoreboard > div:last-child {
-  grid-template-areas: "name" "score";
-  grid-template-columns: auto;
+body.table-only.landscape-controls .match-rail .scoreboard > div:first-child {
+  grid-template:
+    ". name warning" 14px
+    ". score ." 22px
+    / minmax(0, 1fr) auto minmax(0, 1fr);
 }
 body.table-only.landscape-controls .match-rail .scoreboard :is(#you-label, #computer-label) {
   grid-area: name;
@@ -282,9 +283,27 @@ body.table-only.landscape-controls .match-rail .scoreboard :is(#you-score, #comp
   grid-area: score;
   font-size: 1.3rem;
 }
-body.table-only.landscape-controls .match-rail #declaration-errors {
+body.table-only.landscape-controls .match-rail .scoreboard .score-separator {
+  display: block;
+  padding-block-start: 15px;
+  margin-inline: calc(4px - clamp(6px, 1.8vw, 22px));
+  font-size: 1rem;
+  font-weight: 650;
+}
+body.table-only.landscape-controls .match-rail .scoreboard #declaration-errors {
   grid-area: warning;
-  font-size: .62rem;
+  justify-self: start;
+  max-inline-size: none;
+  padding: 1px 3px;
+  border-radius: 4px;
+  font-size: .59rem;
+  opacity: .74;
+}
+body.table-only.landscape-controls .match-rail .scoreboard #declaration-errors.has-warning {
+  background: var(--paper);
+  color: var(--ink);
+  font-weight: 750;
+  opacity: 1;
 }
 body.table-only.landscape-controls .match-rail .scoreboard .target,
 body.table-only.landscape-controls .match-rail #match-total-compact {
