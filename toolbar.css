@@ -222,12 +222,14 @@ body.table-only.landscape-controls .game-column > .game-toolbar .game-tools {
   width: auto;
 }
 body.table-only.landscape-controls .game {
+  --computer-column: clamp(57px, 9vw, 88px);
+  --player-column: clamp(103px, 14vw, 140px);
   display: grid;
   grid-area: game;
   grid-template:
     "scores scores scores" 44px
     "computer board player" minmax(0, 1fr)
-    / clamp(57px, 9vw, 88px) minmax(0, 1fr) clamp(103px, 14vw, 140px);
+    / var(--computer-column) minmax(0, 1fr) var(--player-column);
   gap: 5px;
   min-block-size: 0;
   min-inline-size: 0;
@@ -235,6 +237,11 @@ body.table-only.landscape-controls .game {
   border: 0;
   background: transparent;
   box-shadow: none;
+}
+
+:root[data-gc-landscape-controls="left"] body.table-only.landscape-controls .game {
+  grid-template-areas: "scores scores scores" "player board computer";
+  grid-template-columns: var(--player-column) minmax(0, 1fr) var(--computer-column);
 }
 
 body.table-only.landscape-controls .match-rail {
