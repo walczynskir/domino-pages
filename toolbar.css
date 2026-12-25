@@ -252,33 +252,83 @@ body.table-only.landscape-controls .match-rail .scoreboard {
   align-items: center;
   justify-content: center;
   min-inline-size: 0;
-  gap: clamp(4px, 1.4vw, 14px);
+  gap: clamp(6px, 1.8vw, 22px);
   block-size: 44px;
   margin: 0;
   padding-block: 0;
   padding-inline-end: 5px;
   border: 0;
+  line-height: 1.08;
 }
-body.table-only.landscape-controls .match-rail .scoreboard > div {
-  display: flex;
+body.table-only.landscape-controls .match-rail .scoreboard > div:not(.target) {
+  display: grid;
+  grid-template-areas: "name ." "score warning";
+  grid-template-columns: auto minmax(0, auto);
+  justify-items: start;
   align-items: baseline;
-  gap: 4px;
-  white-space: nowrap;
+  column-gap: 4px;
+  row-gap: 2px;
+  min-inline-size: 0;
+}
+body.table-only.landscape-controls .match-rail .scoreboard > div:last-child {
+  grid-template-areas: "name" "score";
+  grid-template-columns: auto;
+}
+body.table-only.landscape-controls .match-rail .scoreboard :is(#you-label, #computer-label) {
+  grid-area: name;
+  font-weight: 650;
+}
+body.table-only.landscape-controls .match-rail .scoreboard :is(#you-score, #computer-score) {
+  grid-area: score;
+  font-size: 1.3rem;
+}
+body.table-only.landscape-controls .match-rail #declaration-errors {
+  grid-area: warning;
+  font-size: .62rem;
+}
+body.table-only.landscape-controls .match-rail .scoreboard .target,
+body.table-only.landscape-controls .match-rail #match-total-compact {
+  border-inline-start: 1px solid color-mix(in srgb, currentColor 32%, transparent);
+  padding-inline-start: clamp(6px, 1.8vw, 22px);
 }
 body.table-only.landscape-controls .match-rail .scoreboard .target {
+  display: flex;
   order: 1;
+  align-items: stretch;
+  min-inline-size: 0;
+  gap: clamp(6px, 1.8vw, 22px);
+}
+body.table-only.landscape-controls .match-rail :is(.round-summary, #match-total-compact) {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 3px;
+  min-inline-size: 0;
+  text-align: start;
+}
+body.table-only.landscape-controls .match-rail :is(#round, #score-series-wins) {
+  font-weight: 700;
+}
+body.table-only.landscape-controls .match-rail #score-series-wins {
+  font-size: .95rem;
+  font-family: inherit;
 }
 body.table-only.landscape-controls .match-rail .scoreboard strong {
-  font-size: 1.3rem;
+  line-height: 1;
   font-variant-numeric: tabular-nums;
 }
 body.table-only.landscape-controls .match-rail .scoreboard :is(span, small) {
+  max-inline-size: 100%;
+  min-inline-size: 0;
   font-size: .75rem;
+  white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
+body.table-only.landscape-controls .match-rail .scoreboard :is(#target, #score-series-goal) {
+  font-size: .69rem;
+}
 body.table-only.landscape-controls .match-rail #match-total { display: none; }
-body.table-only.landscape-controls .match-rail #match-total-compact { display: inline; }
 body.table-only.landscape-controls[data-gc-toolbar-floating] .match-rail .scoreboard {
   padding-left: 50px;
   padding-right: 5px;
@@ -516,10 +566,4 @@ body.table-only.landscape-controls #pool-tiles .pool-back.reserved {
   background: var(--wash);
   border-color: var(--muted);
   box-shadow: none;
-}
-@media (max-width: 700px) {
-  body.table-only.landscape-controls .match-rail .scoreboard #target { display: none; }
-}
-@media (max-width: 570px) {
-  body.table-only.landscape-controls .match-rail .scoreboard #match-total-compact { display: none; }
 }

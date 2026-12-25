@@ -538,7 +538,8 @@ import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=1.18.4-7a
     const [you, computer] = series.wins;
     $('match-total').hidden = $('match-total-compact').hidden = !series.target;
     $('match-total').textContent = series.target ? `${label} · ${tr('you')} ${you} : ${computer} ${tr('computer')}` : '';
-    $('match-total-compact').textContent = series.target ? `${label} · ${you}:${computer}` : '';
+    $('score-series-goal').textContent = series.target ? label : '';
+    $('score-series-wins').textContent = series.target ? `${you}:${computer}` : '';
   }
 
   const paintProgressOverview = GamesChestProgressOverview.mount({

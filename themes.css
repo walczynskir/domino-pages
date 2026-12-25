@@ -595,6 +595,7 @@ html[dir="rtl"] .eyebrow{letter-spacing:normal}
   display: contents;
 }
 
+.round-summary { display: contents; }
 #match-total-compact {
   display: none;
 }
