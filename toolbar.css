@@ -242,7 +242,6 @@ body.table-only.landscape-controls .match-rail {
   display: flex;
   align-items: center;
   min-inline-size: 0;
-  padding-inline-end: 4px;
   background: var(--paper);
   border-radius: var(--palette-game-panel-radius);
 }
@@ -258,6 +257,7 @@ body.table-only.landscape-controls .match-rail .scoreboard {
   padding-block: 0;
   padding-inline-end: 5px;
   border: 0;
+  border-radius: var(--palette-game-panel-radius) 0 0 var(--palette-game-panel-radius);
   line-height: 1.08;
 }
 .score-separator { display: none; }
@@ -370,10 +370,12 @@ body.table-only.landscape-controls .match-rail .gc-history-panel__triggers {
   display: flex;
   padding: 0;
   background: var(--wash);
-  border-radius: var(--palette-game-panel-radius);
+  border-radius: 0 var(--palette-game-panel-radius) var(--palette-game-panel-radius) 0;
+  overflow: clip;
 }
 body.table-only.landscape-controls .match-rail .gc-history-panel__trigger-label { display: none; }
 body.table-only.landscape-controls #pool-fallback:not(:has(.pool-tray:not([hidden]))) { display: none; }
+body.table-only.landscape-controls #pool-fallback #pool-tiles { border-radius: 0; }
 body.table-only.landscape-controls .match-rail:has(#pool-fallback .pool-tray:not([hidden])) .target { display: none; }
 
 body.table-only.landscape-controls .game .board-frame {
