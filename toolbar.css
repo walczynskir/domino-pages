@@ -476,17 +476,19 @@ body.table-only.landscape-controls .game :is(#hand, #opponent-hand) {
   scrollbar-width: thin;
 }
 body.table-only.landscape-controls .game :is(.player-row, .opponent-row) { margin: 0; gap: 4px; }
-body.table-only.landscape-controls .game :is(#hand, #opponent-hand) :is(.tile, .back) {
+body.table-only.landscape-controls .game :is(#hand, #opponent-hand) :is(.tile, .back),
+body.table-only.landscape-controls .drag-ghost {
   width: 44px;
   height: 24px;
   flex-basis: 44px;
 }
-body.table-only.landscape-controls .game :is(#hand, #opponent-hand) .half {
+body.table-only.landscape-controls :is(#hand, #opponent-hand, .drag-ghost) .half {
   width: 19px;
   height: 19px;
   padding: 1px;
   gap: 1px;
 }
+body.table-only.landscape-controls .drag-ghost.drop-ready { opacity: .3; }
 body.table-only.landscape-controls .game #choices {
   grid-area: actions;
   align-self: end;

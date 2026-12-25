@@ -1316,12 +1316,33 @@ import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=1.23.1-81
     if(!tileDrag)return;
     const current=tileDrag;tileDrag=null;draggedTile=null;
     current.ghost?.remove();
-    for(const node of $('hand').children)node.classList.remove('drag-source');
-    for(const node of document.querySelectorAll('.drop-hover'))node.classList.remove('drop-hover');
+    current.node.classList.remove('drag-source');
+    current.target?.classList.remove('drop-hover');
     if($('hand').hasPointerCapture(current.pointerId))$('hand').releasePointerCapture(current.pointerId);
   }
+  function dragTargetAt(x, y) {
+    const underPointer = document.elementFromPoint(x, y);
+    const exact = underPointer?.closest('[data-place-arm]');
+    if (exact || !document.body.classList.contains('landscape-controls')) return exact;
+    if (!$('table').contains(underPointer) || underPointer?.closest('.pool-tray')) return null;
+
+    let nearest = null, nearestDistance = Infinity, nextDistance = Infinity;
+    for (const marker of $('placement-targets').children) {
+      const { x: left, y: top, width, height } = marker.getBoundingClientRect();
+      const distance = Math.hypot(x - left - width / 2, y - top - height / 2) - Math.min(width, height) / 2;
+      if (distance < nearestDistance) {
+        nextDistance = nearestDistance;
+        nearestDistance = distance;
+        nearest = marker;
+      } else {
+        nextDistance = Math.min(nextDistance, distance);
+      }
+    }
+    // A close miss can select a placement marker only when one action is clearly nearer.
+    return nearestDistance <= 16 && nextDistance - nearestDistance >= 6 ? nearest : null;
+  }
   function dropAtPoint(x, y) {
-    const hit = document.elementFromPoint(x, y)?.closest('[data-place-arm]');
+    const hit = dragTargetAt(x, y);
     const arm = Number(hit?.dataset.placeArm);
     if (selectedMoves().some(move => move.arm === arm)) {
       return {
@@ -1349,13 +1370,20 @@ import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=1.23.1-81
       for(const node of $('hand').children){node.classList.remove('selected');node.setAttribute('aria-pressed','false');}
       tileDrag.node.setAttribute('aria-pressed','true');
       tileDrag.node.classList.add('selected','drag-source');
-      tileDrag.ghost=tileDrag.node.cloneNode(true);tileDrag.ghost.className='tile vertical drag-ghost';
+      tileDrag.ghost = tileDrag.node.cloneNode(true);
+      tileDrag.ghost.className = 'tile drag-ghost';
+      tileDrag.ghost.classList.toggle('vertical', !document.body.classList.contains('landscape-controls'));
       tileDrag.ghost.removeAttribute('id');tileDrag.ghost.setAttribute('aria-hidden','true');document.body.append(tileDrag.ghost);
       drawBoard();enableBoardInteraction();renderChoices();
     }
     tileDrag.ghost.style.left=`${event.clientX}px`;tileDrag.ghost.style.top=`${event.clientY}px`;
-    for(const node of document.querySelectorAll('.drop-hover'))node.classList.remove('drop-hover');
-    document.elementFromPoint(event.clientX,event.clientY)?.closest('[data-place-arm]')?.classList.add('drop-hover');
+    const target = dragTargetAt(event.clientX, event.clientY);
+    if (target !== tileDrag.target) {
+      tileDrag.target?.classList.remove('drop-hover');
+      tileDrag.target = target;
+      target?.classList.add('drop-hover');
+      tileDrag.ghost.classList.toggle('drop-ready', Boolean(target));
+    }
   };
   $('hand').onpointerup = event => {
     if (!tileDrag || tileDrag.pointerId !== event.pointerId) return;
