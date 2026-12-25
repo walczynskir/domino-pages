@@ -1320,11 +1320,18 @@ import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=1.23.1-81
     for(const node of document.querySelectorAll('.drop-hover'))node.classList.remove('drop-hover');
     if($('hand').hasPointerCapture(current.pointerId))$('hand').releasePointerCapture(current.pointerId);
   }
-  function armAtPoint(x,y) {
-    const hit=document.elementFromPoint(x,y)?.closest('[data-place-arm]');
-    if(hit && selectedMoves().some(move=>move.arm===Number(hit.dataset.placeArm)))return Number(hit.dataset.placeArm);
-    const bounds=$('table').getBoundingClientRect();
-    return !state.board && x>=bounds.left&&x<=bounds.right&&y>=bounds.top&&y<=bounds.bottom&&selectedMoves().length?0:null;
+  function dropAtPoint(x, y) {
+    const hit = document.elementFromPoint(x, y)?.closest('[data-place-arm]');
+    const arm = Number(hit?.dataset.placeArm);
+    if (selectedMoves().some(move => move.arm === arm)) {
+      return {
+        arm,
+        declare: hit.matches('.placement-target') ? hit.matches('.placement-declare') : undefined
+      };
+    }
+    const bounds = $('table').getBoundingClientRect();
+    const onTable = x >= bounds.left && x <= bounds.right && y >= bounds.top && y <= bounds.bottom;
+    return !state.board && onTable && selectedMoves().length ? { arm: 0 } : null;
   }
   $('hand').onpointerdown=event=>{
     const node=event.target.closest('[data-hand-tile]');
@@ -1350,11 +1357,17 @@ import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=1.23.1-81
     for(const node of document.querySelectorAll('.drop-hover'))node.classList.remove('drop-hover');
     document.elementFromPoint(event.clientX,event.clientY)?.closest('[data-place-arm]')?.classList.add('drop-hover');
   };
-  $('hand').onpointerup=event=>{
-    if(!tileDrag || tileDrag.pointerId!==event.pointerId)return;
-    const active=tileDrag.active, arm=active?armAtPoint(event.clientX,event.clientY):null;
+  $('hand').onpointerup = event => {
+    if (!tileDrag || tileDrag.pointerId !== event.pointerId) return;
+    const active = tileDrag.active;
+    const drop = active ? dropAtPoint(event.clientX, event.clientY) : null;
     cancelTileDrag();
-    if(active){event.preventDefault();suppressTileClickUntil=performance.now()+350;if(arm!==null)confirmDroppedTile(arm);}
+    if (!active) return;
+    event.preventDefault();
+    suppressTileClickUntil = performance.now() + 350;
+    if (!drop) return;
+    if (drop.declare === undefined) confirmDroppedTile(drop.arm);
+    else playSelected(drop.arm, drop.declare);
   };
   $('hand').onpointercancel=cancelTileDrag;
   $('hand').onlostpointercapture=event=>{

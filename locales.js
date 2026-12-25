@@ -2361,17 +2361,17 @@
       "Posa sul tavolo",
       "Докладіть на полі"
     ],
-    "Click a highlighted end tile or arrow. You can also drag the tile. After dropping, choose “Declare and place” or “Place without declaring”. Dropping elsewhere cancels the move.": [
-      "Kliknij podświetloną kość na końcu układu lub strzałkę. Możesz też przeciągnąć kość. Po upuszczeniu wybierz „Melduję i dokładam” albo „Dołóż bez meldunku”. Poza końcem ruch jest anulowany.",
-      "Click a highlighted end tile or arrow. You can also drag the tile. After dropping, choose “Declare and place” or “Place without declaring”. Dropping elsewhere cancels the move.",
-      "Pulsa una ficha final resaltada o una flecha. También puedes arrastrar. Al soltar, elige «Anunciar y colocar» o «Colocar sin anunciar». Soltar fuera cancela la jugada.",
-      "Klicke einen markierten Endstein oder Pfeil an. Du kannst den Stein auch ziehen. Wähle danach „Ansagen und anlegen“ oder „Ohne Ansage anlegen“. Loslassen woanders bricht ab.",
-      "点击高亮末端或箭头，也可拖动骨牌。松开后选择“报分并放置”或“不报分放置”，放在其他位置则取消。",
-      "चिह्नित अंतिम गोटी या तीर पर क्लिक करें। गोटी खींचकर छोड़ने के बाद “घोषणा करके लगाएँ” या “बिना घोषणा लगाएँ” चुनें। अन्य जगह छोड़ना चाल रद्द करता है।",
-      "Cliquez sur une extrémité surlignée ou une flèche. Vous pouvez glisser le domino, puis choisir « Annoncer et poser » ou « Poser sans annoncer ». Ailleurs, le coup est annulé.",
-      "اضغط الطرف المميز أو السهم. يمكنك سحب القطعة ثم اختيار «أعلن ثم ضع» أو «ضع دون إعلان». إسقاطها في مكان آخر يلغي الحركة.",
-      "Clicca un’estremità evidenziata o una freccia. Puoi trascinare la tessera e scegliere “Dichiara e posa” o “Posa senza dichiarare”. Altrove la mossa si annulla.",
-      "Натисніть підсвічений кінцевий камінь або стрілку. Можна перетягнути кісточку, а потім обрати «Оголосити й докласти» або «Докласти без оголошення». Поза ціллю хід скасовується."
+    "Click a highlighted end tile or arrow. When dragging, drop on an arrow to place without declaring, or on M to declare and place. Drop on a highlighted end tile to choose in the dialog.": [
+      "Kliknij podświetloną kość na końcu układu lub strzałkę. Przy przeciąganiu upuść kość na strzałkę, by dołożyć bez meldunku, albo na M, by zameldować i dołożyć. Upuszczenie na podświetloną kość pozwala wybrać w oknie.",
+      "Click a highlighted end tile or arrow. When dragging, drop on an arrow to place without declaring, or on M to declare and place. Drop on a highlighted end tile to choose in the dialog.",
+      "Pulsa una ficha final resaltada o una flecha. Al arrastrar, suelta sobre una flecha para colocar sin anunciar o sobre M para anunciar y colocar. Suelta sobre una ficha final resaltada para elegir en el cuadro de diálogo.",
+      "Klicke einen markierten Endstein oder Pfeil an. Lege beim Ziehen auf einem Pfeil ohne Ansage oder auf M mit Ansage an. Auf einem markierten Endstein kannst du im Dialog wählen.",
+      "点击高亮的末端骨牌或箭头。拖动时，放到箭头上直接放置而不报分，放到 M 上则报分并放置。放到高亮的末端骨牌上可在对话框中选择。",
+      "चिह्नित अंतिम गोटी या तीर पर क्लिक करें। खींचते समय तीर पर छोड़कर बिना घोषणा गोटी लगाएँ, या M पर छोड़कर घोषणा के साथ लगाएँ। संवाद में चुनने के लिए चिह्नित अंतिम गोटी पर छोड़ें।",
+      "Cliquez sur un domino en surbrillance à une extrémité ou sur une flèche. En faisant glisser le domino, déposez-le sur une flèche pour poser sans annoncer ou sur M pour annoncer et poser. Déposez-le sur un domino en surbrillance pour choisir dans la boîte de dialogue.",
+      "اضغط على قطعة طرف مميزة أو على سهم. عند السحب، أفلت القطعة على سهم لوضعها دون إعلان، أو على M للإعلان ووضعها. أفلتها على قطعة طرف مميزة للاختيار في مربع الحوار.",
+      "Tocca una tessera evidenziata all’estremità o una freccia. Trascina la tessera su una freccia per posarla senza dichiarare oppure su M per dichiarare e posarla. Rilasciala su una tessera evidenziata all’estremità per scegliere nella finestra di dialogo.",
+      "Натисніть підсвічену крайню кісточку або стрілку. Під час перетягування відпустіть кісточку на стрілці, щоб докласти без оголошення, або на M, щоб оголосити й докласти. Відпустіть на підсвіченій крайній кісточці, щоб зробити вибір у діалозі."
     ],
     "Draw one at a time": [
       "Dobieraj pojedynczo",
