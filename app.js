@@ -1,7 +1,7 @@
-import { bindGamePageFullscreen } from './vendor/games-chest-ui/game-page.js?v=1.35.0-2e72a23fcfcb';
-import { bindSettingsInfo, mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?v=1.35.0-2e72a23fcfcb';
-import { mountHistoryPanel } from './vendor/games-chest-ui/history-panel.js?v=1.35.0-2e72a23fcfcb';
-import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=1.35.0-2e72a23fcfcb';
+import { bindGamePageFullscreen } from './vendor/games-chest-ui/game-page.js?v=1.38.0-8b713c00dcc4';
+import { bindSettingsInfo, mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?v=1.38.0-8b713c00dcc4';
+import { mountHistoryPanel } from './vendor/games-chest-ui/history-panel.js?v=1.38.0-8b713c00dcc4';
+import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=1.38.0-8b713c00dcc4';
 (() => {
   'use strict';
   const G = DominoGame, E = DominoEngine, $ = id => document.getElementById(id);

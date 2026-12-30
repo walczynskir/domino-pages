@@ -1,7 +1,8 @@
 const cachePrefix = 'domino-offline-';
-const cacheName = cachePrefix + '1.41.1';
+const cacheName = cachePrefix + '1.42.0';
 const scope = self.registration.scope;
 const assetNames = [
+  "maskable.svg",
   'progress.css', 'progress-backup.js', 'preferences-strings.js',
   'welcome-content.js',
   'app.js', 'apple-touch-icon.png', 'board-view.js', 'credits.html',
@@ -38,6 +39,28 @@ const assetNames = [
   "vendor/games-chest-ui/games-chest/flower-garden-icon.png",
   "vendor/games-chest-ui/games-chest/klondike-icon.png",
   "vendor/games-chest-ui/games-chest/sir-tommy-icon.png",
+  "vendor/games-chest-ui/games-chest/sudoku-v3.png",
+  "vendor/games-chest-ui/games-chest/domino-v3.png",
+  "vendor/games-chest-ui/games-chest/eight-aces-v3.png",
+  "vendor/games-chest-ui/games-chest/garibaldka-v3.png",
+  "vendor/games-chest-ui/games-chest/piec-w-rzedzie-v3.png",
+  "vendor/games-chest-ui/games-chest/kierki-v3.png",
+  "vendor/games-chest-ui/games-chest/pan-v3.png",
+  "vendor/games-chest-ui/games-chest/tysiac-v3.png",
+  "vendor/games-chest-ui/games-chest/dice-poker-v3.png",
+  "vendor/games-chest-ui/games-chest/358-v3.png",
+  "vendor/games-chest-ui/games-chest/farkle-v3.png",
+  "vendor/games-chest-ui/games-chest/peg-solitaire-v3.png",
+  "vendor/games-chest-ui/games-chest/bisley-v3.png",
+  "vendor/games-chest-ui/games-chest/demon-v3.png",
+  "vendor/games-chest-ui/games-chest/grand-solitaire-v3.png",
+  "vendor/games-chest-ui/games-chest/fifteen-puzzle-v3.png",
+  "vendor/games-chest-ui/games-chest/monte-carlo-v3.png",
+  "vendor/games-chest-ui/games-chest/flower-garden-v3.png",
+  "vendor/games-chest-ui/games-chest/klondike-v3.png",
+  "vendor/games-chest-ui/games-chest/sir-tommy-v3.png",
+  "vendor/games-chest-ui/games-chest/ninety-one-v3.png",
+  "vendor/games-chest-ui/games-chest/trojaczki-v3.png",
   "vendor/games-chest-ui/games-chest/games.json",
   "vendor/games-chest-ui/games-chest/garibaldka-icon.png",
   "vendor/games-chest-ui/games-chest/gomoku-icon.png",
