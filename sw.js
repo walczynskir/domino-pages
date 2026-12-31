@@ -1,7 +1,8 @@
 const cachePrefix = 'domino-offline-';
-const cacheName = cachePrefix + '1.42.0';
+const cacheName = cachePrefix + '1.43.0';
 const scope = self.registration.scope;
 const assetNames = [
+  'coins.js',
   "maskable.svg",
   'progress.css', 'progress-backup.js', 'preferences-strings.js',
   'welcome-content.js',
@@ -61,6 +62,12 @@ const assetNames = [
   "vendor/games-chest-ui/games-chest/sir-tommy-v3.png",
   "vendor/games-chest-ui/games-chest/ninety-one-v3.png",
   "vendor/games-chest-ui/games-chest/trojaczki-v3.png",
+  "vendor/games-chest-ui/games-chest/trojlistki-v3.png",
+  "vendor/games-chest-ui/games-chest/king-albert-v3.png",
+  "vendor/games-chest-ui/games-chest/wieczny-tulacz-v3.png",
+  "vendor/games-chest-ui/games-chest/metternich-v3.png",
+  "vendor/games-chest-ui/games-chest/joker-solitaire-v3.png",
+  "vendor/games-chest-ui/games-chest/fundament-v3.png",
   "vendor/games-chest-ui/games-chest/games.json",
   "vendor/games-chest-ui/games-chest/garibaldka-icon.png",
   "vendor/games-chest-ui/games-chest/gomoku-icon.png",
@@ -74,6 +81,12 @@ const assetNames = [
   "vendor/games-chest-ui/dialog-window.js",
   "vendor/games-chest-ui/help-dialog.css",
   "vendor/games-chest-ui/help-dialog.js",
+  "vendor/games-chest-ui/chest-coin-obverse.png",
+  "vendor/games-chest-ui/chest-coin-reverse.png",
+  "vendor/games-chest-ui/chest-coin.svg",
+  "vendor/games-chest-ui/chest-coins-view.js",
+  "vendor/games-chest-ui/chest-coins.css",
+  "vendor/games-chest-ui/chest-coins.js",
   "vendor/games-chest-ui/progress-overview.css",
   "vendor/games-chest-ui/progress-overview.js",
   "vendor/games-chest-ui/shared-footer.css",

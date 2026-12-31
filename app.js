@@ -1,7 +1,8 @@
-import { bindGamePageFullscreen } from './vendor/games-chest-ui/game-page.js?v=1.38.0-8b713c00dcc4';
-import { bindSettingsInfo, mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?v=1.38.0-8b713c00dcc4';
-import { mountHistoryPanel } from './vendor/games-chest-ui/history-panel.js?v=1.38.0-8b713c00dcc4';
-import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=1.38.0-8b713c00dcc4';
+import { mountDominoCoins, queueMatch } from './coins.js?v=1.43.0';
+import { bindGamePageFullscreen } from './vendor/games-chest-ui/game-page.js?v=1.46.0-3e15c0d925fe';
+import { bindSettingsInfo, mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?v=1.46.0-3e15c0d925fe';
+import { mountHistoryPanel } from './vendor/games-chest-ui/history-panel.js?v=1.46.0-3e15c0d925fe';
+import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=1.46.0-3e15c0d925fe';
 (() => {
   'use strict';
   const G = DominoGame, E = DominoEngine, $ = id => document.getElementById(id);
@@ -85,9 +86,11 @@ import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=1.38.0-8b
     return candidate;
   };
   let backupMessage = '', backupSkipped = '', pendingBackup = null, backupRead = 0;
+  let coins, playing = false;
   function save() {
     try { localStorage.setItem(key, JSON.stringify({ version:1, state, prefs, stats, undoHistory, series })); storageProblem = false; }
     catch { storageProblem = true; }
+    if (!storageProblem && stats.pendingGC?.length) coins?.sync();
     renderSettings();
   }
   const positions = { 0:[], 1:[4], 2:[0,8], 3:[0,4,8], 4:[0,2,6,8], 5:[0,2,4,6,8], 6:[0,2,3,5,6,8] };
@@ -349,7 +352,7 @@ import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=1.38.0-8b
     return room;
   }
   function recordResult() {
-    DominoResults.record(state, stats);
+    if (DominoResults.record(state, stats) && playing) queueMatch(state, stats);
     DominoResults.recordSeries(series, state, stats);
   }
   function fitBoard() {
@@ -545,6 +548,7 @@ import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=1.38.0-8b
 
   const paintProgressOverview = GamesChestProgressOverview.mount({
     trigger: $('my-progress'), dialog: $('progress-dialog'),
+    beforeOpen: () => clearTimeout(timer), onClose: schedule,
   });
   const statisticsReset = createStatisticsReset('domino-statistics-baseline-v1', '#progress-dialog .gc-progress-overview__body',
     () => ({ wins: stats.wins, matches: stats.matches, points: stats.points, opponentPoints: stats.opponentPoints }), renderProgress);
@@ -561,6 +565,7 @@ import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=1.38.0-8b
 
     const reward = rewardThemes.find(theme => !themeAvailable(theme.value));
     paintProgressOverview({
+      coins: coins?.render(),
       language: prefs.language,
       primary: { kind: 'wins', count: statisticsReset.count('wins', stats.wins) },
       rewards: {
@@ -802,6 +807,7 @@ import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=1.38.0-8b
   function renderBackup() {
     const copy=backupCopy();
     for(const [id,index]of [['backup-heading',0],['export-backup',1],['import-backup',2],['backup-scope',3]]) $(id).textContent=copy[index];
+    if (coins) $('backup-scope').append(' '+coins.scope());
     $('backup-status').textContent=backupMessage==='success'?copy[4]+(backupSkipped?' '+(preferencesTransferStrings[prefs.language]||preferencesTransferStrings.en)[backupSkipped==='locked'?6:7]:''):backupMessage?backupError(backupMessage):'';
   }
   function backupPlan(candidate) {
@@ -955,7 +961,7 @@ import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=1.38.0-8b
   document.addEventListener('gc-welcome-close', schedule);
   function schedule() {
     clearTimeout(timer);
-    if ($('settings').open || $('confirm').open || $('confirm-backup').open || $('theme-gallery')?.open || state.turn !== 1 || state.roundResult || state.matchWinner !== null) return;
+    if ($('progress-dialog').open || $('settings').open || $('confirm').open || $('confirm-backup').open || $('theme-gallery')?.open || state.turn !== 1 || state.roundResult || state.matchWinner !== null) return;
     timer = setTimeout(() => {
       const move = G.choose(state);
       if (move) G.play(state,move.id,move.arm,move.declared); else G.draw(state);
@@ -1255,7 +1261,8 @@ import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=1.38.0-8b
       entries: [...themeOrder, ...rewardThemes.map(reward => reward.value)].map(id => {
         const reward = rewardThemes.find(theme => theme.value === id);
         return { id, label: themeName(id), available: themeAvailable(id), reward: reward && {
-          goal: reward.matches, count: stats.completedMatches ?? 0, description: GamesChestThemeGallery.completed
+          goal: reward.matches, count: stats.completedMatches ?? 0, description: GamesChestThemeGallery.completed,
+          action: id === 'night-sky' ? coins?.offer() : undefined
         } };
       }),
       featured: themeOrder.slice(0, 4), current, trigger: $('theme'), choose: chooseTheme, onClose: schedule,
@@ -1480,5 +1487,16 @@ import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=1.38.0-8b
     observer.observe($('opponent-hand'));observer.observe($('hand'));
   }
   scheduleTableFit();
-  render(); schedule();
+  coins = mountDominoCoins({
+    key, repaint:renderProgress, choose:chooseTheme, saveFailed:()=>storageProblem,
+    current:()=>({
+      stats, state, language:prefs.language, theme:prefs.theme, name:themeName('night-sky'),
+      gameName:gameNames[prefs.language], completed:DominoI18n.text('Completed games',prefs.language),
+      wins:DominoI18n.text(tr('wins'),prefs.language)
+    })
+  });
+  render();
+  playing = true;
+  coins.sync();
+  schedule();
 })();

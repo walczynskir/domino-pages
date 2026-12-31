@@ -97,6 +97,7 @@
  }
  function persist(storage,key,envelope,candidate){
   const stats=merge(read(envelope.stats),candidate);
+  if(envelope.stats.pendingGC)stats.pendingGC=envelope.stats.pendingGC;
   const next={...envelope,prefs:importPreferences(candidate.preferences),stats};
   storage.setItem(key,JSON.stringify(next));return next;
  }
