@@ -1,8 +1,8 @@
 import { mountDominoCoins, queueMatch } from './coins.js?v=1.43.0';
-import { bindGamePageFullscreen } from './vendor/games-chest-ui/game-page.js?v=1.46.0-3e15c0d925fe';
-import { bindSettingsInfo, mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?v=1.46.0-3e15c0d925fe';
-import { mountHistoryPanel } from './vendor/games-chest-ui/history-panel.js?v=1.46.0-3e15c0d925fe';
-import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=1.46.0-3e15c0d925fe';
+import { bindGamePageFullscreen } from './vendor/games-chest-ui/game-page.js?v=1.49.0-504ced2603ab';
+import { bindSettingsInfo, mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?v=1.49.0-504ced2603ab';
+import { mountHistoryPanel } from './vendor/games-chest-ui/history-panel.js?v=1.49.0-504ced2603ab';
+import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=1.49.0-504ced2603ab';
 (() => {
   'use strict';
   const G = DominoGame, E = DominoEngine, $ = id => document.getElementById(id);
