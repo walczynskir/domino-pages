@@ -1,5 +1,5 @@
 const cachePrefix = 'domino-offline-';
-const cacheName = cachePrefix + '1.46.1';
+const cacheName = cachePrefix + '1.46.2';
 const scope = self.registration.scope;
 const assetNames = [
   'coins.js',
