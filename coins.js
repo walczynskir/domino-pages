@@ -1,5 +1,5 @@
-import { coinAwards } from './vendor/games-chest-ui/chest-coins.js?v=1.51.3-e3a428a6dd27';
-import { connectCoins } from './vendor/games-chest-ui/chest-coins-view.js?v=1.51.3-e3a428a6dd27';
+import { coinAwards } from './vendor/games-chest-ui/chest-coins.js?v=1.51.4-226af67659e6';
+import { connectCoins } from './vendor/games-chest-ui/chest-coins-view.js?v=1.51.4-226af67659e6';
 
 const sky = 'night-sky';
 function unlocked(stats) {
